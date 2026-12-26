@@ -1,7 +1,7 @@
 # What the pages say that changes with the versions of rustcut, and the words that stand on every page.
 # Change it here, run `python3 make.py`, commit everything it wrote.
 
-# true once 0.3.0-beta.7 is out: several cameras are no longer in what is missing
+# true once 0.3.0-beta.8 is out: several cameras are no longer in what is missing
 multicam = false
 
 # The roadmap, from the table at the top of ROADMAP.md. What is open is worked out from these.

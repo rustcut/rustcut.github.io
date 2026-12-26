@@ -1,0 +1,51 @@
+title: The roadmap of rustcut: what works, what’s being built, what comes later
+short: Where rustcut is going
+about: {{done}} of {{all}} things are done. What works, what’s being built now, what comes later, and what we’ll never do.
+
+<h1>Roadmap</h1>
+<p>Version 1.0 is a list of {{all}} things. It’s out when all of them are done, there’s no date.</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, {{done}}fr) minmax(min-content, {{begun}}fr) minmax(min-content, {{open}}fr)">
+  <div class="clip"><b>{{done}}</b><small>done</small></div>
+  <div class="clip"><b>{{begun}}</b><small>begun</small></div>
+  <div class="clip"><b>{{open}}</b><small>open</small></div>
+</figure>
+<p class="count">Counted on {{counted}}. “Done” means built and tested. When nobody has tried it on real hardware or footage, it only counts as begun.</p>
+
+<div class="asks">
+<section>
+  <h2>Works</h2>
+  <ul>
+{{works}}
+  </ul>
+</section>
+<section>
+  <h2>Being built now</h2>
+  <ul>
+{{building}}
+  </ul>
+</section>
+<section>
+  <h2>Works, with gaps</h2>
+  <ul>
+{{gaps}}
+  </ul>
+</section>
+<section>
+  <h2>Comes later</h2>
+  <ul>
+{{later}}
+  </ul>
+</section>
+<section>
+  <h2>Won’t happen</h2>
+  <ul>
+    <li>Paid versions, watermarks, export limits or accounts you have to make</li>
+    <li>Uploading your footage anywhere unless you ask for it</li>
+    <li>A video codec of our own. ffmpeg does this well</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">Something’s missing? <a href="https://github.com/rustcut/rustcut/issues/new/choose">Tell us what you were trying to make</a>. That helps more than the name of a feature.</p>
+<p class="credit">All {{all}} things, each with what’s still missing, are in the <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">long list</a>.</p>

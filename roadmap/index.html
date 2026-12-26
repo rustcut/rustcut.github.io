@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// The switch at the top leads to #en and #ru, and is remembered. Otherwise the first of the two that the browser asks for.
+try {
+  let lang = location.hash.slice(1);
+  if (lang === 'en') { localStorage.lang = lang; history.replaceState(null, '', location.pathname); }
+  else lang = localStorage.lang || navigator.languages.map(l => l.slice(0, 2)).find(l => l === 'en' || l === 'ru');
+  if (lang === 'ru') location.replace('/ru/roadmap/' + location.hash);
+} catch {}
+</script>
+<title>The roadmap of rustcut: what works, what’s being built, what comes later</title>
+<meta name="description" content="141 of 311 things are done. What works, what’s being built now, what comes later, and what we’ll never do.">
+<link rel="canonical" href="https://rustcut.github.io/roadmap/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/roadmap/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/roadmap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Where rustcut is going">
+<meta property="og:description" content="141 of 311 things are done. What works, what’s being built now, what comes later, and what we’ll never do.">
+<meta property="og:url" content="https://rustcut.github.io/roadmap/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The rustcut crab with scissors for arms, beside the window of the program">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/" aria-label="rustcut, to the download"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Pages">
+    <a href="/features/">Features</a>
+    <a href="/install/">Install</a>
+    <a href="/roadmap/" aria-current="page">Roadmap</a>
+    <a href="/safe/">Is it safe?</a>
+    <a href="/versions/">Versions</a>
+    <a href="/help/">Help out</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <a href="/ru/roadmap/#ru" lang="ru" hreflang="ru">Русский</a>
+</header>
+
+<main>
+<h1>Roadmap</h1>
+<p>Version 1.0 is a list of 311 things. It’s out when all of them are done, there’s no date.</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, 141fr) minmax(min-content, 75fr) minmax(min-content, 95fr)">
+  <div class="clip"><b>141</b><small>done</small></div>
+  <div class="clip"><b>75</b><small>begun</small></div>
+  <div class="clip"><b>95</b><small>open</small></div>
+</figure>
+<p class="count">Counted on 26 December 2026. “Done” means built and tested. When nobody has tried it on real hardware or footage, it only counts as begun.</p>
+
+<div class="asks">
+<section>
+  <h2>Works</h2>
+  <ul>
+    <li><b>Cutting.</b> As many tracks as you like, trimming with and without moving the rest, snapping, markers, undo for everything</li>
+    <li><b>Movement.</b> Keyframes with curves, ready-made animations, speed ramps, motion blur</li>
+    <li><b>Pictures.</b> Masks, blend modes, blur, light, particles, shapes, drawing, transitions, looks and LUTs</li>
+    <li><b>Sound.</b> Mixer, equaliser, compressor, noise removal, loudness for YouTube and others, lining recordings up by their sound</li>
+    <li><b>Captions in one click,</b> with the spoken word lit up, and SRT, VTT and ASS files in and out</li>
+    <li><b>Templates,</b> and wide videos made upright with the person in view</li>
+    <li><b>Export</b> in H.264, HEVC, AV1 and ProRes, in 4K too, without a limit</li>
+    <li><b>Your work is safe.</b> Whenever rustcut gets killed, at most 30 seconds are lost</li>
+  </ul>
+</section>
+<section>
+  <h2>Being built now</h2>
+  <ul>
+    <li>Editing with several cameras</li>
+    <li>Plugins</li>
+    <li>Real 10 bit, from the file to the export</li>
+    <li>A closed room for ffmpeg, so that a video made to do harm can’t get at your files</li>
+  </ul>
+</section>
+<section>
+  <h2>Works, with gaps</h2>
+  <ul>
+    <li>Green screen: hair loses some of its edge</li>
+    <li>Taking away a background: finds people, not things or animals</li>
+    <li>3D: text, photos and videos, but no models from other programs</li>
+    <li>Recording the screen: not on a Mac, and not on Wayland</li>
+    <li>Windows, Linux and Mac: tried on few real computers so far, and there’s nothing for Intel Macs</li>
+  </ul>
+</section>
+<section>
+  <h2>Comes later</h2>
+  <ul>
+    <li>Cutting a video by deleting words from its text, and removing pauses by itself</li>
+    <li>Projects from and to Premiere, Resolve and others, as far as their formats allow</li>
+    <li>HDR, camera RAW, and copying from camera cards</li>
+    <li>Erasing an object from the picture, and making old footage larger and cleaner</li>
+    <li>Taking a song apart into voice, drums and the rest</li>
+    <li>German, Spanish, French and more languages</li>
+    <li>An installer that Windows doesn’t warn about</li>
+    <li>After 1.0: editing together live, a remote for your phone, streaming</li>
+  </ul>
+</section>
+<section>
+  <h2>Won’t happen</h2>
+  <ul>
+    <li>Paid versions, watermarks, export limits or accounts you have to make</li>
+    <li>Uploading your footage anywhere unless you ask for it</li>
+    <li>A video codec of our own. ffmpeg does this well</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">Something’s missing? <a href="https://github.com/rustcut/rustcut/issues/new/choose">Tell us what you were trying to make</a>. That helps more than the name of a feature.</p>
+<p class="credit">All 311 things, each with what’s still missing, are in the <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">long list</a>.</p>
+</main>
+
+<footer>
+  <nav aria-label="Links">
+    <a href="/features/">Features</a>
+    <a href="/install/">Install</a>
+    <a href="/roadmap/" aria-current="page">Roadmap</a>
+    <a href="/safe/">Is it safe?</a>
+    <a href="/versions/">Versions</a>
+    <a href="/help/">Help out</a>
+    <a href="https://github.com/rustcut/rustcut">Code</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p>rustcut is written in Rust and is under the <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Your videos are yours. Ferris the crab is by <a href="https://rustacean.net">Karen Rustad Tölva</a>, the scissors are ours.</p>
+</footer>
+</body>
+</html>

@@ -5,7 +5,7 @@ import html, pathlib, re, sys, tomllib
 
 HERE = pathlib.Path(__file__).parent
 # in the order of the menu, by the names of the files. The first page is not in it, the crab leads there
-MENU = ["install", "safe", "versions"]
+MENU = ["features", "install", "roadmap", "safe", "versions", "help"]
 
 
 def facts(lang):
@@ -14,6 +14,7 @@ def facts(lang):
     f = {k: v for k, v in all.items() if not isinstance(v, dict)} | all[lang]
     for on in [k for k, v in f.items() if v is True]:
         f |= {k.removesuffix("_" + on): v for k, v in f.items() if k.endswith("_" + on)}
+    f["open"] = f["all"] - f["done"] - f["begun"]
     return f
 
 

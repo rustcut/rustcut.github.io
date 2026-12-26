@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// chosen with the switch, see the English page
+try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceState(null, '', location.pathname); } } catch {}
+</script>
+<title>Планы rustcut: что работает, что делаем сейчас, что будет потом</title>
+<meta name="description" content="Готово 141 из 311. Что работает, что делаем сейчас, что будет потом и чего не будет никогда.">
+<link rel="canonical" href="https://rustcut.github.io/ru/roadmap/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/roadmap/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/roadmap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Куда движется rustcut">
+<meta property="og:description" content="Готово 141 из 311. Что работает, что делаем сейчас, что будет потом и чего не будет никогда.">
+<meta property="og:url" content="https://rustcut.github.io/ru/roadmap/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Краб rustcut с ножницами вместо клешней и окно программы">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/ru/" aria-label="rustcut, к скачиванию"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Страницы">
+    <a href="/ru/features/">Возможности</a>
+    <a href="/ru/install/">Установка</a>
+    <a href="/ru/roadmap/" aria-current="page">Планы</a>
+    <a href="/ru/safe/">Безопасность</a>
+    <a href="/ru/versions/">Версии</a>
+    <a href="/ru/help/">Помочь</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <a href="/roadmap/#en" lang="en" hreflang="en">English</a>
+</header>
+
+<main>
+<h1>Планы</h1>
+<p>Версия 1.0 описана списком из 311 пунктов. Она выйдет, когда будут готовы все, дату мы не обещаем.</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, 141fr) minmax(min-content, 75fr) minmax(min-content, 95fr)">
+  <div class="clip"><b>141</b><small>готово</small></div>
+  <div class="clip"><b>75</b><small>начато</small></div>
+  <div class="clip"><b>95</b><small>впереди</small></div>
+</figure>
+<p class="count">Подсчитано 26 декабря 2026. «Готово» значит сделано и проверено. Пока никто не попробовал на настоящей технике или настоящих съёмках, пункт считается только начатым.</p>
+
+<div class="asks">
+<section>
+  <h2>Работает</h2>
+  <ul>
+    <li><b>Монтаж.</b> Сколько угодно дорожек, подрезка со сдвигом и без, привязка, маркеры, отмена любого действия</li>
+    <li><b>Движение.</b> Ключевые кадры с кривыми, готовые анимации, кривая скорости, размытие в движении</li>
+    <li><b>Картинка.</b> Маски, наложение, размытие, свет, частицы, фигуры, рисование, переходы, фильтры и LUT</li>
+    <li><b>Звук.</b> Микшер, эквалайзер, компрессор, шумоподавление, громкость под YouTube и другие площадки, совмещение записей по звуку</li>
+    <li><b>Субтитры из речи</b> одной кнопкой, с выделением звучащего слова, и файлы SRT, VTT и ASS</li>
+    <li><b>Шаблоны,</b> а ещё вертикальное видео из горизонтального, где человек остаётся в кадре</li>
+    <li><b>Экспорт</b> в H.264, HEVC, AV1 и ProRes, в том числе 4K, без ограничений</li>
+    <li><b>Сохранность.</b> Когда бы rustcut ни прервали, пропадёт не больше 30 секунд работы</li>
+  </ul>
+</section>
+<section>
+  <h2>Делаем сейчас</h2>
+  <ul>
+    <li>Монтаж с нескольких камер</li>
+    <li>Плагины</li>
+    <li>Настоящие 10 бит, от файла до экспорта</li>
+    <li>Изоляция ffmpeg, чтобы вредоносное видео не добралось до ваших файлов</li>
+  </ul>
+</section>
+<section>
+  <h2>Работает, но не до конца</h2>
+  <ul>
+    <li>Зелёный фон: у волос немного теряется край</li>
+    <li>Удаление фона: находит людей, но не предметы и не животных</li>
+    <li>3D: есть текст, фото и видео, модели из других программ не загружаются</li>
+    <li>Запись экрана: не работает на Mac и в Wayland</li>
+    <li>Windows, Linux и Mac: проверено пока на немногих настоящих компьютерах, а для Mac с Intel версии нет</li>
+  </ul>
+</section>
+<section>
+  <h2>Будет позже</h2>
+  <ul>
+    <li>Монтаж по тексту: удалили слова, и видео разрезано. Паузы убираются сами</li>
+    <li>Проекты из Premiere, Resolve и других программ и обратно, насколько позволяют их форматы</li>
+    <li>HDR, RAW с камер и копирование с карт памяти</li>
+    <li>Удаление предмета из кадра, увеличение и чистка старых съёмок</li>
+    <li>Разделение песни на голос, барабаны и остальное</li>
+    <li>Немецкий, испанский, французский и другие языки</li>
+    <li>Установщик, на который Windows не ругается</li>
+    <li>После 1.0: совместный монтаж в реальном времени, пульт в телефоне, трансляции</li>
+  </ul>
+</section>
+<section>
+  <h2>Не будет</h2>
+  <ul>
+    <li>Платных версий, водяных знаков, ограничений на экспорт и обязательной регистрации</li>
+    <li>Отправки ваших видео куда-либо без вашей просьбы</li>
+    <li>Собственного видеокодека, с этим хорошо справляется ffmpeg</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">Чего-то не хватает? <a href="https://github.com/rustcut/rustcut/issues/new/choose">Расскажите, что вы хотели сделать</a>. Это полезнее, чем название функции.</p>
+<p class="credit">Все 311 пунктов, с пометками, чего ещё не хватает, есть <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">в длинном списке</a> на английском.</p>
+</main>
+
+<footer>
+  <nav aria-label="Ссылки">
+    <a href="/ru/features/">Возможности</a>
+    <a href="/ru/install/">Установка</a>
+    <a href="/ru/roadmap/" aria-current="page">Планы</a>
+    <a href="/ru/safe/">Безопасность</a>
+    <a href="/ru/versions/">Версии</a>
+    <a href="/ru/help/">Помочь</a>
+    <a href="https://github.com/rustcut/rustcut">Код</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p>rustcut написан на Rust, лицензия <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Ваши видео принадлежат вам. Автор краба Ферриса <a href="https://rustacean.net">Karen Rustad Tölva</a>, ножницы наши.</p>
+</footer>
+</body>
+</html>

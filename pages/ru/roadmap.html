@@ -1,0 +1,51 @@
+title: Планы rustcut: что работает, что делаем сейчас, что будет потом
+short: Куда движется rustcut
+about: Готово {{done}} из {{all}}. Что работает, что делаем сейчас, что будет потом и чего не будет никогда.
+
+<h1>Планы</h1>
+<p>Версия 1.0 описана списком из {{all}} пунктов. Она выйдет, когда будут готовы все, дату мы не обещаем.</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, {{done}}fr) minmax(min-content, {{begun}}fr) minmax(min-content, {{open}}fr)">
+  <div class="clip"><b>{{done}}</b><small>готово</small></div>
+  <div class="clip"><b>{{begun}}</b><small>начато</small></div>
+  <div class="clip"><b>{{open}}</b><small>впереди</small></div>
+</figure>
+<p class="count">Подсчитано {{counted}}. «Готово» значит сделано и проверено. Пока никто не попробовал на настоящей технике или настоящих съёмках, пункт считается только начатым.</p>
+
+<div class="asks">
+<section>
+  <h2>Работает</h2>
+  <ul>
+{{works}}
+  </ul>
+</section>
+<section>
+  <h2>Делаем сейчас</h2>
+  <ul>
+{{building}}
+  </ul>
+</section>
+<section>
+  <h2>Работает, но не до конца</h2>
+  <ul>
+{{gaps}}
+  </ul>
+</section>
+<section>
+  <h2>Будет позже</h2>
+  <ul>
+{{later}}
+  </ul>
+</section>
+<section>
+  <h2>Не будет</h2>
+  <ul>
+    <li>Платных версий, водяных знаков, ограничений на экспорт и обязательной регистрации</li>
+    <li>Отправки ваших видео куда-либо без вашей просьбы</li>
+    <li>Собственного видеокодека, с этим хорошо справляется ffmpeg</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">Чего-то не хватает? <a href="https://github.com/rustcut/rustcut/issues/new/choose">Расскажите, что вы хотели сделать</a>. Это полезнее, чем название функции.</p>
+<p class="credit">Все {{all}} пунктов, с пометками, чего ещё не хватает, есть <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">в длинном списке</a> на английском.</p>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// The switch at the top leads to #en and #ru, and is remembered. Otherwise the first of the two that the browser asks for.
+try {
+  let lang = location.hash.slice(1);
+  if (lang === 'en') { localStorage.lang = lang; history.replaceState(null, '', location.pathname); }
+  else lang = localStorage.lang || navigator.languages.map(l => l.slice(0, 2)).find(l => l === 'en' || l === 'ru');
+  if (lang === 'ru') location.replace('/ru/help/' + location.hash);
+} catch {}
+</script>
+<title>Help out with rustcut, with and without code</title>
+<meta name="description" content="Try it, say where it hurts, translate it, or build a piece of it.">
+<link rel="canonical" href="https://rustcut.github.io/help/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/help/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/help/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Help out with rustcut">
+<meta property="og:description" content="Try it, say where it hurts, translate it, or build a piece of it.">
+<meta property="og:url" content="https://rustcut.github.io/help/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The rustcut crab with scissors for arms, beside the window of the program">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/" aria-label="rustcut, to the download"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Pages">
+    <a href="/features/">Features</a>
+    <a href="/install/">Install</a>
+    <a href="/roadmap/">Roadmap</a>
+    <a href="/safe/">Is it safe?</a>
+    <a href="/versions/">Versions</a>
+    <a href="/help/" aria-current="page">Help out</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <a href="/ru/help/#ru" lang="ru" hreflang="ru">Русский</a>
+</header>
+
+<main>
+<h1>Help out</h1>
+<p>You don’t have to write code for it. The most useful thing is to edit a video and tell us where it hurt.</p>
+
+<div class="asks">
+<section>
+  <h2><img src="/love.png" width="128" height="128" alt="">Never edited a video?</h2>
+  <div>
+    <p>Then you’re the one we need most, you see what we stopped seeing. <a href="/">Get rustcut</a>, do the tutorial, and tell us <a href="https://discord.gg/5M2BxscqTw">on Discord</a> where you got stuck.</p>
+  </div>
+</section>
+<section>
+  <h2>Something’s broken</h2>
+  <div>
+    <p>Say it on <a href="https://discord.gg/5M2BxscqTw">Discord</a> or <a href="https://github.com/rustcut/rustcut/issues/new/choose">at GitHub</a>, in any language. In rustcut, Settings, Check this computer makes a report that answers most of what we’d ask. A picture or a short video of it helps too.</p>
+    <p>If it could be used against people, please <a href="/safe/#report">tell only us</a>.</p>
+  </div>
+</section>
+<section>
+  <h2>Try what nobody has tried</h2>
+  <div>
+    <p>We don’t own much hardware. A webcam, a graphics card from Intel, a real Mac, a laptop with 4 GB of memory, footage from your camera or phone, a film of two hours: if you have one of these, start rustcut on it and say what happens.</p>
+  </div>
+</section>
+<section>
+  <h2>Translate</h2>
+  <div>
+    <p>rustcut speaks English and Russian. All its sentences are in one file that any text editor or <a href="https://poedit.net">Poedit</a> opens. If you speak another language at home, <a href="https://github.com/rustcut/rustcut/blob/main/docs/RECIPES.md">here’s how to add it</a>. And if something in the English or the Russian sounds off, tell us that too.</p>
+  </div>
+</section>
+<section>
+  <h2>Write code</h2>
+  <div>
+    <p><a href="https://github.com/rustcut/rustcut/issues/4">Up for grabs</a> is a list of things nobody’s working on, from an evening to a few weeks. Write a comment with the number, then it’s yours and nobody builds it twice. <a href="https://github.com/rustcut/rustcut/blob/main/CONTRIBUTING.md">How to build and test it</a> is short.</p>
+    <p>Three rules: one thing for each pull request. Ideas from other editors are welcome, their code isn’t. And nothing that sends anything anywhere without being asked.</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <nav aria-label="Links">
+    <a href="/features/">Features</a>
+    <a href="/install/">Install</a>
+    <a href="/roadmap/">Roadmap</a>
+    <a href="/safe/">Is it safe?</a>
+    <a href="/versions/">Versions</a>
+    <a href="/help/" aria-current="page">Help out</a>
+    <a href="https://github.com/rustcut/rustcut">Code</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p>rustcut is written in Rust and is under the <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Your videos are yours. Ferris the crab is by <a href="https://rustacean.net">Karen Rustad Tölva</a>, the scissors are ours.</p>
+</footer>
+</body>
+</html>

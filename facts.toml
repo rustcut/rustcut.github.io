@@ -31,13 +31,9 @@ works = [
 building = [
   "Editing with several cameras",
   "Plugins",
-  "Real 10 bit, from the file to the export",
-  "A closed room for ffmpeg, so that a video made to do harm can’t get at your files",
 ]
 building_multicam = [
   "Plugins",
-  "Real 10 bit, from the file to the export",
-  "A closed room for ffmpeg, so that a video made to do harm can’t get at your files",
 ]
 gaps = [
   "Green screen: hair loses some of its edge",
@@ -55,6 +51,8 @@ gaps_multicam = [
   "Windows, Linux and Mac: tried on few real computers so far, and there’s nothing for Intel Macs",
 ]
 later = [
+  "Real 10 bit, from the file to the export",
+  "A closed room for ffmpeg, so that a video made to do harm can’t get at your files",
   "Cutting a video by deleting words from its text, and removing pauses by itself",
   "Projects from and to Premiere, Resolve and others, as far as their formats allow",
   "HDR, camera RAW, and copying from camera cards",
@@ -96,13 +94,9 @@ works = [
 building = [
   "Монтаж с нескольких камер",
   "Плагины",
-  "Настоящие 10 бит, от файла до экспорта",
-  "Изоляция ffmpeg, чтобы вредоносное видео не добралось до ваших файлов",
 ]
 building_multicam = [
   "Плагины",
-  "Настоящие 10 бит, от файла до экспорта",
-  "Изоляция ffmpeg, чтобы вредоносное видео не добралось до ваших файлов",
 ]
 gaps = [
   "Зелёный фон: у волос немного теряется край",
@@ -120,6 +114,8 @@ gaps_multicam = [
   "Windows, Linux и Mac: проверено пока на немногих настоящих компьютерах, а для Mac с Intel версии нет",
 ]
 later = [
+  "Настоящие 10 бит, от файла до экспорта",
+  "Изоляция ffmpeg, чтобы вредоносное видео не добралось до ваших файлов",
   "Монтаж по тексту: удалили слова, и видео разрезано. Паузы убираются сами",
   "Проекты из Premiere, Resolve и других программ и обратно, насколько позволяют их форматы",
   "HDR, RAW с камер и копирование с карт памяти",

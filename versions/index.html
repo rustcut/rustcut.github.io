@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// The switch at the top leads to #en and #ru, and is remembered. Otherwise the first of the two that the browser asks for.
+try {
+  let lang = location.hash.slice(1);
+  if (lang === 'en') { localStorage.lang = lang; history.replaceState(null, '', location.pathname); }
+  else lang = localStorage.lang || navigator.languages.map(l => l.slice(0, 2)).find(l => l === 'en' || l === 'ru');
+  if (lang === 'ru') location.replace('/ru/versions/' + location.hash);
+} catch {}
+</script>
+<title>All versions of rustcut, with what’s new and the files</title>
+<meta name="description" content="What’s new in each version, and its files for Windows, Linux and Mac.">
+<link rel="canonical" href="https://rustcut.github.io/versions/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/versions/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/versions/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="All versions of rustcut">
+<meta property="og:description" content="What’s new in each version, and its files for Windows, Linux and Mac.">
+<meta property="og:url" content="https://rustcut.github.io/versions/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The rustcut crab with scissors for arms, beside the window of the program">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/" aria-label="rustcut, to the download"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Pages">
+    <a href="/install/">Install</a>
+    <a href="/safe/">Is it safe?</a>
+    <a href="/versions/" aria-current="page">Versions</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <a href="/ru/versions/#ru" lang="ru" hreflang="ru">Русский</a>
+</header>
+
+<main>
+<h1>All versions</h1>
+<p>You don’t have to come back here for updates, rustcut tells you about them. <a href="/">The first page</a> has the newest one for your computer.</p>
+
+<div id="versions" data-size="{mb}&nbsp;MB" data-none="No file">
+  <p class="instead">The list with all files is <a href="https://github.com/rustcut/rustcut/releases">at GitHub</a>.</p>
+</div>
+<p class="gone">Everything before 0.3.0-beta.4 is gone on purpose. Opening a project from a stranger <a href="/safe/">wasn’t safe</a> in those.</p>
+<script src="/site.js"></script>
+<script src="/versions.js"></script>
+</main>
+
+<footer>
+  <nav aria-label="Links">
+    <a href="/install/">Install</a>
+    <a href="/safe/">Is it safe?</a>
+    <a href="/versions/" aria-current="page">Versions</a>
+    <a href="https://github.com/rustcut/rustcut">Code</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p>rustcut is written in Rust and is under the <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Your videos are yours. Ferris the crab is by <a href="https://rustacean.net">Karen Rustad Tölva</a>, the scissors are ours.</p>
+</footer>
+</body>
+</html>

@@ -120,7 +120,18 @@ function film() {
   });
 }
 
+// The page about installing: the own system first and open, the others closed. On a phone all are.
+function own(all) {
+  const mine = all.querySelector('#on-' + system(navigator));
+  for (const d of all.children) d.open = d === mine;
+  if (mine) all.prepend(mine);
+}
+
 if (typeof document !== 'undefined') {
-  page();
-  document.addEventListener('DOMContentLoaded', film);
+  if (document.querySelector('.track')) {
+    page();
+    document.addEventListener('DOMContentLoaded', film);
+  }
+  const systems = document.querySelector('.systems');
+  if (systems) own(systems);
 }

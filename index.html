@@ -9,11 +9,11 @@ try {
   let lang = location.hash.slice(1);
   if (lang === 'en') { localStorage.lang = lang; history.replaceState(null, '', location.pathname); }
   else lang = localStorage.lang || navigator.languages.map(l => l.slice(0, 2)).find(l => l === 'en' || l === 'ru');
-  if (lang === 'ru') location.replace('ru/');
+  if (lang === 'ru') location.replace('/ru/' + location.hash);
 } catch {}
 </script>
 <title>rustcut, a free video editor for Windows, Linux and Mac</title>
-<meta name="description" content="No account, no watermark, no “Pro” on the export button. The page finds the right file for your computer.">
+<meta name="description" content="For Windows, Linux and Mac. No account, no watermark, no “Pro” on the export button.">
 <link rel="canonical" href="https://rustcut.github.io/">
 <link rel="alternate" hreflang="en" href="https://rustcut.github.io/">
 <link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/">
@@ -28,16 +28,20 @@ try {
 <meta property="og:image:alt" content="The rustcut crab with scissors for arms, beside the window of the program">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ff8038">
-<link rel="icon" href="icon.svg">
-<link rel="preload" href="fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <header>
-  <a href="./" aria-label="rustcut"><img src="icon.svg" alt=""></a>
+  <a href="/" aria-label="rustcut, to the download"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Pages">
+    <a href="/install/">Install</a>
+    <a href="/safe/">Is it safe?</a>
+    <a href="/versions/">Versions</a>
+  </nav>
   <a href="https://discord.gg/5M2BxscqTw">Discord</a>
-  <a href="https://github.com/rustcut/rustcut">Code</a>
-  <a href="ru/#ru" lang="ru" hreflang="ru">Русский</a>
+  <a href="/ru/#ru" lang="ru" hreflang="ru">Русский</a>
 </header>
 
 <main>
@@ -83,7 +87,7 @@ try {
   <p data-for="intel" hidden>This Mac has an Intel chip. If you have another computer, its file is here too.</p>
   <p data-for="phone" hidden>Open the link on your computer, the right file is waiting there.</p>
   <svg class="crab" viewBox="0 0 512 512" aria-hidden="true">
-    <image href="crab.svg" width="512" height="512"/>
+    <image href="/crab.svg" width="512" height="512"/>
     <g transform="translate(256 256) scale(.415) translate(-593 -190)">
       <path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#a8a29b"/>
       <g transform="translate(1186 0) scale(-1 1)"><path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#eeeae4"/></g>
@@ -102,7 +106,7 @@ try {
     <li>Windows may warn about an unknown publisher. Click “More info”, then “Run anyway”.</li>
   </ol>
   <p>It warns because a certificate for signing costs money every year, and rustcut makes none.
-  <a href="https://github.com/rustcut/rustcut/blob/main/docs/INSTALL.md#is-it-safe">Is it safe?</a></p>
+  <a href="/safe/">Is it safe?</a></p>
 </section>
 <section class="steps" id="steps-linux" tabindex="-1" aria-labelledby="next-linux">
   <h2 id="next-linux">Next, on Linux</h2>
@@ -112,7 +116,7 @@ try {
     <li>Start “rustcut” from the folder.</li>
   </ol>
   <p>Nothing has to be installed but the driver of your graphics card.
-  <a href="https://github.com/rustcut/rustcut/blob/main/docs/INSTALL.md#is-it-safe">Is it safe?</a></p>
+  <a href="/safe/">Is it safe?</a></p>
 </section>
 <section class="steps" id="steps-mac" tabindex="-1" aria-labelledby="next-mac">
   <h2 id="next-mac">Next, on your Mac</h2>
@@ -124,15 +128,15 @@ try {
     <li>Confirm with “Open Anyway” and your password. That is needed once.</li>
   </ol>
   <p>macOS stops it because rustcut is not signed with a paid Apple certificate.
-  <a href="https://github.com/rustcut/rustcut/blob/main/docs/INSTALL.md#is-it-safe">Is it safe?</a></p>
+  <a href="/safe/">Is it safe?</a></p>
   <p>The Mac version is new and was only tried on machines at GitHub so far. <a href="https://discord.gg/5M2BxscqTw">Tell us</a> how it goes on yours.</p>
 </section>
-<script src="site.js"></script>
+<script src="/site.js"></script>
 
 <figure>
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="still.webp">
-    <img src="moving.webp" width="1200" height="750" alt="The window of rustcut. A desert turns black and white, then into an old photo, then warm. A title is typed into it and becomes gold. It stands in the sand and throws a shadow.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="/still.webp">
+    <img src="/moving.webp" width="1200" height="750" alt="The window of rustcut. A desert turns black and white, then into an old photo, then warm. A title is typed into it and becomes gold. It stands in the sand and throws a shadow.">
   </picture>
   <figcaption>
     <span>Recorded in rustcut, in one take. The film is <a href="https://durian.blender.org">Sintel</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>.</span>
@@ -146,21 +150,22 @@ try {
     <p>You cut your clips, put titles, effects, colour and music on them, and export the video. rustcut also writes the captions, on your own computer. It keeps a face blurred while it moves, and it finds the beat in a song.</p>
   </div>
   <div>
-    <h2><img src="cry.png" width="128" height="128" alt="">What it can’t do yet</h2>
+    <h2><img src="/cry.png" width="128" height="128" alt="">What it can’t do yet</h2>
     <p>Edit several cameras at once, plugins, Intel Macs. The <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">roadmap</a> has the long list.</p>
     <p>We know some of its bugs, you’ll find the others. Your project saves itself, but don’t start with the video that’s due tomorrow.</p>
   </div>
 </div>
 
-<p class="say">Something broke, or you’ve been looking for a button for five minutes? <a href="https://discord.gg/5M2BxscqTw">Tell us on Discord</a>. <img src="love.png" width="128" height="128" alt=""></p>
+<p class="say">Something broke, or you’ve been looking for a button for five minutes? <a href="https://discord.gg/5M2BxscqTw">Tell us on Discord</a>. <img src="/love.png" width="128" height="128" alt=""></p>
 </main>
 
 <footer>
   <nav aria-label="Links">
-    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+    <a href="/install/">Install</a>
+    <a href="/safe/">Is it safe?</a>
+    <a href="/versions/">Versions</a>
     <a href="https://github.com/rustcut/rustcut">Code</a>
-    <a href="https://github.com/rustcut/rustcut/blob/main/docs/INSTALL.md#is-it-safe">Is it safe?</a>
-    <a href="https://github.com/rustcut/rustcut/releases">All versions</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
   </nav>
   <p>rustcut is written in Rust and is under the <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Your videos are yours. Ferris the crab is by <a href="https://rustacean.net">Karen Rustad Tölva</a>, the scissors are ours.</p>
 </footer>

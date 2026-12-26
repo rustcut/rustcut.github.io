@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+<!--if english-->
+// The switch at the top leads to #en and #ru, and is remembered. Otherwise the first of the two that the browser asks for.
+try {
+  let lang = location.hash.slice(1);
+  if (lang === 'en') { localStorage.lang = lang; history.replaceState(null, '', location.pathname); }
+  else lang = localStorage.lang || navigator.languages.map(l => l.slice(0, 2)).find(l => l === 'en' || l === 'ru');
+  if (lang === 'ru') location.replace('{{other}}' + location.hash);
+} catch {}
+<!--else-->
+// chosen with the switch, see the English page
+try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceState(null, '', location.pathname); } } catch {}
+<!--end-->
+</script>
+<title>{{title}}</title>
+<meta name="description" content="{{about}}">
+<link rel="canonical" href="https://rustcut.github.io{{here}}">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/{{path}}">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/{{path}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="{{short}}">
+<meta property="og:description" content="{{about}}">
+<meta property="og:url" content="https://rustcut.github.io{{here}}">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{picture}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="{{root}}" aria-label="{{home}}"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="{{pages}}">
+    {{menu}}
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <!--if english--><a href="{{other}}#ru" lang="ru" hreflang="ru">Русский</a><!--else--><a href="{{other}}#en" lang="en" hreflang="en">English</a><!--end-->
+
+</header>
+
+<main>
+{{body}}</main>
+
+<footer>
+  <nav aria-label="{{links}}">
+    {{menu}}
+    <a href="https://github.com/rustcut/rustcut">{{code}}</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p>{{foot}}</p>
+</footer>
+</body>
+</html>

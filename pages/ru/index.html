@@ -1,0 +1,116 @@
+title: rustcut, бесплатный видеоредактор для Windows, Linux и Mac
+short: rustcut, бесплатный видеоредактор
+about: Для Windows, Linux и Mac. Без регистрации, без водяных знаков, без платных функций.
+
+<h1>Бесплатный видеоредактор rustcut</h1>
+<p>Без регистрации, без водяных знаков и без кнопки «Купить Pro» на экспорте. Пока бета.</p>
+
+<div class="tape">
+<div class="track" data-about="Версия {version}, {mb} МБ, {date}" data-size="{mb} МБ"
+  data-later="Новая версия для этой системы появится через несколько минут. Предыдущая есть на GitHub."
+  data-copied="Скопировано. Вставьте в чат с самим собой." data-type="Наберите rustcut.github.io на компьютере.">
+  <button class="clip" id="phone" hidden>
+    <span class="name">rustcut.github.io</span>
+    <b>Отправить ссылку на компьютер</b>
+    <small aria-live="polite">На телефоне и планшете rustcut не работает.</small>
+  </button>
+  <div class="clip" id="intel" hidden>
+    <span class="name">Mac с Intel</span>
+    <b>Для Mac с Intel пока нет</b>
+    <small>Файл для Mac запустится только на чипе Apple, от M1.</small>
+  </div>
+  <a class="clip" id="windows" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">windows.zip</span><span class="short">windows.zip</span></span>
+    <b><span class="long">Скачать для Windows</span><span class="short">Windows</span></b>
+    <small><span class="long">Последняя версия, на GitHub</span><span class="short">На GitHub</span></small>
+  </a>
+  <a class="clip" id="linux" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">linux.tar.gz</span><span class="short">linux.tar.gz</span></span>
+    <b><span class="long">Скачать для Linux</span><span class="short">Linux</span></b>
+    <small><span class="long">Последняя версия, на GitHub</span><span class="short">На GitHub</span></small>
+  </a>
+  <a class="clip" id="mac" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">macos.tar.gz</span><span class="short">macos.tar.gz</span></span>
+    <b><span class="long">Скачать для Mac</span><span class="short">Mac</span></b>
+    <small><span class="long">Последняя версия, на GitHub</span><span class="short">На GitHub</span></small>
+  </a>
+</div>
+
+<div class="lane">
+  <p data-for="none">Есть для Windows 10 и 11, для Linux на обычном ПК и для Mac с чипом Apple. Выберите свою систему.</p>
+  <p data-for="windows" hidden>Подойдёт Windows 10 или 11.</p>
+  <p data-for="linux" hidden>Подойдёт Ubuntu 20.04, Debian 10, Fedora 29 и всё, что новее, на обычном ПК.</p>
+  <p data-for="mac" hidden>Нужен Mac с чипом Apple, от M1, и macOS 11 или новее. Какой чип у вас, написано в меню Apple, пункт «Об этом Mac».</p>
+  <p data-for="intel" hidden>В этом Mac стоит Intel. Если есть другой компьютер, файл для него тоже здесь.</p>
+  <p data-for="phone" hidden>Откройте ссылку на компьютере, там сразу будет нужный файл.</p>
+  <svg class="crab" viewBox="0 0 512 512" aria-hidden="true">
+    <image href="/crab.svg" width="512" height="512"/>
+    <g transform="translate(256 256) scale(.415) translate(-593 -190)">
+      <path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#a8a29b"/>
+      <g transform="translate(1186 0) scale(-1 1)"><path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#eeeae4"/></g>
+      <circle cx="593" cy="-42" r="30" fill="#1b1b1b"/>
+    </g>
+  </svg>
+</div>
+</div>
+
+<section class="steps" id="steps-windows" tabindex="-1" aria-labelledby="next-windows">
+  <h2 id="next-windows">Что дальше на Windows</h2>
+  <p class="github">На странице GitHub скачайте файл, который заканчивается на windows.zip.</p>
+  <ol>
+    <li>Распакуйте архив в отдельную папку.</li>
+    <li>Запустите rustcut.exe. Остальные файлы из архива должны лежать рядом.</li>
+    <li>Windows может предупредить, что издатель неизвестен. Нажмите «Подробнее», затем «Выполнить в любом случае».</li>
+  </ol>
+  <p>Предупреждение убирает только платный сертификат. Платить за него надо каждый год, а rustcut денег не приносит.
+  <a href="/ru/safe/">Безопасно ли это?</a></p>
+</section>
+<section class="steps" id="steps-linux" tabindex="-1" aria-labelledby="next-linux">
+  <h2 id="next-linux">Что дальше на Linux</h2>
+  <p class="github">На странице GitHub скачайте файл, который заканчивается на linux.tar.gz.</p>
+  <ol>
+    <li>Распакуйте архив.</li>
+    <li>Запустите файл rustcut из папки.</li>
+  </ol>
+  <p>Ставить ничего не нужно, кроме драйвера видеокарты.
+  <a href="/ru/safe/">Безопасно ли это?</a></p>
+</section>
+<section class="steps" id="steps-mac" tabindex="-1" aria-labelledby="next-mac">
+  <h2 id="next-mac">Что дальше на Mac</h2>
+  <p class="github">На странице GitHub скачайте файл, который заканчивается на macos.tar.gz.</p>
+  <ol>
+    <li>Откройте файл двойным щелчком и перетащите rustcut в папку «Программы».</li>
+    <li>Запустите rustcut. macOS сообщит, что не смогла проверить программу. Нажмите «Готово», а не «Переместить в Корзину».</li>
+    <li>Откройте меню Apple, «Системные настройки», «Конфиденциальность и безопасность». Внизу, в разделе «Безопасность», нажмите «Все равно открыть». Кнопка видна примерно час.</li>
+    <li>Ещё раз нажмите «Все равно открыть» и введите пароль. Так нужно сделать только один раз.</li>
+  </ol>
+  <p>macOS останавливает программу, потому что у rustcut нет платного сертификата Apple.
+  <a href="/ru/safe/">Безопасно ли это?</a></p>
+  <p>Версия для Mac новая, пока её проверяли только на машинах GitHub. <a href="https://discord.gg/5M2BxscqTw">Расскажите</a>, как она работает у вас.</p>
+</section>
+<script src="/site.js"></script>
+
+<figure>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="/still.webp">
+    <img src="/moving.webp" width="1200" height="750" alt="Окно rustcut. Пустыня становится чёрно-белой, потом старой фотографией, потом тёплой. В кадре набирают титр, он становится золотым, стоит в песке и отбрасывает тень.">
+  </picture>
+  <figcaption>
+    <span>Запись самой программы, одним дублем. Фильм: <a href="https://durian.blender.org">Sintel</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>.</span>
+    <button type="button" hidden data-stop="Остановить" data-play="Запустить"></button>
+  </figcaption>
+</figure>
+
+<div class="what">
+  <div>
+    <h2>Что умеет</h2>
+    <p>В rustcut режут клипы, добавляют титры, эффекты, цвет и музыку и экспортируют готовое видео. Субтитры из речи rustcut пишет сам, прямо на вашем компьютере. Размытие следует за лицом, а склейки можно ставить по битам музыки.</p>
+  </div>
+  <div>
+    <h2><img src="/cry.png" width="128" height="128" alt="">Чего пока нет</h2>
+    <p>{{cant}} Полный <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">список планов</a> есть на английском.</p>
+    <p>Часть ошибок мы знаем, остальные найдёте вы. Проект сохраняется сам, но не начинайте с видео, которое сдавать завтра.</p>
+  </div>
+</div>
+
+<p class="say">Что-то сломалось или пять минут не находится кнопка? <a href="https://discord.gg/5M2BxscqTw">Напишите нам в Discord</a>. <img src="/love.png" width="128" height="128" alt=""></p>

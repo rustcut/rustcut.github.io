@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-// chosen with the switch, see ../index.html
+// chosen with the switch, see the English page
 try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceState(null, '', location.pathname); } } catch {}
 </script>
 <title>rustcut, бесплатный видеоредактор для Windows, Linux и Mac</title>
-<meta name="description" content="Без регистрации, без водяных знаков, без платных функций. Нужный файл страница подберёт сама.">
+<meta name="description" content="Для Windows, Linux и Mac. Без регистрации, без водяных знаков, без платных функций.">
 <link rel="canonical" href="https://rustcut.github.io/ru/">
 <link rel="alternate" hreflang="en" href="https://rustcut.github.io/">
 <link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/">
@@ -23,16 +23,20 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
 <meta property="og:image:alt" content="Краб rustcut с ножницами вместо клешней и окно программы">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ff8038">
-<link rel="icon" href="../icon.svg">
-<link rel="preload" href="../fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <header>
-  <a href="./" aria-label="rustcut"><img src="../icon.svg" alt=""></a>
+  <a href="/ru/" aria-label="rustcut, к скачиванию"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Страницы">
+    <a href="/ru/install/">Установка</a>
+    <a href="/ru/safe/">Безопасность</a>
+    <a href="/ru/versions/">Версии</a>
+  </nav>
   <a href="https://discord.gg/5M2BxscqTw">Discord</a>
-  <a href="https://github.com/rustcut/rustcut">Код</a>
-  <a href="../#en" lang="en" hreflang="en">English</a>
+  <a href="/#en" lang="en" hreflang="en">English</a>
 </header>
 
 <main>
@@ -78,7 +82,7 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
   <p data-for="intel" hidden>В этом Mac стоит Intel. Если есть другой компьютер, файл для него тоже здесь.</p>
   <p data-for="phone" hidden>Откройте ссылку на компьютере, там сразу будет нужный файл.</p>
   <svg class="crab" viewBox="0 0 512 512" aria-hidden="true">
-    <image href="../crab.svg" width="512" height="512"/>
+    <image href="/crab.svg" width="512" height="512"/>
     <g transform="translate(256 256) scale(.415) translate(-593 -190)">
       <path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#a8a29b"/>
       <g transform="translate(1186 0) scale(-1 1)"><path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#eeeae4"/></g>
@@ -97,7 +101,7 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
     <li>Windows может предупредить, что издатель неизвестен. Нажмите «Подробнее», затем «Выполнить в любом случае».</li>
   </ol>
   <p>Предупреждение убирает только платный сертификат. Платить за него надо каждый год, а rustcut денег не приносит.
-  <a href="https://github.com/rustcut/rustcut/blob/main/docs/INSTALL.md#is-it-safe">Безопасно ли это?</a></p>
+  <a href="/ru/safe/">Безопасно ли это?</a></p>
 </section>
 <section class="steps" id="steps-linux" tabindex="-1" aria-labelledby="next-linux">
   <h2 id="next-linux">Что дальше на Linux</h2>
@@ -107,7 +111,7 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
     <li>Запустите файл rustcut из папки.</li>
   </ol>
   <p>Ставить ничего не нужно, кроме драйвера видеокарты.
-  <a href="https://github.com/rustcut/rustcut/blob/main/docs/INSTALL.md#is-it-safe">Безопасно ли это?</a></p>
+  <a href="/ru/safe/">Безопасно ли это?</a></p>
 </section>
 <section class="steps" id="steps-mac" tabindex="-1" aria-labelledby="next-mac">
   <h2 id="next-mac">Что дальше на Mac</h2>
@@ -119,15 +123,15 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
     <li>Ещё раз нажмите «Все равно открыть» и введите пароль. Так нужно сделать только один раз.</li>
   </ol>
   <p>macOS останавливает программу, потому что у rustcut нет платного сертификата Apple.
-  <a href="https://github.com/rustcut/rustcut/blob/main/docs/INSTALL.md#is-it-safe">Безопасно ли это?</a></p>
+  <a href="/ru/safe/">Безопасно ли это?</a></p>
   <p>Версия для Mac новая, пока её проверяли только на машинах GitHub. <a href="https://discord.gg/5M2BxscqTw">Расскажите</a>, как она работает у вас.</p>
 </section>
-<script src="../site.js"></script>
+<script src="/site.js"></script>
 
 <figure>
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="../still.webp">
-    <img src="../moving.webp" width="1200" height="750" alt="Окно rustcut. Пустыня становится чёрно-белой, потом старой фотографией, потом тёплой. В кадре набирают титр, он становится золотым, стоит в песке и отбрасывает тень.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="/still.webp">
+    <img src="/moving.webp" width="1200" height="750" alt="Окно rustcut. Пустыня становится чёрно-белой, потом старой фотографией, потом тёплой. В кадре набирают титр, он становится золотым, стоит в песке и отбрасывает тень.">
   </picture>
   <figcaption>
     <span>Запись самой программы, одним дублем. Фильм: <a href="https://durian.blender.org">Sintel</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>.</span>
@@ -141,21 +145,22 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
     <p>В rustcut режут клипы, добавляют титры, эффекты, цвет и музыку и экспортируют готовое видео. Субтитры из речи rustcut пишет сам, прямо на вашем компьютере. Размытие следует за лицом, а склейки можно ставить по битам музыки.</p>
   </div>
   <div>
-    <h2><img src="../cry.png" width="128" height="128" alt="">Чего пока нет</h2>
+    <h2><img src="/cry.png" width="128" height="128" alt="">Чего пока нет</h2>
     <p>Монтажа с нескольких камер, плагинов и версии для Mac с Intel. Полный <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">список планов</a> есть на английском.</p>
     <p>Часть ошибок мы знаем, остальные найдёте вы. Проект сохраняется сам, но не начинайте с видео, которое сдавать завтра.</p>
   </div>
 </div>
 
-<p class="say">Что-то сломалось или пять минут не находится кнопка? <a href="https://discord.gg/5M2BxscqTw">Напишите нам в Discord</a>. <img src="../love.png" width="128" height="128" alt=""></p>
+<p class="say">Что-то сломалось или пять минут не находится кнопка? <a href="https://discord.gg/5M2BxscqTw">Напишите нам в Discord</a>. <img src="/love.png" width="128" height="128" alt=""></p>
 </main>
 
 <footer>
   <nav aria-label="Ссылки">
-    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+    <a href="/ru/install/">Установка</a>
+    <a href="/ru/safe/">Безопасность</a>
+    <a href="/ru/versions/">Версии</a>
     <a href="https://github.com/rustcut/rustcut">Код</a>
-    <a href="https://github.com/rustcut/rustcut/blob/main/docs/INSTALL.md#is-it-safe">Безопасно ли это?</a>
-    <a href="https://github.com/rustcut/rustcut/releases">Все версии</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
   </nav>
   <p>rustcut написан на Rust, лицензия <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Ваши видео принадлежат вам. Автор краба Ферриса <a href="https://rustacean.net">Karen Rustad Tölva</a>, ножницы наши.</p>
 </footer>

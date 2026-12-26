@@ -1,5 +1,6 @@
 // node test.mjs
 import assert from 'node:assert';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 const { system, files } = new Function(readFileSync(new URL('site.js', import.meta.url)) + '; return { system, files }')();
 
@@ -21,4 +22,17 @@ const found = files({ assets: [
   asset('rustcut-1-macos.tar.gz', 'starter'), asset('rustcut-1-linux.tar.gz', 'uploaded', 'https://example.com/'),
 ] });
 assert.deepEqual(found, { windows: { url: at + 'rustcut-1-windows.zip', name: 'rustcut-1-windows.zip', mb: 47 } });
+
+const { notes } = new Function(readFileSync(new URL('versions.js', import.meta.url)) + '; return { notes }')();
+const plain = text => ({ kind: '', text });
+assert.deepEqual(notes('Required: this\n\n**New**\n- One `x`\n  goes on\n- [b](https://a.b/c) and **d**\r\n\nEnd'), [
+  { kind: 'p', parts: [plain('Required: this')] },
+  { kind: 'h3', parts: [plain('New')] },
+  { kind: 'li', parts: [plain('One '), { kind: 'code', text: 'x' }, plain(' goes on')] },
+  { kind: 'li', parts: [{ kind: 'a', text: 'b', href: 'https://a.b/c' }, plain(' and '), { kind: 'b', text: 'd' }] },
+  { kind: 'p', parts: [plain('End')] },
+]);
+// neither HTML nor another kind of address becomes anything but text
+assert.deepEqual(notes('<img src=x onerror=alert(1)> [a](javascript:alert(1))')[0].parts.map(p => p.kind), ['', '', '']);
+execFileSync('python3', ['make.py', '--check'], { cwd: new URL('.', import.meta.url) }); // the pages are those of the sources
 console.log('ok');

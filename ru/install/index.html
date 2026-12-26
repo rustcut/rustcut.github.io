@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// chosen with the switch, see the English page
+try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceState(null, '', location.pathname); } } catch {}
+</script>
+<title>Как установить rustcut на Windows, Linux и Mac и с чего начать</title>
+<meta name="description" content="Распаковать, запустить, что нажать при предупреждении, обновления, прокси и как всё удалить.">
+<link rel="canonical" href="https://rustcut.github.io/ru/install/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/install/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/install/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Как установить rustcut">
+<meta property="og:description" content="Распаковать, запустить, что нажать при предупреждении, обновления, прокси и как всё удалить.">
+<meta property="og:url" content="https://rustcut.github.io/ru/install/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Краб rustcut с ножницами вместо клешней и окно программы">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/ru/" aria-label="rustcut, к скачиванию"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Страницы">
+    <a href="/ru/install/" aria-current="page">Установка</a>
+    <a href="/ru/safe/">Безопасность</a>
+    <a href="/ru/versions/">Версии</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <a href="/install/#en" lang="en" hreflang="en">English</a>
+</header>
+
+<main>
+<h1>Установка и первые шаги</h1>
+<p>Установщика нет: rustcut достаточно распаковать и запустить. Если файла ещё нет, <a href="/ru/">сначала скачайте его</a>.</p>
+
+<div class="systems">
+<details open id="on-windows">
+  <summary><h2>Windows 10 и 11</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>Распакуйте архив в отдельную папку. Program Files не подойдёт: при обновлении rustcut записывает новые файлы в свою папку, а там ему нельзя.</li>
+    <li>Запустите rustcut.exe. Остальные файлы из архива должны лежать рядом.</li>
+    <li>Windows может предупредить, что издатель неизвестен. Нажмите «Подробнее», затем «Выполнить в любом случае». <a href="/ru/safe/">Откуда предупреждение</a>.</li>
+  </ol>
+  </div><div>
+  <h3>Как удалить</h3>
+  <p>Удалите папку с программой. Останутся ещё две, их имена можно вставить в адресную строку Проводника:</p>
+  <dl>
+    <dt>%APPDATA%\rustcut</dt><dd>Настройки, черновики и последние десять версий каждого проекта. Загляните туда, прежде чем удалять.</dd>
+    <dt>%LOCALAPPDATA%\rustcut</dt><dd>Кэш и модели для субтитров и фона.</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-linux">
+  <summary><h2>Linux</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>Нужна glibc 2.28 или новее, то есть Ubuntu 20.04, Debian 10, Fedora 29 и всё, что вышло после них.</li>
+    <li>Распакуйте архив в папку, которая принадлежит вам, иначе обновления не смогут установиться.</li>
+    <li>Запустите в ней файл rustcut.</li>
+  </ol>
+  <h3>Драйвер видеокарты</h3>
+  <p>Кроме него ничего ставить не надо. rustcut рисует через Vulkan, а если Vulkan нет, через OpenGL. Если появилась надпись «нет подходящего драйвера видеокарты», установите драйвер для своей карты. Экспорт сначала пробует видеокарту. Если не выходит, видео считает процессор, просто медленнее.</p>
+  <p>Запись экрана пока не работает в Wayland, для неё войдите в сеанс X11.</p>
+  </div><div>
+  <h3>Как удалить</h3>
+  <p>Удалите папку с программой и ещё три:</p>
+  <dl>
+    <dt>~/.config/rustcut</dt><dd>Настройки, черновики и последние десять версий каждого проекта. Загляните туда, прежде чем удалять.</dd>
+    <dt>~/.cache/rustcut</dt><dd>Кэш.</dd>
+    <dt>~/.local/share/rustcut</dt><dd>Модели для субтитров и фона.</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-mac">
+  <summary><h2>Mac с M1 или новее</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>Нужна macOS 11 или новее. Откройте файл двойным щелчком и перетащите rustcut в папку «Программы».</li>
+    <li>Запустите rustcut. macOS сообщит, что не смогла проверить программу. Нажмите «Готово», а не «Переместить в Корзину».</li>
+    <li>Откройте меню Apple, «Системные настройки», «Конфиденциальность и безопасность». Внизу, в разделе «Безопасность», нажмите «Все равно открыть». Кнопка видна примерно час.</li>
+    <li>Ещё раз нажмите «Все равно открыть» и введите пароль. Так нужно сделать только один раз, обновления запускаются сразу.</li>
+  </ol>
+  <p>Версия для Mac новая, пока её проверяли только на машинах GitHub. <a href="https://discord.gg/5M2BxscqTw">Расскажите</a>, как она работает у вас. Записывать экран и веб-камеру она пока не умеет, а для Mac с Intel версии нет.</p>
+  </div><div>
+  <h3>Как удалить</h3>
+  <p>Перетащите rustcut из «Программ» в Корзину, а за ним ещё две папки:</p>
+  <dl>
+    <dt>~/Library/Application Support/rustcut</dt><dd>Настройки, черновики, последние десять версий каждого проекта и модели. Загляните туда, прежде чем удалять.</dd>
+    <dt>~/Library/Caches/rustcut</dt><dd>Кэш.</dd>
+  </dl>
+  </div></div>
+</details>
+</div>
+<script src="/site.js"></script>
+
+<div class="first">
+  <h2>Первые минуты</h2>
+  <picture><img src="/tutorial-ru.webp" width="1400" height="860" loading="lazy" alt="Обучение в rustcut: окно затемнено, кроме одной части, и рядом написано, что с ней сделать."></picture>
+  <div>
+    <p><b>Никогда не монтировали?</b> При первом запуске rustcut предложит обучение. За несколько минут вы сами смонтируете короткий фильм, на настоящих кнопках. Потом обучение можно найти в меню «Справка».</p>
+    <p><b>Уже монтировали?</b> Перетащите файлы из папки в окно. Проект сохраняется сам. В настройках, в разделе с клавишами, есть раскладки Premiere, Resolve, Final Cut, After Effects, Vegas и CapCut. Всё остальное находит Ctrl+P.</p>
+    <p><b>Застряли?</b> Спросите <a href="https://discord.gg/5M2BxscqTw">в Discord</a>. Если кнопка не находится пять минут, ошиблись мы, и нам важно об этом знать.</p>
+  </div>
+</div>
+
+<div class="asks">
+<section id="updates">
+  <h2>Обновления</h2>
+  <div>
+    <p>Когда выходит новая версия, rustcut сообщает о ней и спрашивает. Если согласиться, он загрузит файл, проверит нашу подпись и установит обновление, когда вы закроете программу. Как часто искать и какие версии предлагать, выбирают в настройках: «Обновления и интернет».</p>
+  </div>
+</section>
+<section id="proxy">
+  <h2>GitHub не открывается или еле грузит?</h2>
+  <div>
+    <p>Настройки, «Обновления и интернет», «Прокси для загрузок». Адрес выглядит так:</p>
+    <pre><code>socks5://127.0.0.1:1080</code></pre>
+    <p>http:// тоже подойдёт. Через прокси пойдут обновления, модели и Freesound. Если поле пустое, действуют настройки системы. Самый первый файл скачивает браузер, поэтому прокси для него включается в браузере.</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <nav aria-label="Ссылки">
+    <a href="/ru/install/" aria-current="page">Установка</a>
+    <a href="/ru/safe/">Безопасность</a>
+    <a href="/ru/versions/">Версии</a>
+    <a href="https://github.com/rustcut/rustcut">Код</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p>rustcut написан на Rust, лицензия <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Ваши видео принадлежат вам. Автор краба Ферриса <a href="https://rustacean.net">Karen Rustad Tölva</a>, ножницы наши.</p>
+</footer>
+</body>
+</html>

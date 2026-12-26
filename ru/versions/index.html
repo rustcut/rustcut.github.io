@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// chosen with the switch, see the English page
+try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceState(null, '', location.pathname); } } catch {}
+</script>
+<title>Все версии rustcut: что нового и файлы</title>
+<meta name="description" content="Что нового в каждой версии и файлы для Windows, Linux и Mac.">
+<link rel="canonical" href="https://rustcut.github.io/ru/versions/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/versions/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/versions/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Все версии rustcut">
+<meta property="og:description" content="Что нового в каждой версии и файлы для Windows, Linux и Mac.">
+<meta property="og:url" content="https://rustcut.github.io/ru/versions/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Краб rustcut с ножницами вместо клешней и окно программы">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/ru/" aria-label="rustcut, к скачиванию"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Страницы">
+    <a href="/ru/install/">Установка</a>
+    <a href="/ru/safe/">Безопасность</a>
+    <a href="/ru/versions/" aria-current="page">Версии</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <a href="/versions/#en" lang="en" hreflang="en">English</a>
+</header>
+
+<main>
+<h1>Все версии</h1>
+<p>За обновлениями сюда ходить не нужно, rustcut сообщает о них сам. Последняя версия для вашего компьютера есть <a href="/ru/">на главной</a>. Что нового, мы пока пишем только на английском.</p>
+
+<div id="versions" data-size="{mb}&nbsp;МБ" data-none="Файла нет">
+  <p class="instead">Список со всеми файлами есть <a href="https://github.com/rustcut/rustcut/releases">на GitHub</a>.</p>
+</div>
+<p class="gone">Версии до 0.3.0-beta.4 мы убрали намеренно. Открывать в них чужие проекты <a href="/ru/safe/">было опасно</a>.</p>
+<script src="/site.js"></script>
+<script src="/versions.js"></script>
+</main>
+
+<footer>
+  <nav aria-label="Ссылки">
+    <a href="/ru/install/">Установка</a>
+    <a href="/ru/safe/">Безопасность</a>
+    <a href="/ru/versions/" aria-current="page">Версии</a>
+    <a href="https://github.com/rustcut/rustcut">Код</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p>rustcut написан на Rust, лицензия <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Ваши видео принадлежат вам. Автор краба Ферриса <a href="https://rustacean.net">Karen Rustad Tölva</a>, ножницы наши.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// The switch at the top leads to #en and #ru, and is remembered. Otherwise the first of the two that the browser asks for.
+try {
+  let lang = location.hash.slice(1);
+  if (lang === 'en') { localStorage.lang = lang; history.replaceState(null, '', location.pathname); }
+  else lang = localStorage.lang || navigator.languages.map(l => l.slice(0, 2)).find(l => l === 'en' || l === 'ru');
+  if (lang === 'ru') location.replace('/ru/install/' + location.hash);
+} catch {}
+</script>
+<title>Installing rustcut on Windows, Linux and Mac, and the first minutes</title>
+<meta name="description" content="Unpack, start, what to click when your computer warns you, updates, a proxy, and how to remove it.">
+<link rel="canonical" href="https://rustcut.github.io/install/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/install/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/install/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Installing rustcut">
+<meta property="og:description" content="Unpack, start, what to click when your computer warns you, updates, a proxy, and how to remove it.">
+<meta property="og:url" content="https://rustcut.github.io/install/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The rustcut crab with scissors for arms, beside the window of the program">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/" aria-label="rustcut, to the download"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Pages">
+    <a href="/install/" aria-current="page">Install</a>
+    <a href="/safe/">Is it safe?</a>
+    <a href="/versions/">Versions</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <a href="/ru/install/#ru" lang="ru" hreflang="ru">Русский</a>
+</header>
+
+<main>
+<h1>Install and first steps</h1>
+<p>There’s no installer. You unpack rustcut and start it. <a href="/">Get the file</a> first if you don’t have it.</p>
+
+<div class="systems">
+<details open id="on-windows">
+  <summary><h2>Windows 10 and 11</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>Unpack the zip into a folder of its own. Not under Program Files, because rustcut has to be allowed to write there when it updates itself.</li>
+    <li>Start rustcut.exe. Keep the other files next to it.</li>
+    <li>Windows may warn about an unknown publisher. Click “More info”, then “Run anyway”. <a href="/safe/">Why it does that</a>.</li>
+  </ol>
+  </div><div>
+  <h3>Taking it off again</h3>
+  <p>Delete the folder. Two more are left, type their names into the address bar of the Explorer:</p>
+  <dl>
+    <dt>%APPDATA%\rustcut</dt><dd>Settings, drafts, and the last ten versions of every project. Look inside before you delete it.</dd>
+    <dt>%LOCALAPPDATA%\rustcut</dt><dd>The cache, and the models for captions and backgrounds.</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-linux">
+  <summary><h2>Linux</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>Your system needs glibc 2.28 or newer. That’s Ubuntu 20.04, Debian 10, Fedora 29 and everything after them.</li>
+    <li>Unpack the file into a folder that belongs to you, so updates can go in.</li>
+    <li>Start “rustcut” in it.</li>
+  </ol>
+  <h3>The driver of your graphics card</h3>
+  <p>It’s the only thing you have to bring. rustcut draws with Vulkan, and with OpenGL when there’s no Vulkan. If it says “no usable graphics driver”, install the one for your card. Exports try the graphics card first. When it can’t do it, the processor does, only slower.</p>
+  <p>Recording the screen doesn’t work on Wayland yet. Log in with an X11 session for that.</p>
+  </div><div>
+  <h3>Taking it off again</h3>
+  <p>Delete the folder, and these three:</p>
+  <dl>
+    <dt>~/.config/rustcut</dt><dd>Settings, drafts, and the last ten versions of every project. Look inside before you delete it.</dd>
+    <dt>~/.cache/rustcut</dt><dd>The cache.</dd>
+    <dt>~/.local/share/rustcut</dt><dd>The models for captions and backgrounds.</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-mac">
+  <summary><h2>Mac with an M1 or newer</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>You need macOS 11 or later. Open the file with a double click and drag rustcut into Applications.</li>
+    <li>Start it. macOS says that it couldn’t check it. Click “Done”, not “Move to Trash”.</li>
+    <li>Open the Apple menu, System Settings, Privacy &amp; Security. Scroll down to Security and click “Open Anyway”. The button is there for about an hour.</li>
+    <li>Confirm with “Open Anyway” and your password. You only do that once, updates start without it.</li>
+  </ol>
+  <p>The Mac version is new and was only tried on machines at GitHub so far. <a href="https://discord.gg/5M2BxscqTw">Tell us</a> how it goes on yours. It can’t record the screen or the webcam yet, and there’s none for Intel Macs.</p>
+  </div><div>
+  <h3>Taking it off again</h3>
+  <p>Drag rustcut out of Applications into the Trash, and these two:</p>
+  <dl>
+    <dt>~/Library/Application Support/rustcut</dt><dd>Settings, drafts, the last ten versions of every project, and the models. Look inside before you delete it.</dd>
+    <dt>~/Library/Caches/rustcut</dt><dd>The cache.</dd>
+  </dl>
+  </div></div>
+</details>
+</div>
+<script src="/site.js"></script>
+
+<div class="first">
+  <h2>The first minutes</h2>
+  <picture><img src="/tutorial-en.webp" width="1400" height="860" loading="lazy" alt="The tutorial in rustcut: the window is dark except for one part, and a few words say what to do there."></picture>
+  <div>
+    <p><b>Never edited a video?</b> rustcut offers you a tutorial when it starts for the first time. You cut a short film yourself, on the real buttons, in a few minutes. You’ll find it again under Help, Tutorial.</p>
+    <p><b>Done this before?</b> Drag your files from a folder into the window. The project saves itself. Under Settings, Shortcuts you can have the keys of Premiere, Resolve, Final Cut, After Effects, Vegas or CapCut. Ctrl+P finds everything else.</p>
+    <p><b>Stuck?</b> Ask <a href="https://discord.gg/5M2BxscqTw">on Discord</a>. If you’ve been looking for a button for five minutes, that’s our mistake and we want to know.</p>
+  </div>
+</div>
+
+<div class="asks">
+<section id="updates">
+  <h2>Updates</h2>
+  <div>
+    <p>rustcut tells you when there’s a new version and asks. If you say yes, it gets the file, checks our signature, and puts it in when you close the program. You can change how often it looks, and which versions it offers, in Settings, Updates and internet.</p>
+  </div>
+</section>
+<section id="proxy">
+  <h2>GitHub is slow or blocked for you?</h2>
+  <div>
+    <p>Settings, Updates and internet, Proxy for downloads. An address looks like this:</p>
+    <pre><code>socks5://127.0.0.1:1080</code></pre>
+    <p>http:// works too. rustcut then uses it for updates, models and Freesound. If the field is empty, it goes by the settings of your system. The very first download is up to your browser, so the proxy has to be set there.</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <nav aria-label="Links">
+    <a href="/install/" aria-current="page">Install</a>
+    <a href="/safe/">Is it safe?</a>
+    <a href="/versions/">Versions</a>
+    <a href="https://github.com/rustcut/rustcut">Code</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p>rustcut is written in Rust and is under the <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Your videos are yours. Ferris the crab is by <a href="https://rustacean.net">Karen Rustad Tölva</a>, the scissors are ours.</p>
+</footer>
+</body>
+</html>

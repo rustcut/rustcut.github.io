@@ -1,0 +1,41 @@
+# What the pages say that changes with the versions of rustcut, and the words that stand on every page.
+# Change it here, run `python3 make.py`, commit everything it wrote.
+
+# true once 0.3.0-beta.7 is out: several cameras are no longer in what is missing
+multicam = false
+
+[en]
+tutorial = "The tutorial in rustcut: the window is dark except for one part, and a few words say what to do there."
+root = "/"
+cant = "Edit several cameras at once, plugins, Intel Macs."
+cant_multicam = "Plugins, Intel Macs."
+menu_features = "Features"
+menu_install = "Install"
+menu_roadmap = "Roadmap"
+menu_safe = "Is it safe?"
+menu_versions = "Versions"
+menu_help = "Help out"
+home = "rustcut, to the download"
+pages = "Pages"
+links = "Links"
+code = "Code"
+picture = "The rustcut crab with scissors for arms, beside the window of the program"
+foot = 'rustcut is written in Rust and is under the <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Your videos are yours. Ferris the crab is by <a href="https://rustacean.net">Karen Rustad Tölva</a>, the scissors are ours.'
+
+[ru]
+tutorial = "Обучение в rustcut: окно затемнено, кроме одной части, и рядом написано, что с ней сделать."
+root = "/ru/"
+cant = "Монтажа с нескольких камер, плагинов и версии для Mac с Intel."
+cant_multicam = "Плагинов и версии для Mac с Intel."
+menu_features = "Возможности"
+menu_install = "Установка"
+menu_roadmap = "Планы"
+menu_safe = "Безопасность"
+menu_versions = "Версии"
+menu_help = "Помочь"
+home = "rustcut, к скачиванию"
+pages = "Страницы"
+links = "Ссылки"
+code = "Код"
+picture = "Краб rustcut с ножницами вместо клешней и окно программы"
+foot = 'rustcut написан на Rust, лицензия <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Ваши видео принадлежат вам. Автор краба Ферриса <a href="https://rustacean.net">Karen Rustad Tölva</a>, ножницы наши.'

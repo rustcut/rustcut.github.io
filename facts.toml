@@ -6,8 +6,8 @@ multicam = true
 
 # The roadmap, from the table at the top of ROADMAP.md. What is open is worked out from these.
 done = 144
-begun = 79
-all = 312
+begun = 77
+all = 270
 
 [en]
 tutorial = "The tutorial in rustcut: the window is dark except for one part, and a few words say what to do there."
@@ -38,15 +38,13 @@ gaps = [
   "Windows, Linux and Mac: tried on few real computers so far, and there’s nothing for Intel Macs",
 ]
 later = [
-  "Real 10 bit, from the file to the export",
   "A closed room for ffmpeg, so that a video made to do harm can’t get at your files",
-  "Projects from and to Premiere, Resolve and others, as far as their formats allow",
-  "HDR, camera RAW, and copying from camera cards",
+  "Projects from CapCut, as far as their format allows",
   "Erasing an object from the picture, and making old footage larger and cleaner",
   "Taking a song apart into voice, drums and the rest",
   "German, Spanish, French and more languages",
   "An installer that Windows doesn’t warn about",
-  "After 1.0: editing together live, a remote for your phone, streaming",
+  "After 1.0: HDR and real 10 bit, camera RAW, projects from Premiere and Resolve, editing together live, a remote for your phone",
 ]
 menu_features = "Features"
 menu_install = "Install"
@@ -90,15 +88,13 @@ gaps = [
   "Windows, Linux и Mac: проверено пока на немногих настоящих компьютерах, а для Mac с Intel версии нет",
 ]
 later = [
-  "Настоящие 10 бит, от файла до экспорта",
   "Изоляция ffmpeg, чтобы вредоносное видео не добралось до ваших файлов",
-  "Проекты из Premiere, Resolve и других программ и обратно, насколько позволяют их форматы",
-  "HDR, RAW с камер и копирование с карт памяти",
+  "Проекты из CapCut, насколько позволяет их формат",
   "Удаление предмета из кадра, увеличение и чистка старых съёмок",
   "Разделение песни на голос, барабаны и остальное",
   "Немецкий, испанский, французский и другие языки",
   "Установщик, на который Windows не ругается",
-  "После 1.0: совместный монтаж в реальном времени, пульт в телефоне, трансляции",
+  "После 1.0: HDR и настоящие 10 бит, RAW с камер, проекты из Premiere и Resolve, совместный монтаж в реальном времени, пульт в телефоне",
 ]
 menu_features = "Возможности"
 menu_install = "Установка"

@@ -8,14 +8,14 @@
 try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceState(null, '', location.pathname); } } catch {}
 </script>
 <title>Планы rustcut: что работает, что делаем сейчас, что будет потом</title>
-<meta name="description" content="Готово 144 из 270. Что работает, что делаем сейчас, что будет потом и чего не будет никогда.">
+<meta name="description" content="Готово 146 из 270. Что работает, что делаем сейчас, что будет потом и чего не будет никогда.">
 <link rel="canonical" href="https://rustcut.github.io/ru/roadmap/">
 <link rel="alternate" hreflang="en" href="https://rustcut.github.io/roadmap/">
 <link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/roadmap/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="rustcut">
 <meta property="og:title" content="Куда движется rustcut">
-<meta property="og:description" content="Готово 144 из 270. Что работает, что делаем сейчас, что будет потом и чего не будет никогда.">
+<meta property="og:description" content="Готово 146 из 270. Что работает, что делаем сейчас, что будет потом и чего не будет никогда.">
 <meta property="og:url" content="https://rustcut.github.io/ru/roadmap/">
 <meta property="og:image" content="https://rustcut.github.io/social.jpg">
 <meta property="og:image:width" content="1200">
@@ -46,10 +46,10 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
 <h1>Планы</h1>
 <p>Версия 1.0 описана списком из 270 пунктов. Она выйдет, когда будут готовы все, дату мы не обещаем.</p>
 
-<figure class="track way" style="grid-template-columns: minmax(min-content, 144fr) minmax(min-content, 77fr) minmax(min-content, 49fr)">
-  <div class="clip"><b>144</b><small>готово</small></div>
+<figure class="track way" style="grid-template-columns: minmax(min-content, 146fr) minmax(min-content, 77fr) minmax(min-content, 47fr)">
+  <div class="clip"><b>146</b><small>готово</small></div>
   <div class="clip"><b>77</b><small>начато</small></div>
-  <div class="clip"><b>49</b><small>впереди</small></div>
+  <div class="clip"><b>47</b><small>впереди</small></div>
 </figure>
 <p class="count">Подсчитано 27 декабря 2026. «Готово» значит сделано и проверено. Пока никто не попробовал на настоящей технике или настоящих съёмках, пункт считается только начатым.</p>
 
@@ -60,7 +60,8 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
     <li><b>Монтаж.</b> Сколько угодно дорожек, подрезка со сдвигом и без, привязка, маркеры, отмена любого действия</li>
     <li><b>Движение.</b> Ключевые кадры с кривыми, готовые анимации, кривая скорости, размытие в движении</li>
     <li><b>Картинка.</b> Маски, наложение, размытие, свет, частицы, фигуры, рисование, переходы, фильтры и LUT</li>
-    <li><b>Звук.</b> Микшер, эквалайзер, компрессор, шумоподавление, громкость под YouTube и другие площадки, совмещение записей по звуку и ваши плагины CLAP и VST3</li>
+    <li><b>Звук.</b> Микшер, эквалайзер, компрессор, шумоподавление, громкость под YouTube и другие площадки, совмещение записей по звуку и ваши плагины VST2, VST3 и CLAP</li>
+    <li><b>Монтаж по тексту.</b> Удалили слова, и видео разрезано. Слова-паразиты и паузы находятся сами</li>
     <li><b>Субтитры из речи</b> одной кнопкой, с выделением звучащего слова, и файлы SRT, VTT и ASS</li>
     <li><b>Шаблоны,</b> а ещё вертикальное видео из горизонтального, где человек остаётся в кадре</li>
     <li><b>Экспорт</b> в H.264, HEVC, AV1 и ProRes, в том числе 4K, без ограничений</li>
@@ -70,14 +71,13 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
 <section>
   <h2>Делаем сейчас</h2>
   <ul>
-    <li>Монтаж по тексту: удалили слова, и видео разрезано</li>
-    <li>Плагины VST2, в том числе 32-битные</li>
+    <li>Сейчас ничего крупного. В 0.4.0 войдёт то, что найдут тестеры</li>
   </ul>
 </section>
 <section>
   <h2>Работает, но не до конца</h2>
   <ul>
-    <li>Плагины для звука: настоящие проверены только в Linux, а в Windows пока лишь тестовые</li>
+    <li>Плагины для звука: в Windows проверено лишь несколько настоящих, а 32-битных пока ни одного</li>
     <li>Несколько камер: проверено на записях, которые мы сделали сами, а не на настоящих съёмках</li>
     <li>Зелёный фон: у волос немного теряется край</li>
     <li>Удаление фона: находит людей, но не предметы и не животных</li>

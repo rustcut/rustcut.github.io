@@ -5,44 +5,31 @@
 multicam = true
 
 # The roadmap, from the table at the top of ROADMAP.md. What is open is worked out from these.
-done = 141
-begun = 75
-all = 311
-# from the ROADMAP.md that comes with it
-done_multicam = 142
-begun_multicam = 78
+done = 144
+begun = 79
+all = 312
 
 [en]
 tutorial = "The tutorial in rustcut: the window is dark except for one part, and a few words say what to do there."
 root = "/"
-cant = "Edit several cameras at once, plugins, Intel Macs."
-cant_multicam = "Plugins, Intel Macs."
+cant = "HDR, plugins for the picture, Intel Macs."
 counted = "27 December 2026"
 works = [
   "<b>Cutting.</b> As many tracks as you like, trimming with and without moving the rest, snapping, markers, undo for everything",
   "<b>Movement.</b> Keyframes with curves, ready-made animations, speed ramps, motion blur",
   "<b>Pictures.</b> Masks, blend modes, blur, light, particles, shapes, drawing, transitions, looks and LUTs",
-  "<b>Sound.</b> Mixer, equaliser, compressor, noise removal, loudness for YouTube and others, lining recordings up by their sound",
+  "<b>Sound.</b> Mixer, equaliser, compressor, noise removal, loudness for YouTube and others, lining recordings up by their sound, and your own CLAP and VST3 plugins",
   "<b>Captions in one click,</b> with the spoken word lit up, and SRT, VTT and ASS files in and out",
   "<b>Templates,</b> and wide videos made upright with the person in view",
   "<b>Export</b> in H.264, HEVC, AV1 and ProRes, in 4K too, without a limit",
   "<b>Your work is safe.</b> Whenever rustcut gets killed, at most 30 seconds are lost",
 ]
 building = [
-  "Editing with several cameras",
-  "Plugins",
-]
-building_multicam = [
-  "Plugins",
+  "Cutting a video by deleting words from its text",
+  "VST2 plugins, 32 bit ones too",
 ]
 gaps = [
-  "Green screen: hair loses some of its edge",
-  "Taking away a background: finds people, not things or animals",
-  "3D: text, photos and videos, but no models from other programs",
-  "Recording the screen: not on a Mac, and not on Wayland",
-  "Windows, Linux and Mac: tried on few real computers so far, and there’s nothing for Intel Macs",
-]
-gaps_multicam = [
+  "Plugins for sound: tried with real ones on Linux, but only with test plugins on Windows",
   "Several cameras: tried with recordings we made up, not with real ones",
   "Green screen: hair loses some of its edge",
   "Taking away a background: finds people, not things or animals",
@@ -53,7 +40,6 @@ gaps_multicam = [
 later = [
   "Real 10 bit, from the file to the export",
   "A closed room for ffmpeg, so that a video made to do harm can’t get at your files",
-  "Cutting a video by deleting words from its text, and removing pauses by itself",
   "Projects from and to Premiere, Resolve and others, as far as their formats allow",
   "HDR, camera RAW, and copying from camera cards",
   "Erasing an object from the picture, and making old footage larger and cleaner",
@@ -78,34 +64,24 @@ foot = 'rustcut is written in Rust and is under the <a href="https://github.com/
 [ru]
 tutorial = "Обучение в rustcut: окно затемнено, кроме одной части, и рядом написано, что с ней сделать."
 root = "/ru/"
-cant = "Монтажа с нескольких камер, плагинов и версии для Mac с Intel."
-cant_multicam = "Плагинов и версии для Mac с Intel."
+cant = "HDR, плагинов для картинки и версии для Mac с Intel."
 counted = "27 декабря 2026"
 works = [
   "<b>Монтаж.</b> Сколько угодно дорожек, подрезка со сдвигом и без, привязка, маркеры, отмена любого действия",
   "<b>Движение.</b> Ключевые кадры с кривыми, готовые анимации, кривая скорости, размытие в движении",
   "<b>Картинка.</b> Маски, наложение, размытие, свет, частицы, фигуры, рисование, переходы, фильтры и LUT",
-  "<b>Звук.</b> Микшер, эквалайзер, компрессор, шумоподавление, громкость под YouTube и другие площадки, совмещение записей по звуку",
+  "<b>Звук.</b> Микшер, эквалайзер, компрессор, шумоподавление, громкость под YouTube и другие площадки, совмещение записей по звуку и ваши плагины CLAP и VST3",
   "<b>Субтитры из речи</b> одной кнопкой, с выделением звучащего слова, и файлы SRT, VTT и ASS",
   "<b>Шаблоны,</b> а ещё вертикальное видео из горизонтального, где человек остаётся в кадре",
   "<b>Экспорт</b> в H.264, HEVC, AV1 и ProRes, в том числе 4K, без ограничений",
   "<b>Сохранность.</b> Когда бы rustcut ни прервали, пропадёт не больше 30 секунд работы",
 ]
 building = [
-  "Монтаж с нескольких камер",
-  "Плагины",
-]
-building_multicam = [
-  "Плагины",
+  "Монтаж по тексту: удалили слова, и видео разрезано",
+  "Плагины VST2, в том числе 32-битные",
 ]
 gaps = [
-  "Зелёный фон: у волос немного теряется край",
-  "Удаление фона: находит людей, но не предметы и не животных",
-  "3D: есть текст, фото и видео, модели из других программ не загружаются",
-  "Запись экрана: не работает на Mac и в Wayland",
-  "Windows, Linux и Mac: проверено пока на немногих настоящих компьютерах, а для Mac с Intel версии нет",
-]
-gaps_multicam = [
+  "Плагины для звука: настоящие проверены только в Linux, а в Windows пока лишь тестовые",
   "Несколько камер: проверено на записях, которые мы сделали сами, а не на настоящих съёмках",
   "Зелёный фон: у волос немного теряется край",
   "Удаление фона: находит людей, но не предметы и не животных",
@@ -116,7 +92,6 @@ gaps_multicam = [
 later = [
   "Настоящие 10 бит, от файла до экспорта",
   "Изоляция ffmpeg, чтобы вредоносное видео не добралось до ваших файлов",
-  "Монтаж по тексту: удалили слова, и видео разрезано. Паузы убираются сами",
   "Проекты из Premiere, Resolve и других программ и обратно, насколько позволяют их форматы",
   "HDR, RAW с камер и копирование с карт памяти",
   "Удаление предмета из кадра, увеличение и чистка старых съёмок",

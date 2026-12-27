@@ -8,14 +8,14 @@
 try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceState(null, '', location.pathname); } } catch {}
 </script>
 <title>Планы rustcut: что работает, что делаем сейчас, что будет потом</title>
-<meta name="description" content="Готово 142 из 311. Что работает, что делаем сейчас, что будет потом и чего не будет никогда.">
+<meta name="description" content="Готово 144 из 312. Что работает, что делаем сейчас, что будет потом и чего не будет никогда.">
 <link rel="canonical" href="https://rustcut.github.io/ru/roadmap/">
 <link rel="alternate" hreflang="en" href="https://rustcut.github.io/roadmap/">
 <link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/roadmap/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="rustcut">
 <meta property="og:title" content="Куда движется rustcut">
-<meta property="og:description" content="Готово 142 из 311. Что работает, что делаем сейчас, что будет потом и чего не будет никогда.">
+<meta property="og:description" content="Готово 144 из 312. Что работает, что делаем сейчас, что будет потом и чего не будет никогда.">
 <meta property="og:url" content="https://rustcut.github.io/ru/roadmap/">
 <meta property="og:image" content="https://rustcut.github.io/social.jpg">
 <meta property="og:image:width" content="1200">
@@ -44,12 +44,12 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
 
 <main>
 <h1>Планы</h1>
-<p>Версия 1.0 описана списком из 311 пунктов. Она выйдет, когда будут готовы все, дату мы не обещаем.</p>
+<p>Версия 1.0 описана списком из 312 пунктов. Она выйдет, когда будут готовы все, дату мы не обещаем.</p>
 
-<figure class="track way" style="grid-template-columns: minmax(min-content, 142fr) minmax(min-content, 78fr) minmax(min-content, 91fr)">
-  <div class="clip"><b>142</b><small>готово</small></div>
-  <div class="clip"><b>78</b><small>начато</small></div>
-  <div class="clip"><b>91</b><small>впереди</small></div>
+<figure class="track way" style="grid-template-columns: minmax(min-content, 144fr) minmax(min-content, 79fr) minmax(min-content, 89fr)">
+  <div class="clip"><b>144</b><small>готово</small></div>
+  <div class="clip"><b>79</b><small>начато</small></div>
+  <div class="clip"><b>89</b><small>впереди</small></div>
 </figure>
 <p class="count">Подсчитано 27 декабря 2026. «Готово» значит сделано и проверено. Пока никто не попробовал на настоящей технике или настоящих съёмках, пункт считается только начатым.</p>
 
@@ -60,7 +60,7 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
     <li><b>Монтаж.</b> Сколько угодно дорожек, подрезка со сдвигом и без, привязка, маркеры, отмена любого действия</li>
     <li><b>Движение.</b> Ключевые кадры с кривыми, готовые анимации, кривая скорости, размытие в движении</li>
     <li><b>Картинка.</b> Маски, наложение, размытие, свет, частицы, фигуры, рисование, переходы, фильтры и LUT</li>
-    <li><b>Звук.</b> Микшер, эквалайзер, компрессор, шумоподавление, громкость под YouTube и другие площадки, совмещение записей по звуку</li>
+    <li><b>Звук.</b> Микшер, эквалайзер, компрессор, шумоподавление, громкость под YouTube и другие площадки, совмещение записей по звуку и ваши плагины CLAP и VST3</li>
     <li><b>Субтитры из речи</b> одной кнопкой, с выделением звучащего слова, и файлы SRT, VTT и ASS</li>
     <li><b>Шаблоны,</b> а ещё вертикальное видео из горизонтального, где человек остаётся в кадре</li>
     <li><b>Экспорт</b> в H.264, HEVC, AV1 и ProRes, в том числе 4K, без ограничений</li>
@@ -70,12 +70,14 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
 <section>
   <h2>Делаем сейчас</h2>
   <ul>
-    <li>Плагины</li>
+    <li>Монтаж по тексту: удалили слова, и видео разрезано</li>
+    <li>Плагины VST2, в том числе 32-битные</li>
   </ul>
 </section>
 <section>
   <h2>Работает, но не до конца</h2>
   <ul>
+    <li>Плагины для звука: настоящие проверены только в Linux, а в Windows пока лишь тестовые</li>
     <li>Несколько камер: проверено на записях, которые мы сделали сами, а не на настоящих съёмках</li>
     <li>Зелёный фон: у волос немного теряется край</li>
     <li>Удаление фона: находит людей, но не предметы и не животных</li>
@@ -89,7 +91,6 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
   <ul>
     <li>Настоящие 10 бит, от файла до экспорта</li>
     <li>Изоляция ffmpeg, чтобы вредоносное видео не добралось до ваших файлов</li>
-    <li>Монтаж по тексту: удалили слова, и видео разрезано. Паузы убираются сами</li>
     <li>Проекты из Premiere, Resolve и других программ и обратно, насколько позволяют их форматы</li>
     <li>HDR, RAW с камер и копирование с карт памяти</li>
     <li>Удаление предмета из кадра, увеличение и чистка старых съёмок</li>
@@ -110,7 +111,7 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
 </div>
 
 <p class="say">Чего-то не хватает? <a href="https://github.com/rustcut/rustcut/issues/new/choose">Расскажите, что вы хотели сделать</a>. Это полезнее, чем название функции.</p>
-<p class="credit">Все 311 пунктов, с пометками, чего ещё не хватает, есть <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">в длинном списке</a> на английском.</p>
+<p class="credit">Все 312 пунктов, с пометками, чего ещё не хватает, есть <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">в длинном списке</a> на английском.</p>
 </main>
 
 <footer>

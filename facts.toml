@@ -5,34 +5,36 @@
 multicam = true
 
 # The roadmap, from the table at the top of ROADMAP.md. What is open is worked out from these.
-done = 146
-begun = 77
+done = 159
+begun = 79
 all = 270
 
 [en]
 tutorial = "The tutorial in rustcut: the window is dark except for one part, and a few words say what to do there."
 root = "/"
 cant = "HDR, plugins for the picture, Intel Macs."
-counted = "27 December 2026"
+counted = "30 December 2026"
 works = [
   "<b>Cutting.</b> As many tracks as you like, trimming with and without moving the rest, snapping, markers, undo for everything",
   "<b>Movement.</b> Keyframes with curves, ready-made animations, speed ramps, motion blur",
-  "<b>Pictures.</b> Masks, blend modes, blur, light, particles, shapes, drawing, transitions, looks and LUTs",
+  "<b>Pictures.</b> Masks, blend modes, blur, light, particles, shapes, drawing, 56 transitions, looks and LUTs. Click on an object to cut it out",
   "<b>Sound.</b> Mixer, equaliser, compressor, noise removal, loudness for YouTube and others, lining recordings up by their sound, and your own VST2, VST3 and CLAP plugins",
-  "<b>Cutting by the text.</b> Delete words, and the video is cut there. Filler words and pauses are found for you",
+  "<b>Cutting by the text.</b> Delete words, and the video is cut there. Drag a sentence somewhere else, and the video follows. Filler words, pauses and swear words are found for you",
   "<b>Captions in one click,</b> with the spoken word lit up, and SRT, VTT and ASS files in and out",
   "<b>Templates,</b> and wide videos made upright with the person in view",
+  "<b>Voices</b> of your computer read your texts and captions",
+  "<b>Packs from others:</b> free effects, stickers, sounds and more that people share, each with its author and licence",
   "<b>Export</b> in H.264, HEVC, AV1 and ProRes, in 4K too, without a limit",
   "<b>Your work is safe.</b> Whenever rustcut gets killed, at most 30 seconds are lost",
 ]
 building = [
-  "Nothing big at the moment. 0.4.0 gets what its testers find",
+  "Nothing big at the moment. The last beta brought a lot, and 0.4.0 gets what its testers find",
 ]
 gaps = [
   "Plugins for sound: only a few real ones were tried on Windows, and no real 32 bit one",
   "Several cameras: tried with recordings we made up, not with real ones",
   "Green screen: hair loses some of its edge",
-  "Taking away a background: finds people, not things or animals",
+  "Selecting an object: follows it at about a second for each frame, so long clips take their time",
   "3D: text, photos and videos, but no models from other programs",
   "Recording the screen: not on a Mac, and not on Wayland",
   "Windows, Linux and Mac: tried on few real computers so far, and there’s nothing for Intel Macs",
@@ -63,26 +65,28 @@ foot = 'rustcut is written in Rust and is under the <a href="https://github.com/
 tutorial = "Обучение в rustcut: окно затемнено, кроме одной части, и рядом написано, что с ней сделать."
 root = "/ru/"
 cant = "HDR, плагинов для картинки и версии для Mac с Intel."
-counted = "27 декабря 2026"
+counted = "30 декабря 2026"
 works = [
   "<b>Монтаж.</b> Сколько угодно дорожек, подрезка со сдвигом и без, привязка, маркеры, отмена любого действия",
   "<b>Движение.</b> Ключевые кадры с кривыми, готовые анимации, кривая скорости, размытие в движении",
-  "<b>Картинка.</b> Маски, наложение, размытие, свет, частицы, фигуры, рисование, переходы, фильтры и LUT",
+  "<b>Картинка.</b> Маски, наложение, размытие, свет, частицы, фигуры, рисование, 56 переходов, фильтры и LUT. Предмет можно вырезать, просто щёлкнув по нему",
   "<b>Звук.</b> Микшер, эквалайзер, компрессор, шумоподавление, громкость под YouTube и другие площадки, совмещение записей по звуку и ваши плагины VST2, VST3 и CLAP",
-  "<b>Монтаж по тексту.</b> Удалили слова, и видео разрезано. Слова-паразиты и паузы находятся сами",
+  "<b>Монтаж по тексту.</b> Удалили слова, и видео разрезано. Перетащили предложение, и видео переехало за ним. Слова-паразиты, паузы и мат находятся сами",
   "<b>Субтитры из речи</b> одной кнопкой, с выделением звучащего слова, и файлы SRT, VTT и ASS",
   "<b>Шаблоны,</b> а ещё вертикальное видео из горизонтального, где человек остаётся в кадре",
+  "<b>Озвучка.</b> Голоса вашего компьютера читают титры и субтитры",
+  "<b>Наборы от других:</b> бесплатные эффекты, стикеры, звуки и не только, у каждого указаны автор и лицензия",
   "<b>Экспорт</b> в H.264, HEVC, AV1 и ProRes, в том числе 4K, без ограничений",
   "<b>Сохранность.</b> Когда бы rustcut ни прервали, пропадёт не больше 30 секунд работы",
 ]
 building = [
-  "Сейчас ничего крупного. В 0.4.0 войдёт то, что найдут тестеры",
+  "Сейчас ничего крупного. В последней бете много нового, а в 0.4.0 войдёт то, что найдут тестеры",
 ]
 gaps = [
   "Плагины для звука: в Windows проверено лишь несколько настоящих, а 32-битных пока ни одного",
   "Несколько камер: проверено на записях, которые мы сделали сами, а не на настоящих съёмках",
   "Зелёный фон: у волос немного теряется край",
-  "Удаление фона: находит людей, но не предметы и не животных",
+  "Выделение предмета: на каждый кадр уходит около секунды, поэтому длинные клипы обрабатываются долго",
   "3D: есть текст, фото и видео, модели из других программ не загружаются",
   "Запись экрана: не работает на Mac и в Wayland",
   "Windows, Linux и Mac: проверено пока на немногих настоящих компьютерах, а для Mac с Intel версии нет",

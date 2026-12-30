@@ -13,14 +13,14 @@ try {
 } catch {}
 </script>
 <title>The roadmap of rustcut: what works, what’s being built, what comes later</title>
-<meta name="description" content="146 of 270 things are done. What works, what’s being built now, what comes later, and what we’ll never do.">
+<meta name="description" content="159 of 270 things are done. What works, what’s being built now, what comes later, and what we’ll never do.">
 <link rel="canonical" href="https://rustcut.github.io/roadmap/">
 <link rel="alternate" hreflang="en" href="https://rustcut.github.io/roadmap/">
 <link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/roadmap/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="rustcut">
 <meta property="og:title" content="Where rustcut is going">
-<meta property="og:description" content="146 of 270 things are done. What works, what’s being built now, what comes later, and what we’ll never do.">
+<meta property="og:description" content="159 of 270 things are done. What works, what’s being built now, what comes later, and what we’ll never do.">
 <meta property="og:url" content="https://rustcut.github.io/roadmap/">
 <meta property="og:image" content="https://rustcut.github.io/social.jpg">
 <meta property="og:image:width" content="1200">
@@ -51,12 +51,12 @@ try {
 <h1>Roadmap</h1>
 <p>Version 1.0 is a list of 270 things. It’s out when all of them are done, there’s no date.</p>
 
-<figure class="track way" style="grid-template-columns: minmax(min-content, 146fr) minmax(min-content, 77fr) minmax(min-content, 47fr)">
-  <div class="clip"><b>146</b><small>done</small></div>
-  <div class="clip"><b>77</b><small>begun</small></div>
-  <div class="clip"><b>47</b><small>open</small></div>
+<figure class="track way" style="grid-template-columns: minmax(min-content, 159fr) minmax(min-content, 79fr) minmax(min-content, 32fr)">
+  <div class="clip"><b>159</b><small>done</small></div>
+  <div class="clip"><b>79</b><small>begun</small></div>
+  <div class="clip"><b>32</b><small>open</small></div>
 </figure>
-<p class="count">Counted on 27 December 2026. “Done” means built and tested. When nobody has tried it on real hardware or footage, it only counts as begun.</p>
+<p class="count">Counted on 30 December 2026. “Done” means built and tested. When nobody has tried it on real hardware or footage, it only counts as begun.</p>
 
 <div class="asks">
 <section>
@@ -64,11 +64,13 @@ try {
   <ul>
     <li><b>Cutting.</b> As many tracks as you like, trimming with and without moving the rest, snapping, markers, undo for everything</li>
     <li><b>Movement.</b> Keyframes with curves, ready-made animations, speed ramps, motion blur</li>
-    <li><b>Pictures.</b> Masks, blend modes, blur, light, particles, shapes, drawing, transitions, looks and LUTs</li>
+    <li><b>Pictures.</b> Masks, blend modes, blur, light, particles, shapes, drawing, 56 transitions, looks and LUTs. Click on an object to cut it out</li>
     <li><b>Sound.</b> Mixer, equaliser, compressor, noise removal, loudness for YouTube and others, lining recordings up by their sound, and your own VST2, VST3 and CLAP plugins</li>
-    <li><b>Cutting by the text.</b> Delete words, and the video is cut there. Filler words and pauses are found for you</li>
+    <li><b>Cutting by the text.</b> Delete words, and the video is cut there. Drag a sentence somewhere else, and the video follows. Filler words, pauses and swear words are found for you</li>
     <li><b>Captions in one click,</b> with the spoken word lit up, and SRT, VTT and ASS files in and out</li>
     <li><b>Templates,</b> and wide videos made upright with the person in view</li>
+    <li><b>Voices</b> of your computer read your texts and captions</li>
+    <li><b>Packs from others:</b> free effects, stickers, sounds and more that people share, each with its author and licence</li>
     <li><b>Export</b> in H.264, HEVC, AV1 and ProRes, in 4K too, without a limit</li>
     <li><b>Your work is safe.</b> Whenever rustcut gets killed, at most 30 seconds are lost</li>
   </ul>
@@ -76,7 +78,7 @@ try {
 <section>
   <h2>Being built now</h2>
   <ul>
-    <li>Nothing big at the moment. 0.4.0 gets what its testers find</li>
+    <li>Nothing big at the moment. The last beta brought a lot, and 0.4.0 gets what its testers find</li>
   </ul>
 </section>
 <section>
@@ -85,7 +87,7 @@ try {
     <li>Plugins for sound: only a few real ones were tried on Windows, and no real 32 bit one</li>
     <li>Several cameras: tried with recordings we made up, not with real ones</li>
     <li>Green screen: hair loses some of its edge</li>
-    <li>Taking away a background: finds people, not things or animals</li>
+    <li>Selecting an object: follows it at about a second for each frame, so long clips take their time</li>
     <li>3D: text, photos and videos, but no models from other programs</li>
     <li>Recording the screen: not on a Mac, and not on Wayland</li>
     <li>Windows, Linux and Mac: tried on few real computers so far, and there’s nothing for Intel Macs</li>
@@ -106,7 +108,7 @@ try {
 <section>
   <h2>Won’t happen</h2>
   <ul>
-    <li>Paid versions, watermarks, export limits or accounts you have to make</li>
+    <li>Paid versions, forced watermarks, export limits or accounts you have to make</li>
     <li>Uploading your footage anywhere unless you ask for it</li>
     <li>A video codec of our own. ffmpeg does this well</li>
   </ul>

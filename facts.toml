@@ -5,8 +5,8 @@
 multicam = true
 
 # The roadmap, from the table at the top of ROADMAP.md. What is open is worked out from these.
-done = 159
-begun = 79
+done = 163
+begun = 76
 all = 270
 
 [en]
@@ -20,6 +20,7 @@ works = [
   "<b>Pictures.</b> Masks, blend modes, blur, light, particles, shapes, drawing, 56 transitions, looks and LUTs. Click on an object to cut it out",
   "<b>Sound.</b> Mixer, equaliser, compressor, noise removal, loudness for YouTube and others, lining recordings up by their sound, and your own VST2, VST3 and CLAP plugins",
   "<b>Cutting by the text.</b> Delete words, and the video is cut there. Drag a sentence somewhere else, and the video follows. Filler words, pauses and swear words are found for you",
+  "<b>Text.</b> Every word in its own style, on a curve or in columns, with bubbles and markers behind it, letters that bounce, and rolling credits",
   "<b>Captions in one click,</b> with the spoken word lit up, and SRT, VTT and ASS files in and out",
   "<b>Templates,</b> and wide videos made upright with the person in view",
   "<b>Voices</b> of your computer read your texts and captions",
@@ -72,6 +73,7 @@ works = [
   "<b>Картинка.</b> Маски, наложение, размытие, свет, частицы, фигуры, рисование, 56 переходов, фильтры и LUT. Предмет можно вырезать, просто щёлкнув по нему",
   "<b>Звук.</b> Микшер, эквалайзер, компрессор, шумоподавление, громкость под YouTube и другие площадки, совмещение записей по звуку и ваши плагины VST2, VST3 и CLAP",
   "<b>Монтаж по тексту.</b> Удалили слова, и видео разрезано. Перетащили предложение, и видео переехало за ним. Слова-паразиты, паузы и мат находятся сами",
+  "<b>Текст.</b> У каждого слова свой стиль, надпись по дуге или столбцом, реплики и маркер под текстом, прыгающие буквы и титры, которые едут вверх",
   "<b>Субтитры из речи</b> одной кнопкой, с выделением звучащего слова, и файлы SRT, VTT и ASS",
   "<b>Шаблоны,</b> а ещё вертикальное видео из горизонтального, где человек остаётся в кадре",
   "<b>Озвучка.</b> Голоса вашего компьютера читают титры и субтитры",

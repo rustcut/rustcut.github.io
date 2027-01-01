@@ -65,7 +65,7 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
     <small>Файл для Mac запустится только на чипе Apple, от M1.</small>
   </div>
   <a class="clip" id="windows" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
-    <span class="name"><span class="long">windows.zip</span><span class="short">windows.zip</span></span>
+    <span class="name"><span class="long">windows-setup.exe</span><span class="short">setup.exe</span></span>
     <b><span class="long">Скачать для Windows</span><span class="short">Windows</span></b>
     <small><span class="long">Последняя версия, на GitHub</span><span class="short">На GitHub</span></small>
   </a>
@@ -75,7 +75,7 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
     <small><span class="long">Последняя версия, на GitHub</span><span class="short">На GitHub</span></small>
   </a>
   <a class="clip" id="mac" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
-    <span class="name"><span class="long">macos.tar.gz</span><span class="short">macos.tar.gz</span></span>
+    <span class="name"><span class="long">macos.dmg</span><span class="short">macos.dmg</span></span>
     <b><span class="long">Скачать для Mac</span><span class="short">Mac</span></b>
     <small><span class="long">Последняя версия, на GitHub</span><span class="short">На GitHub</span></small>
   </a>
@@ -101,11 +101,10 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
 
 <section class="steps" id="steps-windows" tabindex="-1" aria-labelledby="next-windows">
   <h2 id="next-windows">Что дальше на Windows</h2>
-  <p class="github">На странице GitHub скачайте файл, который заканчивается на windows.zip.</p>
+  <p class="github">На странице GitHub скачайте файл, который заканчивается на windows-setup.exe.</p>
   <ol>
-    <li>Распакуйте архив в отдельную папку.</li>
-    <li>Запустите rustcut.exe. Остальные файлы из архива должны лежать рядом.</li>
-    <li>Windows может предупредить, что издатель неизвестен. Нажмите «Подробнее», затем «Выполнить в любом случае».</li>
+    <li>Запустите файл. Windows может предупредить, что издатель неизвестен: нажмите «Подробнее», затем «Выполнить в любом случае».</li>
+    <li>Выберите папку или оставьте как есть. Права администратора не нужны.</li>
   </ol>
   <p>Предупреждение убирает только платный сертификат. Платить за него надо каждый год, а rustcut денег не приносит.
   <a href="/ru/safe/">Безопасно ли это?</a></p>
@@ -117,14 +116,15 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
     <li>Распакуйте архив.</li>
     <li>Запустите файл rustcut из папки.</li>
   </ol>
+  <p>Для Ubuntu, Debian и Mint <a href="https://github.com/rustcut/rustcut/releases/latest">на GitHub</a> есть и .deb. Сам он не обновляется.</p>
   <p>Ставить ничего не нужно, кроме драйвера видеокарты.
   <a href="/ru/safe/">Безопасно ли это?</a></p>
 </section>
 <section class="steps" id="steps-mac" tabindex="-1" aria-labelledby="next-mac">
   <h2 id="next-mac">Что дальше на Mac</h2>
-  <p class="github">На странице GitHub скачайте файл, который заканчивается на macos.tar.gz.</p>
+  <p class="github">На странице GitHub скачайте файл, который заканчивается на macos.dmg.</p>
   <ol>
-    <li>Откройте файл двойным щелчком и перетащите rustcut в папку «Программы».</li>
+    <li>Откройте файл и перетащите rustcut в папку «Программы».</li>
     <li>Запустите rustcut. macOS сообщит, что не смогла проверить программу. Нажмите «Готово», а не «Переместить в Корзину».</li>
     <li>Откройте меню Apple, «Системные настройки», «Конфиденциальность и безопасность». Внизу, в разделе «Безопасность», нажмите «Все равно открыть». Кнопка видна примерно час.</li>
     <li>Ещё раз нажмите «Все равно открыть» и введите пароль. Так нужно сделать только один раз.</li>

@@ -49,20 +49,20 @@ try {
 
 <main>
 <h1>Install and first steps</h1>
-<p>There’s no installer. You unpack rustcut and start it. <a href="/">Get the file</a> first if you don’t have it.</p>
+<p><a href="/">Get the file</a> first if you don’t have it.</p>
 
 <div class="systems">
 <details open id="on-windows">
   <summary><h2>Windows 10 and 11</h2></summary>
   <div class="cols"><div>
   <ol>
-    <li>Unpack the zip into a folder of its own. Not under Program Files, because rustcut has to be allowed to write there when it updates itself.</li>
-    <li>Start rustcut.exe. Keep the other files next to it.</li>
-    <li>Windows may warn about an unknown publisher. Click “More info”, then “Run anyway”. <a href="/safe/">Why it does that</a>.</li>
+    <li>Start windows-setup.exe. Windows may warn about an unknown publisher: click “More info”, then “Run anyway”. <a href="/safe/">Why it does that</a>.</li>
+    <li>Choose a folder. It installs for you only and needs no administrator. Not under Program Files, because rustcut has to be allowed to write there when it updates itself.</li>
   </ol>
+  <p>Without installing: take the zip from <a href="https://github.com/rustcut/rustcut/releases/latest">GitHub</a>, unpack it into a folder of its own and start rustcut.exe.</p>
   </div><div>
   <h3>Taking it off again</h3>
-  <p>Delete the folder. Two more are left, type their names into the address bar of the Explorer:</p>
+  <p>Settings, Apps, rustcut, Uninstall. It asks whether these two should go as well. With the zip, delete its folder, and type their names into the address bar of the Explorer:</p>
   <dl>
     <dt>%APPDATA%\rustcut</dt><dd>Settings, drafts, and the last ten versions of every project. Look inside before you delete it.</dd>
     <dt>%LOCALAPPDATA%\rustcut</dt><dd>The cache, and the models for captions and backgrounds.</dd>
@@ -94,7 +94,7 @@ try {
   <summary><h2>Mac with an M1 or newer</h2></summary>
   <div class="cols"><div>
   <ol>
-    <li>You need macOS 11 or later. Open the file with a double click and drag rustcut into Applications.</li>
+    <li>You need macOS 11 or later. Open macos.dmg and drag rustcut into Applications.</li>
     <li>Start it. macOS says that it couldn’t check it. Click “Done”, not “Move to Trash”.</li>
     <li>Open the Apple menu, System Settings, Privacy &amp; Security. Scroll down to Security and click “Open Anyway”. The button is there for about an hour.</li>
     <li>Confirm with “Open Anyway” and your password. You only do that once, updates start without it.</li>

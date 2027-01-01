@@ -13,14 +13,14 @@ try {
 } catch {}
 </script>
 <title>The roadmap of rustcut: what works, what’s being built, what comes later</title>
-<meta name="description" content="169 of 270 things are done. What works, what’s being built now, what comes later, and what we’ll never do.">
+<meta name="description" content="174 of 271 things are done. What works, what’s being built now, what comes later, and what we’ll never do.">
 <link rel="canonical" href="https://rustcut.github.io/roadmap/">
 <link rel="alternate" hreflang="en" href="https://rustcut.github.io/roadmap/">
 <link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/roadmap/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="rustcut">
 <meta property="og:title" content="Where rustcut is going">
-<meta property="og:description" content="169 of 270 things are done. What works, what’s being built now, what comes later, and what we’ll never do.">
+<meta property="og:description" content="174 of 271 things are done. What works, what’s being built now, what comes later, and what we’ll never do.">
 <meta property="og:url" content="https://rustcut.github.io/roadmap/">
 <meta property="og:image" content="https://rustcut.github.io/social.jpg">
 <meta property="og:image:width" content="1200">
@@ -49,12 +49,12 @@ try {
 
 <main>
 <h1>Roadmap</h1>
-<p>Version 1.0 is a list of 270 things. It’s out when all of them are done, there’s no date.</p>
+<p>Version 1.0 is a list of 271 things. It’s out when all of them are done, there’s no date.</p>
 
-<figure class="track way" style="grid-template-columns: minmax(min-content, 169fr) minmax(min-content, 72fr) minmax(min-content, 29fr)">
-  <div class="clip"><b>169</b><small>done</small></div>
-  <div class="clip"><b>72</b><small>begun</small></div>
-  <div class="clip"><b>29</b><small>open</small></div>
+<figure class="track way" style="grid-template-columns: minmax(min-content, 174fr) minmax(min-content, 75fr) minmax(min-content, 22fr)">
+  <div class="clip"><b>174</b><small>done</small></div>
+  <div class="clip"><b>75</b><small>begun</small></div>
+  <div class="clip"><b>22</b><small>open</small></div>
 </figure>
 <p class="count">Counted on 1 January 2027. “Done” means built and tested. When nobody has tried it on real hardware or footage, it only counts as begun.</p>
 
@@ -63,23 +63,26 @@ try {
   <h2>Works</h2>
   <ul>
     <li><b>Cutting.</b> As many tracks as you like, trimming with and without moving the rest, snapping, markers, undo for everything</li>
+    <li><b>Edits.</b> One click for zoom, shake, flash and speed on the beat of your song, and everything in it can be changed</li>
+    <li><b>Long recordings.</b> The liveliest moments of a stream are found and become short clips</li>
     <li><b>Movement.</b> Keyframes with curves, ready-made animations, speed ramps, motion blur</li>
     <li><b>Pictures.</b> Masks, blend modes, blur, light, particles, shapes, drawing, 56 transitions, looks and LUTs. Click on an object to cut it out</li>
-    <li><b>Sound.</b> Mixer, equaliser, compressor, noise removal, loudness for YouTube and others, lining recordings up by their sound, and your own VST2, VST3 and CLAP plugins</li>
+    <li><b>Sound.</b> Mixer, equaliser, compressor, noise removal, loudness for YouTube and others, lining recordings up by their sound, and your own VST2, VST3 and CLAP plugins. A song comes apart into voice, drums, bass and the rest</li>
     <li><b>Cutting by the text.</b> Delete words, and the video is cut there. Drag a sentence somewhere else, and the video follows. Filler words, pauses and swear words are found for you</li>
     <li><b>Text.</b> Every word in its own style, on a curve or in columns, with bubbles and markers behind it, letters that bounce, and rolling credits</li>
     <li><b>Captions in one click,</b> with the spoken word lit up, and SRT, VTT and ASS files in and out</li>
     <li><b>Templates,</b> and wide videos made upright with the person in view</li>
     <li><b>Voices</b> of your computer read your texts and captions</li>
     <li><b>Packs from others:</b> free effects, stickers, sounds and more that people share, each with its author and licence</li>
-    <li><b>Export</b> in H.264, HEVC, AV1 and ProRes, in 4K too, without a limit</li>
+    <li><b>Export</b> in H.264, HEVC, AV1 and ProRes, in 4K too, without a limit. Or as a timeline for Premiere Pro, DaVinci Resolve and Final Cut Pro</li>
+    <li><b>Eleven languages,</b> nine of them translated by a machine so far</li>
     <li><b>Your work is safe.</b> Whenever rustcut gets killed, at most 30 seconds are lost</li>
   </ul>
 </section>
 <section>
   <h2>Being built now</h2>
   <ul>
-    <li>Nothing big at the moment. The last beta brought a lot, and 0.4.0 gets what its testers find</li>
+    <li>Nothing big at the moment. The last beta brought a lot, and 0.5.0 gets what its testers find</li>
   </ul>
 </section>
 <section>
@@ -91,6 +94,8 @@ try {
     <li>Selecting an object: follows it at about a second for each frame, so long clips take their time</li>
     <li>3D: text, photos and videos, but no models from other programs</li>
     <li>Recording the screen: not on a Mac, and not on Wayland</li>
+    <li>Splitting a song: a download of 1.8 GB, and slow without a graphics card</li>
+    <li>Finding highlights: no real stream was tried yet</li>
     <li>Windows, Linux and Mac: tried on few real computers so far, and there’s nothing for Intel Macs</li>
   </ul>
 </section>
@@ -100,8 +105,6 @@ try {
     <li>A closed room for ffmpeg, so that a video made to do harm can’t get at your files</li>
     <li>Projects from CapCut, as far as their format allows</li>
     <li>Erasing an object from the picture, and making old footage larger and cleaner</li>
-    <li>Taking a song apart into voice, drums and the rest</li>
-    <li>German, Spanish, French and more languages</li>
     <li>An installer that Windows doesn’t warn about</li>
     <li>After 1.0: HDR and real 10 bit, camera RAW, projects from Premiere and Resolve, editing together live, a remote for your phone</li>
   </ul>
@@ -117,7 +120,7 @@ try {
 </div>
 
 <p class="say">Something’s missing? <a href="https://github.com/rustcut/rustcut/issues/new/choose">Tell us what you were trying to make</a>. That helps more than the name of a feature.</p>
-<p class="credit">All 270 things, each with what’s still missing, are in the <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">long list</a>.</p>
+<p class="credit">All 271 things, each with what’s still missing, are in the <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">long list</a>.</p>
 </main>
 
 <footer>

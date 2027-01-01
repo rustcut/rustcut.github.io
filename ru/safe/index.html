@@ -98,9 +98,9 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
   <h2>Как проверить, что файл настоящий?</h2>
   <div>
     <p>Скачивайте rustcut только с этого сайта или из <a href="https://github.com/rustcut/rustcut/releases">наших релизов</a> на GitHub. В каждом релизе есть sha256.txt. Длинное число в нём должно совпасть с тем, которое посчитает ваш компьютер:</p>
-    <pre><code>certutil -hashfile rustcut-VERSION-windows.zip SHA256
+    <pre><code>certutil -hashfile rustcut-VERSION-windows-setup.exe SHA256
 sha256sum rustcut-VERSION-linux.tar.gz
-shasum -a 256 rustcut-VERSION-macos.tar.gz</code></pre>
+shasum -a 256 rustcut-VERSION-macos.dmg</code></pre>
     <p>Первая строка для Windows, вторая для Linux, третья для Mac. Обновления проверяются сами: rustcut ставит только то, что подписано нашим ключом, а ключа нет ни на одном сайте и ни на одной машине для сборки.</p>
   </div>
 </section>

@@ -70,7 +70,7 @@ try {
     <small>The Mac file needs an Apple chip, M1 or newer.</small>
   </div>
   <a class="clip" id="windows" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
-    <span class="name"><span class="long">windows.zip</span><span class="short">windows.zip</span></span>
+    <span class="name"><span class="long">windows-setup.exe</span><span class="short">setup.exe</span></span>
     <b><span class="long">Download for Windows</span><span class="short">Windows</span></b>
     <small><span class="long">The newest version, on GitHub</span><span class="short">On GitHub</span></small>
   </a>
@@ -80,7 +80,7 @@ try {
     <small><span class="long">The newest version, on GitHub</span><span class="short">On GitHub</span></small>
   </a>
   <a class="clip" id="mac" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
-    <span class="name"><span class="long">macos.tar.gz</span><span class="short">macos.tar.gz</span></span>
+    <span class="name"><span class="long">macos.dmg</span><span class="short">macos.dmg</span></span>
     <b><span class="long">Download for Mac</span><span class="short">Mac</span></b>
     <small><span class="long">The newest version, on GitHub</span><span class="short">On GitHub</span></small>
   </a>
@@ -106,11 +106,10 @@ try {
 
 <section class="steps" id="steps-windows" tabindex="-1" aria-labelledby="next-windows">
   <h2 id="next-windows">Next, on Windows</h2>
-  <p class="github">On the GitHub page, take the file that ends in windows.zip.</p>
+  <p class="github">On the GitHub page, take the file that ends in windows-setup.exe.</p>
   <ol>
-    <li>Unpack the zip into a folder of its own.</li>
-    <li>Start rustcut.exe. Keep the other files next to it.</li>
-    <li>Windows may warn about an unknown publisher. Click “More info”, then “Run anyway”.</li>
+    <li>Start the file. Windows may warn about an unknown publisher: click “More info”, then “Run anyway”.</li>
+    <li>Choose a folder, or leave it as it is. No administrator is needed.</li>
   </ol>
   <p>It warns because a certificate for signing costs money every year, and rustcut makes none.
   <a href="/safe/">Is it safe?</a></p>
@@ -122,14 +121,15 @@ try {
     <li>Unpack the file.</li>
     <li>Start “rustcut” from the folder.</li>
   </ol>
+  <p>On Ubuntu, Debian or Mint you can take the <a href="https://github.com/rustcut/rustcut/releases/latest">.deb from GitHub</a> instead. That one does not update itself.</p>
   <p>Nothing has to be installed but the driver of your graphics card.
   <a href="/safe/">Is it safe?</a></p>
 </section>
 <section class="steps" id="steps-mac" tabindex="-1" aria-labelledby="next-mac">
   <h2 id="next-mac">Next, on your Mac</h2>
-  <p class="github">On the GitHub page, take the file that ends in macos.tar.gz.</p>
+  <p class="github">On the GitHub page, take the file that ends in macos.dmg.</p>
   <ol>
-    <li>Open the file with a double click and drag rustcut into Applications.</li>
+    <li>Open the file and drag rustcut into Applications.</li>
     <li>Start it. macOS says that it could not check it. Click “Done”, not “Move to Trash”.</li>
     <li>Open the Apple menu, System Settings, Privacy &amp; Security. Scroll down to Security and click “Open Anyway”. The button is there for about an hour.</li>
     <li>Confirm with “Open Anyway” and your password. That is needed once.</li>

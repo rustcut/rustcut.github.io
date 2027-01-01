@@ -22,6 +22,8 @@ const found = files({ assets: [
   asset('rustcut-1-macos.tar.gz', 'starter'), asset('rustcut-1-linux.tar.gz', 'uploaded', 'https://example.com/'),
 ] });
 assert.deepEqual(found, { windows: { url: at + 'rustcut-1-windows.zip', name: 'rustcut-1-windows.zip', mb: 47 } });
+const both = files({ assets: [asset('rustcut-1-windows.zip'), asset('rustcut-1-windows-setup.exe.minisig'), asset('rustcut-1-windows-setup.exe'), asset('rustcut-1-macos.tar.gz'), asset('rustcut-1-macos.dmg')] });
+assert.deepEqual([both.windows.name, both.mac.name], ['rustcut-1-windows-setup.exe', 'rustcut-1-macos.dmg']);
 
 const { notes } = new Function(readFileSync(new URL('versions.js', import.meta.url)) + '; return { notes }')();
 const plain = text => ({ kind: '', text });

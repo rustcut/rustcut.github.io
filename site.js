@@ -2,7 +2,8 @@
 // Without this file the page works too: three links to the newest release, and the steps for each system.
 
 const RELEASES = 'https://github.com/rustcut/rustcut/releases';
-const ENDS = { windows: '-windows.zip', linux: '-linux.tar.gz', mac: '-macos.tar.gz' };
+// the best first, a version that has no installer gives the other one
+const ENDS = { windows: ['-windows-setup.exe', '-windows.zip'], linux: ['-linux.tar.gz'], mac: ['-macos.dmg', '-macos.tar.gz'] };
 
 function system({ userAgent: ua, maxTouchPoints }) {
   // an iPad says that it is a Mac, but no Mac has a touch screen
@@ -26,7 +27,7 @@ async function intelMac() {
 function files(release) {
   const found = {};
   for (const os in ENDS) {
-    const a = release.assets.find(a => a.name.endsWith(ENDS[os]) && a.state === 'uploaded');
+    const a = ENDS[os].map(end => release.assets.find(a => a.name.endsWith(end) && a.state === 'uploaded')).find(Boolean);
     if (a?.browser_download_url.startsWith(RELEASES + '/download/')) found[os] = { url: a.browser_download_url, name: a.name, mb: Math.round(a.size / 1048576) };
   }
   return found;

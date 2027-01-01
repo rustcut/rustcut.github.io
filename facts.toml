@@ -5,9 +5,9 @@
 multicam = true
 
 # The roadmap, from the table at the top of ROADMAP.md. What is open is worked out from these.
-done = 169
-begun = 72
-all = 270
+done = 174
+begun = 75
+all = 271
 
 [en]
 tutorial = "The tutorial in rustcut: the window is dark except for one part, and a few words say what to do there."
@@ -16,20 +16,23 @@ cant = "HDR, plugins for the picture, Intel Macs."
 counted = "1 January 2027"
 works = [
   "<b>Cutting.</b> As many tracks as you like, trimming with and without moving the rest, snapping, markers, undo for everything",
+  "<b>Edits.</b> One click for zoom, shake, flash and speed on the beat of your song, and everything in it can be changed",
+  "<b>Long recordings.</b> The liveliest moments of a stream are found and become short clips",
   "<b>Movement.</b> Keyframes with curves, ready-made animations, speed ramps, motion blur",
   "<b>Pictures.</b> Masks, blend modes, blur, light, particles, shapes, drawing, 56 transitions, looks and LUTs. Click on an object to cut it out",
-  "<b>Sound.</b> Mixer, equaliser, compressor, noise removal, loudness for YouTube and others, lining recordings up by their sound, and your own VST2, VST3 and CLAP plugins",
+  "<b>Sound.</b> Mixer, equaliser, compressor, noise removal, loudness for YouTube and others, lining recordings up by their sound, and your own VST2, VST3 and CLAP plugins. A song comes apart into voice, drums, bass and the rest",
   "<b>Cutting by the text.</b> Delete words, and the video is cut there. Drag a sentence somewhere else, and the video follows. Filler words, pauses and swear words are found for you",
   "<b>Text.</b> Every word in its own style, on a curve or in columns, with bubbles and markers behind it, letters that bounce, and rolling credits",
   "<b>Captions in one click,</b> with the spoken word lit up, and SRT, VTT and ASS files in and out",
   "<b>Templates,</b> and wide videos made upright with the person in view",
   "<b>Voices</b> of your computer read your texts and captions",
   "<b>Packs from others:</b> free effects, stickers, sounds and more that people share, each with its author and licence",
-  "<b>Export</b> in H.264, HEVC, AV1 and ProRes, in 4K too, without a limit",
+  "<b>Export</b> in H.264, HEVC, AV1 and ProRes, in 4K too, without a limit. Or as a timeline for Premiere Pro, DaVinci Resolve and Final Cut Pro",
+  "<b>Eleven languages,</b> nine of them translated by a machine so far",
   "<b>Your work is safe.</b> Whenever rustcut gets killed, at most 30 seconds are lost",
 ]
 building = [
-  "Nothing big at the moment. The last beta brought a lot, and 0.4.0 gets what its testers find",
+  "Nothing big at the moment. The last beta brought a lot, and 0.5.0 gets what its testers find",
 ]
 gaps = [
   "Plugins for sound: only a few real ones were tried on Windows, and no real 32 bit one",
@@ -38,14 +41,14 @@ gaps = [
   "Selecting an object: follows it at about a second for each frame, so long clips take their time",
   "3D: text, photos and videos, but no models from other programs",
   "Recording the screen: not on a Mac, and not on Wayland",
+  "Splitting a song: a download of 1.8 GB, and slow without a graphics card",
+  "Finding highlights: no real stream was tried yet",
   "Windows, Linux and Mac: tried on few real computers so far, and there’s nothing for Intel Macs",
 ]
 later = [
   "A closed room for ffmpeg, so that a video made to do harm can’t get at your files",
   "Projects from CapCut, as far as their format allows",
   "Erasing an object from the picture, and making old footage larger and cleaner",
-  "Taking a song apart into voice, drums and the rest",
-  "German, Spanish, French and more languages",
   "An installer that Windows doesn’t warn about",
   "After 1.0: HDR and real 10 bit, camera RAW, projects from Premiere and Resolve, editing together live, a remote for your phone",
 ]
@@ -69,20 +72,23 @@ cant = "HDR, плагинов для картинки и версии для Mac
 counted = "1 января 2027"
 works = [
   "<b>Монтаж.</b> Сколько угодно дорожек, подрезка со сдвигом и без, привязка, маркеры, отмена любого действия",
+  "<b>Эдиты.</b> Зум, тряска, вспышка и скорость в бит вашей песни одним нажатием, и всё внутри можно изменить",
+  "<b>Длинные записи.</b> Самые живые моменты стрима находятся сами и становятся короткими клипами",
   "<b>Движение.</b> Ключевые кадры с кривыми, готовые анимации, кривая скорости, размытие в движении",
   "<b>Картинка.</b> Маски, наложение, размытие, свет, частицы, фигуры, рисование, 56 переходов, фильтры и LUT. Предмет можно вырезать, просто щёлкнув по нему",
-  "<b>Звук.</b> Микшер, эквалайзер, компрессор, шумоподавление, громкость под YouTube и другие площадки, совмещение записей по звуку и ваши плагины VST2, VST3 и CLAP",
+  "<b>Звук.</b> Микшер, эквалайзер, компрессор, шумоподавление, громкость под YouTube и другие площадки, совмещение записей по звуку и ваши плагины VST2, VST3 и CLAP. Песню можно разделить на голос, барабаны, бас и остальное",
   "<b>Монтаж по тексту.</b> Удалили слова, и видео разрезано. Перетащили предложение, и видео переехало за ним. Слова-паразиты, паузы и мат находятся сами",
   "<b>Текст.</b> У каждого слова свой стиль, надпись по дуге или столбцом, реплики и маркер под текстом, прыгающие буквы и титры, которые едут вверх",
   "<b>Субтитры из речи</b> одной кнопкой, с выделением звучащего слова, и файлы SRT, VTT и ASS",
   "<b>Шаблоны,</b> а ещё вертикальное видео из горизонтального, где человек остаётся в кадре",
   "<b>Озвучка.</b> Голоса вашего компьютера читают титры и субтитры",
   "<b>Наборы от других:</b> бесплатные эффекты, стикеры, звуки и не только, у каждого указаны автор и лицензия",
-  "<b>Экспорт</b> в H.264, HEVC, AV1 и ProRes, в том числе 4K, без ограничений",
+  "<b>Экспорт</b> в H.264, HEVC, AV1 и ProRes, в том числе 4K, без ограничений. Или таймлайном для Premiere Pro, DaVinci Resolve и Final Cut Pro",
+  "<b>Одиннадцать языков,</b> девять из них пока перевела машина",
   "<b>Сохранность.</b> Когда бы rustcut ни прервали, пропадёт не больше 30 секунд работы",
 ]
 building = [
-  "Сейчас ничего крупного. В последней бете много нового, а в 0.4.0 войдёт то, что найдут тестеры",
+  "Сейчас ничего крупного. В последней бете много нового, а в 0.5.0 войдёт то, что найдут тестеры",
 ]
 gaps = [
   "Плагины для звука: в Windows проверено лишь несколько настоящих, а 32-битных пока ни одного",
@@ -91,14 +97,14 @@ gaps = [
   "Выделение предмета: на каждый кадр уходит около секунды, поэтому длинные клипы обрабатываются долго",
   "3D: есть текст, фото и видео, модели из других программ не загружаются",
   "Запись экрана: не работает на Mac и в Wayland",
+  "Разделение песни: нужно скачать 1,8 ГБ, и без видеокарты это долго",
+  "Поиск хайлайтов: на настоящем стриме ещё не проверен",
   "Windows, Linux и Mac: проверено пока на немногих настоящих компьютерах, а для Mac с Intel версии нет",
 ]
 later = [
   "Изоляция ffmpeg, чтобы вредоносное видео не добралось до ваших файлов",
   "Проекты из CapCut, насколько позволяет их формат",
   "Удаление предмета из кадра, увеличение и чистка старых съёмок",
-  "Разделение песни на голос, барабаны и остальное",
-  "Немецкий, испанский, французский и другие языки",
   "Установщик, на который Windows не ругается",
   "После 1.0: HDR и настоящие 10 бит, RAW с камер, проекты из Premiere и Resolve, совместный монтаж в реальном времени, пульт в телефоне",
 ]

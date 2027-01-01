@@ -57,9 +57,9 @@ about: What it connects to, why Windows warns you, how to check your file, and w
   <h2>Do I have the real file?</h2>
   <div>
     <p>Only take rustcut from this page or from <a href="https://github.com/rustcut/rustcut/releases">our releases</a> on GitHub. Every release has a sha256.txt. The long number in it has to be the same as the one your computer works out:</p>
-    <pre><code>certutil -hashfile rustcut-VERSION-windows.zip SHA256
+    <pre><code>certutil -hashfile rustcut-VERSION-windows-setup.exe SHA256
 sha256sum rustcut-VERSION-linux.tar.gz
-shasum -a 256 rustcut-VERSION-macos.tar.gz</code></pre>
+shasum -a 256 rustcut-VERSION-macos.dmg</code></pre>
     <p>The first line is for Windows, the second for Linux, the third for the Mac. Updates check themselves: rustcut only installs one that’s signed with our key, and that key is on no website and no build machine.</p>
   </div>
 </section>

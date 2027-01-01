@@ -1,0 +1,51 @@
+title: Hoja de ruta de rustcut: lo que funciona y lo que viene
+short: Hacia dónde va rustcut
+about: Hay {{done}} de {{all}} cosas hechas. Qué funciona, qué se está haciendo ahora, qué vendrá después y qué no haremos nunca.
+
+<h1>Hoja de ruta</h1>
+<p>La versión 1.0 es una lista de {{all}} cosas. Sale cuando estén todas hechas, no hay fecha.</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, {{done}}fr) minmax(min-content, {{begun}}fr) minmax(min-content, {{open}}fr)">
+  <div class="clip"><b>{{done}}</b><small>hechas</small></div>
+  <div class="clip"><b>{{begun}}</b><small>empezadas</small></div>
+  <div class="clip"><b>{{open}}</b><small>sin empezar</small></div>
+</figure>
+<p class="count">Recuento del {{counted}}. «Hecha» quiere decir construida y probada. Si nadie la ha probado con equipos o grabaciones de verdad, cuenta solo como empezada.</p>
+
+<div class="asks">
+<section>
+  <h2>Funciona</h2>
+  <ul>
+{{works}}
+  </ul>
+</section>
+<section>
+  <h2>En marcha ahora</h2>
+  <ul>
+{{building}}
+  </ul>
+</section>
+<section>
+  <h2>Funciona, con huecos</h2>
+  <ul>
+{{gaps}}
+  </ul>
+</section>
+<section>
+  <h2>Más adelante</h2>
+  <ul>
+{{later}}
+  </ul>
+</section>
+<section>
+  <h2>No va a pasar</h2>
+  <ul>
+    <li>Versiones de pago, marcas de agua obligatorias, límites al exportar o cuentas que tengas que crear</li>
+    <li>Subir tus grabaciones a ningún sitio sin que lo pidas</li>
+    <li>Un códec de video propio. ffmpeg ya lo hace bien</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">¿Falta algo? <a href="https://github.com/rustcut/rustcut/issues/new/choose">Cuéntanos qué querías hacer</a>. Eso ayuda más que el nombre de una función.</p>
+<p class="credit">Las {{all}} cosas, cada una con lo que aún le falta, están en la <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">lista completa</a>.</p>

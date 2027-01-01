@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-// chosen with the switch, see the English page
-try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceState(null, '', location.pathname); } } catch {}
-</script>
-<title>rustcut, бесплатный видеоредактор для Windows, Linux и Mac</title>
-<meta name="description" content="Для Windows, Linux и Mac. Без регистрации, без водяных знаков, без платных функций.">
+<title>rustcut, бесплатный видеоредактор без водяных знаков для Windows, Linux и Mac</title>
+<meta name="description" content="С открытым кодом, без регистрации, водяных знаков и платных функций. Субтитры из речи, эдиты под музыку, эффекты и титры. Альтернатива CapCut для компьютера.">
 <link rel="canonical" href="https://rustcut.github.io/ru/">
 <link rel="alternate" hreflang="en" href="https://rustcut.github.io/">
 <link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="rustcut">
 <meta property="og:title" content="rustcut, бесплатный видеоредактор">
-<meta property="og:description" content="Для Windows, Linux и Mac. Без регистрации, без водяных знаков, без платных функций.">
+<meta property="og:description" content="С открытым кодом, без регистрации, водяных знаков и платных функций. Субтитры из речи, эдиты под музыку, эффекты и титры. Альтернатива CapCut для компьютера.">
 <meta property="og:url" content="https://rustcut.github.io/ru/">
 <meta property="og:image" content="https://rustcut.github.io/social.jpg">
 <meta property="og:image:width" content="1200">
@@ -36,6 +42,7 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
   <a href="/ru/" aria-label="rustcut, к скачиванию"><img src="/icon.svg" alt=""></a>
   <nav aria-label="Страницы">
     <a href="/ru/features/">Возможности</a>
+    <a href="/ru/guide/">Уроки</a>
     <a href="/ru/install/">Установка</a>
     <a href="/ru/roadmap/">Планы</a>
     <a href="/ru/safe/">Безопасность</a>
@@ -43,8 +50,38 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
     <a href="/ru/help/">Помочь</a>
   </nav>
   <a href="https://discord.gg/5M2BxscqTw">Discord</a>
-  <a href="/#en" lang="en" hreflang="en">English</a>
+  <details class="langs">
+    <summary aria-label="Язык: Русский">Русский</summary>
+    <nav aria-label="Язык">
+      <a href="/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском" aria-current="true">Русский</a>
+      <a href="/zh/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
 </header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
 
 <main>
 <h1>Бесплатный видеоредактор rustcut</h1>
@@ -150,6 +187,7 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
   <div>
     <h2>Что умеет</h2>
     <p>В rustcut режут клипы, добавляют титры, эффекты, цвет и музыку и экспортируют готовое видео. Субтитры из речи rustcut пишет сам, прямо на вашем компьютере. Размытие следует за лицом, а склейки можно ставить по битам музыки.</p>
+    <p>Никогда не монтировали? <a href="/ru/guide/">Восемь коротких уроков</a> проведут от первого клипа до готового файла.</p>
   </div>
   <div>
     <h2><img src="/cry.png" width="128" height="128" alt="">Чего пока нет</h2>
@@ -164,6 +202,7 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
 <footer>
   <nav aria-label="Ссылки">
     <a href="/ru/features/">Возможности</a>
+    <a href="/ru/guide/">Уроки</a>
     <a href="/ru/install/">Установка</a>
     <a href="/ru/roadmap/">Планы</a>
     <a href="/ru/safe/">Безопасность</a>
@@ -172,7 +211,7 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
     <a href="https://github.com/rustcut/rustcut">Код</a>
     <a href="https://discord.gg/5M2BxscqTw">Discord</a>
   </nav>
-  <p>rustcut написан на Rust, лицензия <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Ваши видео принадлежат вам. Автор краба Ферриса <a href="https://rustacean.net">Karen Rustad Tölva</a>, ножницы наши.</p>
+    <p>rustcut написан на Rust, лицензия <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Ваши видео принадлежат вам. Автор краба Ферриса <a href="https://rustacean.net">Karen Rustad Tölva</a>, ножницы наши.</p>
 </footer>
 </body>
 </html>

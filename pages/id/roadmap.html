@@ -1,0 +1,51 @@
+title: Roadmap rustcut: yang sudah bisa, yang dibuat, yang menyusul
+short: Arah rustcut ke depan
+about: {{done}} dari {{all}} hal sudah selesai. Apa yang sudah bisa, apa yang sedang dibuat, apa yang menyusul, dan apa yang tidak akan pernah kami lakukan.
+
+<h1>Roadmap</h1>
+<p>Versi 1.0 adalah daftar berisi {{all}} hal. Versi itu keluar kalau semuanya sudah selesai, tanpa tanggal pasti.</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, {{done}}fr) minmax(min-content, {{begun}}fr) minmax(min-content, {{open}}fr)">
+  <div class="clip"><b>{{done}}</b><small>selesai</small></div>
+  <div class="clip"><b>{{begun}}</b><small>dimulai</small></div>
+  <div class="clip"><b>{{open}}</b><small>belum</small></div>
+</figure>
+<p class="count">Dihitung pada {{counted}}. “Selesai” artinya sudah dibuat dan dites. Kalau belum ada yang mencobanya di perangkat atau rekaman asli, statusnya baru “dimulai”.</p>
+
+<div class="asks">
+<section>
+  <h2>Sudah bisa</h2>
+  <ul>
+{{works}}
+  </ul>
+</section>
+<section>
+  <h2>Sedang dibuat</h2>
+  <ul>
+{{building}}
+  </ul>
+</section>
+<section>
+  <h2>Bisa, tapi ada kurangnya</h2>
+  <ul>
+{{gaps}}
+  </ul>
+</section>
+<section>
+  <h2>Menyusul nanti</h2>
+  <ul>
+{{later}}
+  </ul>
+</section>
+<section>
+  <h2>Tidak akan ada</h2>
+  <ul>
+    <li>Versi berbayar, watermark paksaan, batas ekspor, atau akun yang wajib dibuat</li>
+    <li>Mengunggah rekaman kamu ke mana pun tanpa kamu minta</li>
+    <li>Codec video buatan sendiri. ffmpeg sudah melakukannya dengan baik</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">Ada yang kurang? <a href="https://github.com/rustcut/rustcut/issues/new/choose">Ceritakan apa yang mau kamu buat</a>. Itu lebih membantu daripada sekadar nama fitur.</p>
+<p class="credit">Semua {{all}} hal, masing-masing dengan apa yang masih kurang, ada di <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">daftar lengkap</a>.</p>

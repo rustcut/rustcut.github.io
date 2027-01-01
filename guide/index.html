@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to edit a video: a guide for beginners in eight short lessons</title>
+<meta name="description" content="Cut your first video, make an edit on the beat, turn a wide video into a short, add captions from speech. In a free editor without a watermark, with a picture for every lesson.">
+<link rel="canonical" href="https://rustcut.github.io/guide/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/guide/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/guide/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/guide/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/guide/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/guide/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/guide/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/guide/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/guide/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/guide/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/guide/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/guide/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="How to edit a video, for beginners">
+<meta property="og:description" content="Cut your first video, make an edit on the beat, turn a wide video into a short, add captions from speech. In a free editor without a watermark, with a picture for every lesson.">
+<meta property="og:url" content="https://rustcut.github.io/guide/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The rustcut crab with scissors for arms, beside the window of the program">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/" aria-label="rustcut, to the download"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Pages">
+    <a href="/features/">Features</a>
+    <a href="/guide/" aria-current="page">Guide</a>
+    <a href="/install/">Install</a>
+    <a href="/roadmap/">Roadmap</a>
+    <a href="/safe/">Is it safe?</a>
+    <a href="/versions/">Versions</a>
+    <a href="/help/">Help out</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="Language: English">English</summary>
+    <nav aria-label="Language">
+      <a href="/guide/" lang="en" hreflang="en" data-also="This page is also in English" aria-current="true">English</a>
+      <a href="/ru/guide/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/guide/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/guide/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/guide/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/guide/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/guide/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/guide/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/guide/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/guide/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/guide/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>Your first video, step by step</h1>
+<p>Eight short lessons for people who have never cut anything. Start with the first one, then take whatever you need.</p>
+
+<ol class="list">
+  <li><a href="#first">Your first video</a></li>
+  <li><a href="#beat">An edit on the beat</a></li>
+  <li><a href="#short">A short out of a wide video</a></li>
+  <li><a href="#captions">Captions from speech</a></li>
+  <li><a href="#text">Cutting by the text</a></li>
+  <li><a href="#highlights">Highlights out of a stream</a></li>
+  <li><a href="#tutorial">Recording a tutorial</a></li>
+  <li><a href="#export">Exporting</a></li>
+</ol>
+<p class="count">You need <a href="/install/">rustcut on your computer</a> and a few videos, those on your phone will do. Everything you do can be undone with Ctrl+Z, on a Mac with Cmd+Z, and the project saves itself.</p>
+
+<div class="asks lessons">
+<section id="first">
+  <div>
+    <h2>Your first video</h2>
+    <p>A few clips in a row, with a title and music, as a file you can send.</p>
+  </div>
+  <ol>
+    <li>Drag your videos from a folder into the window. They’re in the tab <b>Media</b> now.</li>
+    <li>Drag them down onto the timeline, one behind the other. That’s the order they play in.</li>
+    <li>Cut out what’s boring: click where it starts and press <b>Split</b>, do the same where it ends. Click the piece in between and press Delete. The rest closes up.</li>
+    <li>Open <b>Text</b>, click a style, and double-click the words in the player to change them.</li>
+    <li>Drop a song into the window too and drag it below the videos.</li>
+    <li>Press <b>Export</b> at the top right, and <b>Export</b> again in the window that opens.</li>
+  </ol>
+  <div class="pic" style="--x: -51%"><img src="/lessons/first-en.webp" width="1360" height="850" alt="The window of rustcut: the files on the left, a llama with the title Patagonia in the player, three clips and a song on the timeline."></div>
+</section>
+
+<section id="beat">
+  <div>
+    <h2>An edit on the beat</h2>
+    <p>The picture zooms, shakes or flashes with every beat of your song.</p>
+  </div>
+  <ol>
+    <li>Put your clips on the timeline and a song below them.</li>
+    <li>Open <b>Edits</b> on the left and press <b>Find them</b>. rustcut listens to the song and marks its beats.</li>
+    <li>Select the clips, Ctrl+A takes all of them.</li>
+    <li>Click an edit, <b>Beat zoom</b> for example. Hold the mouse over the others to see them on your own clip first.</li>
+    <li>Too much? Turn down <b>Strength</b>, or choose <b>2nd</b> or <b>4th</b> in the row <b>On every</b>.</li>
+  </ol>
+  <div class="pic" style="--x: 0%"><img src="/lessons/beat-en.webp" width="1360" height="850" loading="lazy" alt="The tab Edits with its cards on the left. In the player a large rabbit, on the timeline four clips, and a song with a mark on every beat."></div>
+</section>
+
+<section id="short">
+  <div>
+    <h2>A short out of a wide video</h2>
+    <p>Upright for TikTok, Reels and Shorts, and whoever it’s about stays in the picture.</p>
+  </div>
+  <ol>
+    <li>Put the wide video on the timeline and click it.</li>
+    <li>On the right, open <b>Tracking</b> and press <b>Follow a thing</b>.</li>
+    <li>Draw a box in the player around the person, or whatever should stay in view. rustcut follows it through the clip.</li>
+    <li>Press <b>Make it upright</b>. The whole project is 9:16 now, and the picture moves along.</li>
+    <li>For clips where nothing has to be followed, choose <b>Fill</b> in the tab <b>Video</b>.</li>
+  </ol>
+  <div class="pic" style="--x: -86%"><img src="/lessons/short-en.webp" width="1360" height="850" loading="lazy" alt="An upright video in the player with a green box around a rabbit. On the right, the tab Tracking."></div>
+</section>
+
+<section id="captions">
+  <div>
+    <h2>Captions from speech</h2>
+    <p>rustcut writes down what’s said and puts it under the picture. It listens on your own computer, nothing is uploaded.</p>
+  </div>
+  <ol>
+    <li>Open <b>Text</b>, then <b>Captions</b>, and press <b>From speech</b>.</li>
+    <li>The first time it needs a file of 416 or 574 MB. It’s downloaded once, when you press the button for it.</li>
+    <li>Choose how much is shown at a time, and whether the <b>Spoken word</b> lights up. Then press <b>Write captions</b>.</li>
+    <li>Read through the list on the left and correct what was misheard. Names usually are.</li>
+    <li>Press <b>Style</b>, then the panel on the right changes the font, the colour and the place of all captions at once.</li>
+  </ol>
+  <div class="pic" style="--x: -51%"><img src="/lessons/captions-en.webp" width="1360" height="850" loading="lazy" alt="The list of captions on the left. In the player two people sit at a fire, with a caption below them."></div>
+</section>
+
+<section id="text">
+  <div>
+    <h2>Cutting by the text</h2>
+    <p>For talks, interviews and podcasts. You delete words, and the video is cut there.</p>
+  </div>
+  <ol>
+    <li>Put the recording on the timeline and open the page <b>Assemble</b> at the top.</li>
+    <li>In the panel <b>Transcript</b>, press <b>Recognise speech</b>. After a while everything that’s said stands there as text.</li>
+    <li>Select words as in any text and press Delete. They’re gone from the video too, and the gap is closed.</li>
+    <li>Drag a sentence somewhere else, and its piece of the video goes along.</li>
+    <li><b>Clean up</b> finds filler words, long pauses and sentences said twice. You decide what goes.</li>
+  </ol>
+  <div class="pic" style="--x: 0%"><img src="/lessons/text-en.webp" width="1360" height="850" loading="lazy" alt="On the left the words of a film as text, with one sentence selected. On the right the picture that belongs to it."></div>
+</section>
+
+<section id="highlights">
+  <div>
+    <h2>Highlights out of a stream</h2>
+    <p>The liveliest moments of a long recording as short clips, without watching all of it again.</p>
+  </div>
+  <ol>
+    <li>Put the recording on the timeline and click it.</li>
+    <li>Open <b>Tools</b>, <b>Find highlights</b>. For a long stream this takes a while, you can keep editing.</li>
+    <li>Go through the list and play what it found. Untick what you don’t like, and pull the ends below the picture where it starts too late or stops too early.</li>
+    <li>Switch on <b>Upright 9:16</b> if it’s for a phone.</li>
+    <li>Press <b>A timeline each</b> for a video of its own from every moment, or <b>One after another</b> for a single one.</li>
+  </ol>
+  <p class="note">It goes by loudness and movement and doesn’t understand what happens. A quiet joke you’ll have to find yourself.</p>
+  <div class="pic" style="--x: -31%"><img src="/lessons/highlights-en.webp" width="1360" height="850" loading="lazy" alt="The window Find highlights: how lively the whole recording is, a list of six moments with pictures, and the chosen one in a player."></div>
+</section>
+
+<section id="tutorial">
+  <div>
+    <h2>Recording a tutorial</h2>
+    <p>Your screen with your voice. It can zoom in where you click and show the keys you press.</p>
+  </div>
+  <ol>
+    <li>Open <b>Tools</b>, <b>Record the screen</b>.</li>
+    <li>Switch on what you need: <b>Screen</b>, <b>Webcam</b>, <b>Microphone</b>, and <b>Computer</b> for the sound of your programs.</li>
+    <li>Under <b>For a tutorial</b>, switch on <b>Zoom</b>, <b>Mouse</b> and <b>Keys</b>.</li>
+    <li>Press <b>Record</b> and show what you want to show. The key that stops it is written under the button.</li>
+    <li>The recording lies on the timeline. Click it, and you can still switch off zoom, mouse and keys on the right.</li>
+  </ol>
+  <p class="note">This doesn’t work on a Mac yet, and on Linux only with X11, not with Wayland.</p>
+  <div class="pic" style="--x: -110%"><img src="/lessons/tutorial-en.webp" width="1360" height="850" loading="lazy" alt="The panel Record on the right, with a small picture of the screen, the button Record, and the switches for zoom, mouse and keys."></div>
+</section>
+
+<section id="export">
+  <div>
+    <h2>Exporting</h2>
+    <p>The finished file. No watermark, no limit, as often as you like.</p>
+  </div>
+  <ol>
+    <li>Press <b>Export</b>, give the video a name and choose a folder.</li>
+    <li>Leave <b>Quality</b> at <b>Recommended</b>, that looks good everywhere. <b>Smaller file</b> is for sending it in a chat.</li>
+    <li>Did you only cut, without titles, effects or another size? Then take <b>Original</b>. It copies the picture as it is, which loses nothing and is much faster. If that doesn’t work with your clips, rustcut says why.</li>
+    <li>Press the large button <b>Export</b>. When it’s done, a button there opens the file or its folder.</li>
+  </ol>
+  <div class="pic" style="--x: -63%"><img src="/lessons/export-en.webp" width="1360" height="850" loading="lazy" alt="The window Export with name, folder, format and quality. Original is chosen, and below it stands that nearly every picture is copied."></div>
+</section>
+</div>
+
+<p class="say">Stuck on a step? <a href="https://discord.gg/5M2BxscqTw">Ask us on Discord</a>, and we’ll fix the lesson too.</p>
+<p class="credit">The films in the pictures are <a href="https://peach.blender.org">Big Buck Bunny</a>, <a href="https://durian.blender.org">Sintel</a> and <a href="https://studio.blender.org/projects/caminandes-2/">Caminandes 2: Gran Dillama</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>.</p>
+</main>
+
+<footer>
+  <nav aria-label="Links">
+    <a href="/features/">Features</a>
+    <a href="/guide/" aria-current="page">Guide</a>
+    <a href="/install/">Install</a>
+    <a href="/roadmap/">Roadmap</a>
+    <a href="/safe/">Is it safe?</a>
+    <a href="/versions/">Versions</a>
+    <a href="/help/">Help out</a>
+    <a href="https://github.com/rustcut/rustcut">Code</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+    <p>rustcut is written in Rust and is under the <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Your videos are yours. Ferris the crab is by <a href="https://rustacean.net">Karen Rustad Tölva</a>, the scissors are ours.</p>
+</footer>
+</body>
+</html>

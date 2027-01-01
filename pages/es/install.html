@@ -1,0 +1,94 @@
+title: Instalar rustcut en Windows, Linux y Mac, y los primeros minutos
+short: Instalar rustcut
+about: Descomprimir y abrir, qué pulsar si tu equipo te avisa, actualizaciones, proxy y cómo desinstalarlo.
+
+<h1>Instalación y primeros pasos</h1>
+<p>Si aún no lo tienes, primero <a href="/es/">descarga el archivo</a>.</p>
+
+<div class="systems">
+<details open id="on-windows">
+  <summary><h2>Windows 10 y 11</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>Abre windows-setup.exe. Puede que Windows avise de un editor desconocido: pulsa «Más información» y luego «Ejecutar de todas formas». <a href="/es/safe/">Por qué pasa</a>.</li>
+    <li>Elige una carpeta. Se instala solo para ti y no pide permisos de administrador. No la pongas en Archivos de programa, porque rustcut necesita poder escribir ahí cuando se actualiza.</li>
+  </ol>
+  <p>Sin instalar: baja el zip de <a href="https://github.com/rustcut/rustcut/releases/latest">GitHub</a>, descomprímelo en una carpeta propia y abre rustcut.exe.</p>
+  </div><div>
+  <h3>Cómo desinstalarlo</h3>
+  <p>Configuración, Aplicaciones, rustcut, Desinstalar. Te pregunta si quieres borrar también estas dos carpetas. Si usaste el zip, borra su carpeta y escribe estos dos nombres en la barra de direcciones del Explorador:</p>
+  <dl>
+    <dt>%APPDATA%\rustcut</dt><dd>Ajustes, borradores y las diez últimas versiones de cada proyecto. Mira dentro antes de borrarla.</dd>
+    <dt>%LOCALAPPDATA%\rustcut</dt><dd>La caché y los modelos de subtítulos y fondos.</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-linux">
+  <summary><h2>Linux</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>Tu sistema necesita glibc 2.28 o posterior. Es decir, Ubuntu 20.04, Debian 10, Fedora 29 y todo lo que vino después.</li>
+    <li>Descomprime el archivo en una carpeta que sea tuya, para que las actualizaciones puedan instalarse.</li>
+    <li>Abre «rustcut» desde ahí.</li>
+  </ol>
+  <h3>El controlador de tu tarjeta gráfica</h3>
+  <p>Es lo único que pones tú. rustcut dibuja con Vulkan, y con OpenGL si no hay Vulkan. Si dice que no hay un controlador gráfico utilizable, instala el de tu tarjeta. Al exportar se prueba primero la tarjeta gráfica. Si no puede, lo hace el procesador, solo que más despacio.</p>
+  <p>Grabar la pantalla todavía no funciona en Wayland. Para eso, inicia sesión con X11.</p>
+  </div><div>
+  <h3>Cómo desinstalarlo</h3>
+  <p>Borra la carpeta y estas tres:</p>
+  <dl>
+    <dt>~/.config/rustcut</dt><dd>Ajustes, borradores y las diez últimas versiones de cada proyecto. Mira dentro antes de borrarla.</dd>
+    <dt>~/.cache/rustcut</dt><dd>La caché.</dd>
+    <dt>~/.local/share/rustcut</dt><dd>Los modelos de subtítulos y fondos.</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-mac">
+  <summary><h2>Mac con M1 o posterior</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>Necesitas macOS 11 o posterior. Abre macos.dmg y arrastra rustcut a Aplicaciones.</li>
+    <li>Ábrelo. macOS dice que no ha podido comprobarlo. Pulsa «Listo», no «Trasladar a la papelera».</li>
+    <li>Abre el menú Apple, Ajustes del Sistema, Privacidad y seguridad. Baja hasta Seguridad y pulsa «Abrir igualmente». El botón se queda ahí alrededor de una hora.</li>
+    <li>Confirma con «Abrir igualmente» y tu contraseña. Solo se hace una vez, las actualizaciones arrancan sin pedirlo.</li>
+  </ol>
+  <p>La versión para Mac es nueva y hasta ahora solo se ha probado en equipos de GitHub. <a href="https://discord.gg/5M2BxscqTw">Cuéntanos</a> cómo te va en el tuyo. Todavía no puede grabar la pantalla ni la cámara web, y no hay versión para Mac con Intel.</p>
+  </div><div>
+  <h3>Cómo desinstalarlo</h3>
+  <p>Arrastra a la papelera rustcut, desde Aplicaciones, y estas dos carpetas:</p>
+  <dl>
+    <dt>~/Library/Application Support/rustcut</dt><dd>Ajustes, borradores, las diez últimas versiones de cada proyecto y los modelos. Mira dentro antes de borrarla.</dd>
+    <dt>~/Library/Caches/rustcut</dt><dd>La caché.</dd>
+  </dl>
+  </div></div>
+</details>
+</div>
+<script src="/site.js"></script>
+
+<div class="first">
+  <h2>Los primeros minutos</h2>
+  <picture><img src="/tutorial-en.webp" width="1400" height="860" loading="lazy" alt="{{tutorial}}"></picture>
+  <div>
+    <p><b>¿Nunca has editado un video?</b> La primera vez que se abre, rustcut te ofrece un tutorial. Montas una película corta tú, con los botones de verdad, en unos diez minutos. Puedes dejarlo cuando quieras y seguir después. Lo encuentras otra vez en Ayuda, Tutorial. Si prefieres leer, hay <a href="/es/guide/">ocho lecciones cortas</a>.</p>
+    <p><b>¿Ya sabes editar?</b> Arrastra tus archivos desde una carpeta a la ventana. El proyecto se guarda solo. En Ajustes, Atajos puedes poner las teclas de Premiere, Resolve, Final Cut, After Effects, Vegas o CapCut. Con Ctrl+P encuentras todo lo demás.</p>
+    <p><b>¿No sabes cómo seguir?</b> Pregunta <a href="https://discord.gg/5M2BxscqTw">en Discord</a>. Si llevas cinco minutos buscando un botón, el fallo es nuestro y queremos saberlo.</p>
+  </div>
+</div>
+
+<div class="asks">
+<section id="updates">
+  <h2>Actualizaciones</h2>
+  <div>
+    <p>rustcut te avisa cuando hay una versión nueva y te pregunta. Si dices que sí, descarga el archivo, comprueba nuestra firma y lo instala cuando cierras el programa. En Ajustes, Actualizaciones e internet puedes cambiar cada cuánto busca y qué versiones te ofrece.</p>
+  </div>
+</section>
+<section id="proxy">
+  <h2>¿GitHub te va lento o está bloqueado?</h2>
+  <div>
+    <p>Ajustes, Actualizaciones e internet, Proxy para descargas. La dirección tiene esta forma:</p>
+    <pre><code>socks5://127.0.0.1:1080</code></pre>
+    <p>http:// también sirve. rustcut lo usa entonces para las actualizaciones, los modelos y Freesound. Si el campo está vacío, usa la configuración de tu sistema. La primera descarga depende de tu navegador, así que ahí el proxy se configura en él.</p>
+  </div>
+</section>
+</div>

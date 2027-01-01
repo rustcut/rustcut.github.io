@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rustcut：免费无水印的视频剪辑软件</title>
+<meta name="description" content="免费开源的剪映替代品，不用注册，无水印，没有付费版。语音识别字幕、卡点、特效和标题，支持 Windows、Linux 和 Mac。">
+<link rel="canonical" href="https://rustcut.github.io/zh/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="rustcut，免费剪辑软件">
+<meta property="og:description" content="免费开源的剪映替代品，不用注册，无水印，没有付费版。语音识别字幕、卡点、特效和标题，支持 Windows、Linux 和 Mac。">
+<meta property="og:url" content="https://rustcut.github.io/zh/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="rustcut 的螃蟹吉祥物，两只手臂是剪刀，旁边是软件窗口">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<meta name="google-site-verification" content="T469E9Zhp_jnzR9dJrVTADZ19QfN8G3EckPGUh-kzLI">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "rustcut", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Video editor", "operatingSystem": "Windows, Linux, macOS", "url": "https://rustcut.github.io/", "image": "https://rustcut.github.io/social.jpg", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": "https://github.com/rustcut/rustcut"}
+</script>
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/zh/" aria-label="rustcut，前往下载"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="页面">
+    <a href="/zh/features/">功能</a>
+    <a href="/zh/guide/">教程</a>
+    <a href="/zh/install/">安装</a>
+    <a href="/zh/roadmap/">路线图</a>
+    <a href="/zh/safe/">安全吗</a>
+    <a href="/zh/versions/">版本</a>
+    <a href="/zh/help/">参与</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="语言: 简体中文">简体中文</summary>
+    <nav aria-label="语言">
+      <a href="/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版" aria-current="true">简体中文</a>
+      <a href="/hi/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>rustcut 是一款<wbr>免费的<wbr>视频剪辑软件</h1>
+<p>不用注册账号，没有水印，导出按钮上也没有“Pro”。目前还是测试版。</p>
+
+<div class="tape">
+<div class="track" data-about="版本 {version}，{mb} MB，{date}" data-size="{mb} MB"
+  data-later="最新版本还没为这个系统准备好，请过几分钟再来。上一个版本在 GitHub 上。"
+  data-copied="已复制。发给自己就行。" data-type="请在电脑上输入 rustcut.github.io。">
+  <button class="clip" id="phone" hidden>
+    <span class="name">rustcut.github.io</span>
+    <b>把链接发到电脑上</b>
+    <small aria-live="polite">rustcut 不能在手机和平板上运行。</small>
+  </button>
+  <div class="clip" id="intel" hidden>
+    <span class="name">Intel Mac</span>
+    <b>暂不支持 Intel Mac</b>
+    <small>Mac 版需要 Apple 芯片，M1 或更新。</small>
+  </div>
+  <a class="clip" id="windows" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">windows-setup.exe</span><span class="short">setup.exe</span></span>
+    <b><span class="long">下载 Windows 版</span><span class="short">Windows</span></b>
+    <small><span class="long">最新版本，在 GitHub 上</span><span class="short">去 GitHub</span></small>
+  </a>
+  <a class="clip" id="linux" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">linux.tar.gz</span><span class="short">linux.tar.gz</span></span>
+    <b><span class="long">下载 Linux 版</span><span class="short">Linux</span></b>
+    <small><span class="long">最新版本，在 GitHub 上</span><span class="short">去 GitHub</span></small>
+  </a>
+  <a class="clip" id="mac" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">macos.dmg</span><span class="short">macos.dmg</span></span>
+    <b><span class="long">下载 Mac 版</span><span class="short">Mac</span></b>
+    <small><span class="long">最新版本，在 GitHub 上</span><span class="short">去 GitHub</span></small>
+  </a>
+</div>
+
+<div class="lane">
+  <p data-for="none">支持 Windows 10 和 11、PC 上的 Linux，以及搭载 Apple 芯片的 Mac。按你的电脑选一个。</p>
+  <p data-for="windows" hidden>适用于 Windows 10 和 11。</p>
+  <p data-for="linux" hidden>适用于 PC 上的 Ubuntu 20.04、Debian 10、Fedora 29 以及所有更新的版本。</p>
+  <p data-for="mac" hidden>适用于 Apple 芯片（M1 或更新）、macOS 11 或更高版本的 Mac。在苹果菜单的“关于本机”里可以看到你的芯片。</p>
+  <p data-for="intel" hidden>这台 Mac 是 Intel 芯片。如果你还有别的电脑，对应的文件也在这里。</p>
+  <p data-for="phone" hidden>在电脑上打开链接，适合它的文件就在那里。</p>
+  <svg class="crab" viewBox="0 0 512 512" aria-hidden="true">
+    <image href="/crab.svg" width="512" height="512"/>
+    <g transform="translate(256 256) scale(.415) translate(-593 -190)">
+      <path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#a8a29b"/>
+      <g transform="translate(1186 0) scale(-1 1)"><path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#eeeae4"/></g>
+      <circle cx="593" cy="-42" r="30" fill="#1b1b1b"/>
+    </g>
+  </svg>
+</div>
+</div>
+
+<section class="steps" id="steps-windows" tabindex="-1" aria-labelledby="next-windows">
+  <h2 id="next-windows">接下来：Windows</h2>
+  <p class="github">在 GitHub 页面上，下载结尾是 windows-setup.exe 的文件。</p>
+  <ol>
+    <li>运行这个文件。Windows 可能会提示发布者未知：点“更多信息”，再点“仍要运行”。</li>
+    <li>选一个文件夹，或者保持默认。不需要管理员权限。</li>
+  </ol>
+  <p>出现警告是因为代码签名证书每年都要花钱，而 rustcut 一分钱也不赚。<a href="/zh/safe/">安全吗？</a></p>
+</section>
+<section class="steps" id="steps-linux" tabindex="-1" aria-labelledby="next-linux">
+  <h2 id="next-linux">接下来：Linux</h2>
+  <p class="github">在 GitHub 页面上，下载结尾是 linux.tar.gz 的文件。</p>
+  <ol>
+    <li>解压文件。</li>
+    <li>运行文件夹里的“rustcut”。</li>
+  </ol>
+  <p>Ubuntu、Debian 或 Mint 用户也可以改用 <a href="https://github.com/rustcut/rustcut/releases/latest">GitHub 上的 .deb</a>。不过它不会自动更新。</p>
+  <p>除了显卡驱动，什么都不用另外安装。<a href="/zh/safe/">安全吗？</a></p>
+</section>
+<section class="steps" id="steps-mac" tabindex="-1" aria-labelledby="next-mac">
+  <h2 id="next-mac">接下来：在你的 Mac 上</h2>
+  <p class="github">在 GitHub 页面上，下载结尾是 macos.dmg 的文件。</p>
+  <ol>
+    <li>打开文件，把 rustcut 拖进“应用程序”。</li>
+    <li>启动它。macOS 会提示无法检查这个应用。点“完成”，不要点“移到废纸篓”。</li>
+    <li>打开苹果菜单、“系统设置”、“隐私与安全性”。向下滚动到“安全性”，点“仍要打开”。这个按钮大约只保留一小时。</li>
+    <li>点“仍要打开”确认，并输入密码。只需要这一次。</li>
+  </ol>
+  <p>macOS 拦下它，是因为 rustcut 没有用付费的 Apple 证书签名。<a href="/zh/safe/">安全吗？</a></p>
+  <p>Mac 版刚推出，目前只在 GitHub 的机器上试过。在你的电脑上用得怎么样，<a href="https://discord.gg/5M2BxscqTw">告诉我们</a>。</p>
+</section>
+<script src="/site.js"></script>
+
+<figure>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="/still.webp">
+    <img src="/moving.webp" width="1200" height="750" alt="rustcut 的窗口。一片沙漠先变成黑白，再变成老照片，又变成暖色。往里打上一个标题，标题变成金色，立在沙地上，投下影子。">
+  </picture>
+  <figcaption>
+    <span>在 rustcut 里录制，一镜到底。片子是 <a href="https://durian.blender.org">Sintel</a>，© Blender Foundation，<a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>。</span>
+    <button type="button" hidden data-stop="停止" data-play="播放"></button>
+  </figcaption>
+</figure>
+
+<div class="what">
+  <div>
+    <h2>它能做什么</h2>
+    <p>剪片段，加标题、特效、调色和音乐，然后导出视频。字幕也能让 rustcut 在你自己的电脑上生成。人脸在动，打上的模糊会一直跟着；歌里的节拍它也能找出来。</p>
+    <p>从来没剪过视频？<a href="/zh/guide/">八节短课</a>带你从第一个片段做到成片。</p>
+  </div>
+  <div>
+    <h2><img src="/cry.png" width="128" height="128" alt="">还做不到的</h2>
+    <p>还不支持 HDR 和画面插件，也没有 Intel Mac 版。完整清单见<a href="/zh/roadmap/">路线图</a>。</p>
+    <p>有些 bug 我们知道，剩下的会被你发现。项目会自动保存，但别拿明天就要交的视频来第一次试。</p>
+  </div>
+</div>
+
+<p class="say">哪里坏了，或者一个按钮找了五分钟还没找到？<a href="https://discord.gg/5M2BxscqTw">到 Discord 上告诉我们</a>。<img src="/love.png" width="128" height="128" alt=""></p>
+</main>
+
+<footer>
+  <nav aria-label="链接">
+    <a href="/zh/features/">功能</a>
+    <a href="/zh/guide/">教程</a>
+    <a href="/zh/install/">安装</a>
+    <a href="/zh/roadmap/">路线图</a>
+    <a href="/zh/safe/">安全吗</a>
+    <a href="/zh/versions/">版本</a>
+    <a href="/zh/help/">参与</a>
+    <a href="https://github.com/rustcut/rustcut">代码</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">本页由机器翻译，哪里读着别扭，<a href="https://github.com/rustcut/rustcut/issues/new/choose">告诉我们你会怎么说</a>。</p>
+    <p>rustcut 用 Rust 编写，采用 <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a> 许可。你的视频归你所有。螃蟹 Ferris 由 <a href="https://rustacean.net">Karen Rustad Tölva</a> 创作，剪刀是我们加的。</p>
+</footer>
+</body>
+</html>

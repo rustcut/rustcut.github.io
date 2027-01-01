@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bei rustcut mithelfen, mit und ohne Code</title>
+<meta name="description" content="Probier es aus, sag, wo es hakt, übersetze es oder bau ein Stück davon.">
+<link rel="canonical" href="https://rustcut.github.io/de/help/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/help/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/help/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/help/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/help/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/help/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/help/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/help/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/help/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/help/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/help/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/help/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/help/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Bei rustcut mithelfen">
+<meta property="og:description" content="Probier es aus, sag, wo es hakt, übersetze es oder bau ein Stück davon.">
+<meta property="og:url" content="https://rustcut.github.io/de/help/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Die rustcut-Krabbe mit Scheren als Armen, neben dem Fenster des Programms">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/de/" aria-label="rustcut, zum Download"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Seiten">
+    <a href="/de/features/">Funktionen</a>
+    <a href="/de/guide/">Anleitung</a>
+    <a href="/de/install/">Installieren</a>
+    <a href="/de/roadmap/">Roadmap</a>
+    <a href="/de/safe/">Sicher?</a>
+    <a href="/de/versions/">Versionen</a>
+    <a href="/de/help/" aria-current="page">Mithelfen</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="Sprache: Deutsch">Deutsch</summary>
+    <nav aria-label="Sprache">
+      <a href="/help/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/help/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/help/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/help/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/help/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/help/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/help/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/help/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/help/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch" aria-current="true">Deutsch</a>
+      <a href="/ja/help/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/help/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>Hilf mit</h1>
+<p>Programmieren musst du dafür nicht. Am nützlichsten ist es, ein Video zu schneiden und uns zu sagen, wo es gehakt hat.</p>
+
+<div class="asks">
+<section>
+  <h2><img src="/love.png" width="128" height="128" alt="">Noch nie ein Video geschnitten?</h2>
+  <div>
+    <p>Dann brauchen wir dich am meisten, denn du siehst, was uns nicht mehr auffällt. <a href="/de/">Hol dir rustcut</a>, mach das Tutorial und erzähl uns <a href="https://discord.gg/5M2BxscqTw">auf Discord</a>, wo du hängen geblieben bist.</p>
+  </div>
+</section>
+<section>
+  <h2>Etwas ist kaputt</h2>
+  <div>
+    <p>Sag es auf <a href="https://discord.gg/5M2BxscqTw">Discord</a> oder <a href="https://github.com/rustcut/rustcut/issues/new/choose">bei GitHub</a>, in jeder Sprache. In rustcut erstellt Einstellungen, Computer prüfen einen Bericht, der das meiste beantwortet, was wir fragen würden. Ein Bild oder kurzes Video davon hilft auch.</p>
+    <p>Wenn man den Fehler gegen Menschen ausnutzen könnte, <a href="/de/safe/#report">sag es bitte nur uns</a>.</p>
+  </div>
+</section>
+<section>
+  <h2>Probier aus, was noch niemand probiert hat</h2>
+  <div>
+    <p>Wir haben nicht viel Hardware. Eine Webcam, eine Grafikkarte von Intel, ein echter Mac, ein Laptop mit 4 GB Arbeitsspeicher, Material von deiner Kamera oder deinem Handy, ein Film von zwei Stunden: Wenn du so etwas hast, starte rustcut damit und sag, was passiert.</p>
+  </div>
+</section>
+<section>
+  <h2>Übersetzen</h2>
+  <div>
+    <p>rustcut und diese Seite sprechen elf Sprachen, und neun davon hat eine Maschine übersetzt. Ist eine davon deine und ein Satz klingt schief, <a href="https://github.com/rustcut/rustcut/issues/new/choose">schreib uns einen besseren</a>. Alle Texte des Programms stehen pro Sprache in einer Datei, die jeder Texteditor oder <a href="https://poedit.net">Poedit</a> öffnet, und <a href="https://github.com/rustcut/rustcut/blob/main/docs/RECIPES.md">hier steht, wie du eine weitere hinzufügst</a>.</p>
+  </div>
+</section>
+<section>
+  <h2>Code schreiben</h2>
+  <div>
+    <p><a href="https://github.com/rustcut/rustcut/issues/4">Zu vergeben</a> ist eine Liste von Dingen, an denen niemand arbeitet, von einem Abend bis zu ein paar Wochen. Schreib einen Kommentar mit der Nummer, dann gehört die Sache dir, und niemand baut sie doppelt. <a href="https://github.com/rustcut/rustcut/blob/main/CONTRIBUTING.md">Wie man baut und testet</a>, ist kurz erklärt.</p>
+    <p>Drei Regeln: eine Sache pro Pull Request. Ideen aus anderen Editoren sind willkommen, ihr Code nicht. Und nichts, was ungefragt irgendetwas irgendwohin schickt.</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <nav aria-label="Links zum Projekt">
+    <a href="/de/features/">Funktionen</a>
+    <a href="/de/guide/">Anleitung</a>
+    <a href="/de/install/">Installieren</a>
+    <a href="/de/roadmap/">Roadmap</a>
+    <a href="/de/safe/">Sicher?</a>
+    <a href="/de/versions/">Versionen</a>
+    <a href="/de/help/" aria-current="page">Mithelfen</a>
+    <a href="https://github.com/rustcut/rustcut">Quellcode</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">Diese Seite hat eine Maschine übersetzt. Wenn etwas komisch klingt, <a href="https://github.com/rustcut/rustcut/issues/new/choose">sag uns, wie du es sagen würdest</a>.</p>
+    <p>rustcut ist in Rust geschrieben und steht unter der <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Deine Videos gehören dir. Die Krabbe Ferris stammt von <a href="https://rustacean.net">Karen Rustad Tölva</a>, die Scheren sind von uns.</p>
+</footer>
+</body>
+</html>

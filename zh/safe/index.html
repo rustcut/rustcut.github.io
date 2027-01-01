@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安全吗？rustcut 连接什么，哪些还无法证明</title>
+<meta name="description" content="它连接哪些网站，Windows 为什么警告，怎么校验文件，还有哪些没解决。">
+<link rel="canonical" href="https://rustcut.github.io/zh/safe/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/safe/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/safe/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/safe/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/safe/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/safe/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/safe/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/safe/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/safe/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/safe/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/safe/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/safe/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/safe/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="rustcut 安全吗？">
+<meta property="og:description" content="它连接哪些网站，Windows 为什么警告，怎么校验文件，还有哪些没解决。">
+<meta property="og:url" content="https://rustcut.github.io/zh/safe/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="rustcut 的螃蟹吉祥物，两只手臂是剪刀，旁边是软件窗口">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/zh/" aria-label="rustcut，前往下载"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="页面">
+    <a href="/zh/features/">功能</a>
+    <a href="/zh/guide/">教程</a>
+    <a href="/zh/install/">安装</a>
+    <a href="/zh/roadmap/">路线图</a>
+    <a href="/zh/safe/" aria-current="page">安全吗</a>
+    <a href="/zh/versions/">版本</a>
+    <a href="/zh/help/">参与</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="语言: 简体中文">简体中文</summary>
+    <nav aria-label="语言">
+      <a href="/safe/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/safe/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/safe/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版" aria-current="true">简体中文</a>
+      <a href="/hi/safe/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/safe/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/safe/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/safe/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/safe/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/safe/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/safe/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/safe/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>安全吗？</h1>
+<p>一个从网上下载、没人签过名的程序，问这个很合理。下面是你现在能查的，和暂时查不了的。</p>
+
+<div class="asks">
+<section>
+  <h2>电脑为什么警告我？</h2>
+  <div>
+    <p>代码签名证书每年都要花钱，而 rustcut 一分钱也不赚。没有证书的新程序，Windows 一律提示“未知发布者”，macOS 也出于同样的原因拦下它。<a href="/zh/install/">该点哪里</a>。</p>
+    <p>有些杀毒软件也是这么靠猜的。如果你的杀毒软件报了某个名称，<a href="https://discord.gg/5M2BxscqTw">告诉我们</a>是哪个软件、什么名称。</p>
+  </div>
+</section>
+<section>
+  <h2>哪些还无法证明？</h2>
+  <div>
+    <p><b>程序没有签名。</b>没有任何公司为我们担保。</p>
+    <p><b>Windows 和 Linux 版是在我们自己的电脑上构建的。</b>所以外人暂时没法核实它们确实来自公开的代码。Mac 版是在 GitHub 上构建的，另外两个我们也想这样做。在那之前，你要么相信我们，要么用一条命令<a href="https://github.com/rustcut/rustcut/blob/main/CONTRIBUTING.md">自己构建</a>。</p>
+  </div>
+</section>
+<section>
+  <h2>它会连接什么？</h2>
+  <div>
+    <p>你做的任何东西都不会离开你的电脑。没有账号，没有用户追踪。完整清单如下：</p>
+    <dl>
+      <dt>github.com</dt><dd>启动时和运行期间检查有没有新版本，安装前会先问你。如果要去掉背景，会从这里下载一次所需模型，7.5 MB。</dd>
+      <dt>huggingface.co</dt><dd>生成字幕的模型，416 或 574 MB。你点了写明要下载的按钮之后才下，只下一次。如果想点一下就选中物体，还要 56 MB。</dd>
+      <dt>rustcut.github.io</dt><dd>只有当你打开素材库里的“来自他人”时才连接。大家分享内容的列表从这里来，你选用的东西也从这里下载。</dd>
+      <dt>freesound.org</dt><dd>只有搜索声音时才连接。按下回车后，你输入的词会发到那里。</dd>
+      <dt>Discord</dt><dd>默认关闭，要你自己打开。打开后，你的个人资料会显示你正在用 rustcut 剪辑以及视频有多长，但不显示视频名称和画面。</dd>
+    </dl>
+  </div>
+</section>
+<section>
+  <h2>可以打开陌生人的项目吗？</h2>
+  <div>
+    <p><b>0.3.0-beta.4 之前的版本并不安全。</b>别有用心的人做出的项目，可以让 rustcut 在你的电脑上写文件，或者连到对方的电脑。只要打开就会中招。</p>
+    <p>问题已经修复，据我们所知没有人利用过它。旧版本已从下载页撤掉。如果你手上还有旧版，请<a href="/zh/">下载新版</a>。如果你用旧版打开过不认识的人给的项目，请检查一下你的文件。</p>
+  </div>
+</section>
+<section>
+  <h2>谁在找漏洞？</h2>
+  <div>
+    <p><a href="https://github.com/rustcut/rustcut">全部代码</a>都是公开的，有外部的人读过，并报告了发现的问题。我们附带的库（包括 ffmpeg）每天都会和已知漏洞清单比对。</p>
+  </div>
+</section>
+<section id="report">
+  <h2>我发现了一个漏洞，该告诉谁？</h2>
+  <div>
+    <p>请不要公开发。通过<a href="https://github.com/rustcut/rustcut/security/advisories/new">报告漏洞</a>提交的内容只有我们能看到。最有帮助的是：版本号、你的系统，以及能重现问题的文件或步骤。</p>
+    <p>如果用户会因此面临危险，这次更新会标为必须安装，每个打开着的 rustcut 都会要求更新。更新发布后我们会说明是什么问题，你愿意的话会署上你的名字。</p>
+  </div>
+</section>
+<section id="check">
+  <h2>我拿到的是正版文件吗？</h2>
+  <div>
+    <p>只从本页面或 GitHub 上<a href="https://github.com/rustcut/rustcut/releases">我们的发布页</a>下载 rustcut。每个版本都附带 sha256.txt。里面那串长长的值，必须和你电脑算出来的一致：</p>
+    <pre><code>certutil -hashfile rustcut-VERSION-windows-setup.exe SHA256
+sha256sum rustcut-VERSION-linux.tar.gz
+shasum -a 256 rustcut-VERSION-macos.dmg</code></pre>
+    <p>第一行用于 Windows，第二行用于 Linux，第三行用于 Mac。更新会自己校验：rustcut 只安装用我们的密钥签过名的更新，这把密钥不在任何网站上，也不在任何构建机器上。</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <nav aria-label="链接">
+    <a href="/zh/features/">功能</a>
+    <a href="/zh/guide/">教程</a>
+    <a href="/zh/install/">安装</a>
+    <a href="/zh/roadmap/">路线图</a>
+    <a href="/zh/safe/" aria-current="page">安全吗</a>
+    <a href="/zh/versions/">版本</a>
+    <a href="/zh/help/">参与</a>
+    <a href="https://github.com/rustcut/rustcut">代码</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">本页由机器翻译，哪里读着别扭，<a href="https://github.com/rustcut/rustcut/issues/new/choose">告诉我们你会怎么说</a>。</p>
+    <p>rustcut 用 Rust 编写，采用 <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a> 许可。你的视频归你所有。螃蟹 Ferris 由 <a href="https://rustacean.net">Karen Rustad Tölva</a> 创作，剪刀是我们加的。</p>
+</footer>
+</body>
+</html>

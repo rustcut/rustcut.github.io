@@ -1,0 +1,51 @@
+title: Roadmap do rustcut: o que já funciona e o que vem depois
+short: Para onde vai o rustcut
+about: {{done}} de {{all}} itens estão prontos. O que funciona, o que está sendo feito agora, o que vem depois e o que nunca vamos fazer.
+
+<h1>Roadmap</h1>
+<p>A versão 1.0 é uma lista de {{all}} itens. Ela sai quando todos estiverem prontos, sem data marcada.</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, {{done}}fr) minmax(min-content, {{begun}}fr) minmax(min-content, {{open}}fr)">
+  <div class="clip"><b>{{done}}</b><small>prontos</small></div>
+  <div class="clip"><b>{{begun}}</b><small>começados</small></div>
+  <div class="clip"><b>{{open}}</b><small>por fazer</small></div>
+</figure>
+<p class="count">Contado em {{counted}}. “Pronto” quer dizer feito e testado. Enquanto ninguém experimentou com equipamento ou imagens de verdade, conta só como começado.</p>
+
+<div class="asks">
+<section>
+  <h2>Funciona</h2>
+  <ul>
+{{works}}
+  </ul>
+</section>
+<section>
+  <h2>Sendo feito agora</h2>
+  <ul>
+{{building}}
+  </ul>
+</section>
+<section>
+  <h2>Funciona, mas com falhas</h2>
+  <ul>
+{{gaps}}
+  </ul>
+</section>
+<section>
+  <h2>Vem depois</h2>
+  <ul>
+{{later}}
+  </ul>
+</section>
+<section>
+  <h2>Não vai acontecer</h2>
+  <ul>
+    <li>Versões pagas, marca d’água obrigatória, limite de exportação ou conta que você precise criar</li>
+    <li>Enviar suas imagens para qualquer lugar sem você pedir</li>
+    <li>Um codec de vídeo nosso. O ffmpeg faz isso muito bem</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">Está faltando alguma coisa? <a href="https://github.com/rustcut/rustcut/issues/new/choose">Conte o que você estava tentando fazer</a>. Isso ajuda mais que o nome de uma função.</p>
+<p class="credit">Todos os {{all}} itens, cada um com o que ainda falta, estão na <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">lista completa</a>.</p>

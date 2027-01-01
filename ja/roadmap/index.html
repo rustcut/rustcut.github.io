@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rustcutのロードマップ：できること、開発中、今後</title>
+<meta name="description" content="全271項目中174項目が完了。今できること、開発中のもの、今後の予定、そして絶対にしないこと。">
+<link rel="canonical" href="https://rustcut.github.io/ja/roadmap/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/roadmap/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/roadmap/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/roadmap/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/roadmap/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/roadmap/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/roadmap/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/roadmap/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/roadmap/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/roadmap/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/roadmap/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/roadmap/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/roadmap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="rustcutのこれから">
+<meta property="og:description" content="全271項目中174項目が完了。今できること、開発中のもの、今後の予定、そして絶対にしないこと。">
+<meta property="og:url" content="https://rustcut.github.io/ja/roadmap/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="はさみの腕を持つrustcutのカニと、ソフトのウィンドウ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/ja/" aria-label="rustcut、ダウンロードへ"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="ページ">
+    <a href="/ja/features/">機能</a>
+    <a href="/ja/guide/">使い方</a>
+    <a href="/ja/install/">導入</a>
+    <a href="/ja/roadmap/" aria-current="page">予定</a>
+    <a href="/ja/safe/">安全性</a>
+    <a href="/ja/versions/">履歴</a>
+    <a href="/ja/help/">手伝う</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="言語: 日本語">日本語</summary>
+    <nav aria-label="言語">
+      <a href="/roadmap/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/roadmap/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/roadmap/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/roadmap/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/roadmap/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/roadmap/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/roadmap/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/roadmap/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/roadmap/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/roadmap/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます" aria-current="true">日本語</a>
+      <a href="/pl/roadmap/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>ロードマップ</h1>
+<p>バージョン1.0は271項目のリストです。すべて終わった時点で公開します。日付は決めていません。</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, 174fr) minmax(min-content, 75fr) minmax(min-content, 22fr)">
+  <div class="clip"><b>174</b><small>完了</small></div>
+  <div class="clip"><b>75</b><small>着手</small></div>
+  <div class="clip"><b>22</b><small>未着手</small></div>
+</figure>
+<p class="count">2027年1月1日時点の集計です。「完了」は、作ってテストしたものを指します。実際の機器や素材で誰も試していないものは、「着手」として数えます。</p>
+
+<div class="asks">
+<section>
+  <h2>できること</h2>
+  <ul>
+    <li><b>カット編集。</b>トラックは何本でも。後ろを詰めるトリムも詰めないトリムも、スナップ、マーカー、すべての操作の取り消しにも対応</li>
+    <li><b>エディット。</b>ワンクリックで、ズーム、揺れ、フラッシュ、速度変化が曲のビートに合います。中身はすべて変更できます</li>
+    <li><b>長い録画。</b>配信の盛り上がった場面を見つけて、短いクリップにします</li>
+    <li><b>動き。</b>カーブ付きのキーフレーム、用意されたアニメーション、速度カーブ、モーションブラー</li>
+    <li><b>映像。</b>マスク、描画モード、ぼかし、光、パーティクル、図形、手描き、56種類のトランジション、フィルターとLUT。物体はクリックで切り抜けます</li>
+    <li><b>音。</b>ミキサー、イコライザー、コンプレッサー、ノイズ除去、YouTubeなどに合わせたラウドネス、音を手がかりにした録音の位置合わせ、手持ちのVST2、VST3、CLAPプラグイン。曲はボーカル、ドラム、ベース、その他に分けられます</li>
+    <li><b>文字で編集。</b>言葉を消すと、そこで動画がカットされます。文を別の場所にドラッグすると、動画もついてきます。フィラー、間、汚い言葉は自動で見つけます</li>
+    <li><b>テキスト。</b>単語ごとのスタイル、曲線や段組みの配置、後ろの吹き出しやマーカー、弾む文字、流れるエンドロール</li>
+    <li><b>ワンクリックで字幕。</b>読まれている単語が光ります。SRT、VTT、ASSの読み込みと書き出しもできます</li>
+    <li><b>テンプレート。</b>横長の動画を、人物が外れない縦型にもできます</li>
+    <li><b>読み上げ。</b>パソコンに入っている音声が、テキストや字幕を読み上げます</li>
+    <li><b>ほかの人のパック。</b>共有された無料のエフェクト、ステッカー、音など。それぞれに作者とライセンスが表示されます</li>
+    <li><b>書き出し。</b>H.264、HEVC、AV1、ProResに対応し、4Kも制限なし。Premiere Pro、DaVinci Resolve、Final Cut Pro向けのタイムラインとしても出せます</li>
+    <li><b>11の言語。</b>そのうち9つは今のところ機械翻訳です</li>
+    <li><b>作業を守る。</b>rustcutがいつ強制終了されても、失われるのは最大30秒分です</li>
+  </ul>
+</section>
+<section>
+  <h2>開発中</h2>
+  <ul>
+    <li>今のところ大きなものはありません。前回のベータで多くの機能が入り、0.5.0ではテスターが見つけた問題に対応します</li>
+  </ul>
+</section>
+<section>
+  <h2>使えるが、穴があるもの</h2>
+  <ul>
+    <li>音声プラグイン：Windowsで試した実際のプラグインはわずかで、32ビット版は一つも試していません</li>
+    <li>複数カメラ：自分たちで作った録画で試しただけで、実際の撮影素材では未確認です</li>
+    <li>グリーンバック：髪の毛の輪郭が少し失われます</li>
+    <li>物体の選択：追いかけるのに1フレームあたり約1秒かかるため、長いクリップは時間がかかります</li>
+    <li>3D：テキスト、写真、動画は使えますが、ほかのソフトのモデルは読み込めません</li>
+    <li>画面録画：MacとWaylandではできません</li>
+    <li>曲の分離：1.8 GBのダウンロードが必要で、グラフィックボードがないと遅くなります</li>
+    <li>ハイライト検出：実際の配信ではまだ試していません</li>
+    <li>Windows、Linux、Mac：実機ではまだ少数でしか試していません。Intel Mac版はありません</li>
+  </ul>
+</section>
+<section>
+  <h2>今後</h2>
+  <ul>
+    <li>ffmpegを隔離して、悪意のある動画がファイルに触れられないようにする</li>
+    <li>CapCutのプロジェクトの読み込み（形式が許す範囲で）</li>
+    <li>映像から物体を消す、古い素材を大きくきれいにする</li>
+    <li>Windowsが警告を出さないインストーラー</li>
+    <li>1.0以降：HDRと本物の10bit、カメラRAW、PremiereやResolveのプロジェクト、リアルタイムの共同編集、スマホのリモコン</li>
+  </ul>
+</section>
+<section>
+  <h2>やらないこと</h2>
+  <ul>
+    <li>有料版、強制の透かし、書き出しの制限、登録が必須のアカウント</li>
+    <li>頼まれていないのに素材をどこかへアップロードすること</li>
+    <li>独自の動画コーデック。ffmpegが十分にこなしています</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">足りないものがありますか？<a href="https://github.com/rustcut/rustcut/issues/new/choose">何を作ろうとしていたかを教えてください</a>。機能の名前だけより、ずっと参考になります。</p>
+<p class="credit">全271項目と、それぞれに残っている課題は<a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">完全版の一覧</a>にあります。</p>
+</main>
+
+<footer>
+  <nav aria-label="リンク">
+    <a href="/ja/features/">機能</a>
+    <a href="/ja/guide/">使い方</a>
+    <a href="/ja/install/">導入</a>
+    <a href="/ja/roadmap/" aria-current="page">予定</a>
+    <a href="/ja/safe/">安全性</a>
+    <a href="/ja/versions/">履歴</a>
+    <a href="/ja/help/">手伝う</a>
+    <a href="https://github.com/rustcut/rustcut">コード</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">このページは機械翻訳です。不自然なところがあれば、<a href="https://github.com/rustcut/rustcut/issues/new/choose">どう言えばよいか教えてください</a>。</p>
+    <p>rustcutはRustで書かれ、<a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>で公開されています。動画はあなたのものです。カニのFerrisは<a href="https://rustacean.net">Karen Rustad Tölva</a>の作品、はさみは私たちが足しました。</p>
+</footer>
+</body>
+</html>

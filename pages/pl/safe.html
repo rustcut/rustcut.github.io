@@ -1,0 +1,66 @@
+title: Czy rustcut jest bezpieczny? Z czym się łączy i czego brakuje
+short: Czy rustcut jest bezpieczny?
+about: Z czym się łączy, dlaczego Windows ostrzega, jak sprawdzić swój plik i co jest jeszcze niezałatwione.
+
+<h1>Czy to bezpieczne?</h1>
+<p>Słuszne pytanie o program z internetu, którego nikt nie podpisał. Oto, co możesz sprawdzić, a czego jeszcze nie.</p>
+
+<div class="asks">
+<section>
+  <h2>Dlaczego komputer mnie ostrzega?</h2>
+  <div>
+    <p>Certyfikat do podpisywania kosztuje co roku pieniądze, a rustcut na siebie nie zarabia. Windows pisze „nieznany wydawca” przy każdym nowym programie bez certyfikatu, a macOS blokuje go z tego samego powodu. <a href="/pl/install/">Co kliknąć</a>.</p>
+    <p>Niektóre antywirusy też zgadują w ten sposób. Jeśli twój coś zgłosi, <a href="https://discord.gg/5M2BxscqTw">napisz nam</a>, jaki to antywirus i jaką podaje nazwę.</p>
+  </div>
+</section>
+<section>
+  <h2>Czego nie możecie jeszcze udowodnić?</h2>
+  <div>
+    <p><b>Program nie jest podpisany.</b> Żadna firma za nas nie ręczy.</p>
+    <p><b>Pliki na Windows i Linuksa budujemy na własnym komputerze.</b> Dlatego nikt z zewnątrz nie może jeszcze prześledzić, że powstały z tego kodu. Plik na Maca buduje się na GitHubie i tak samo chcemy budować pozostałe dwa. Do tego czasu możesz nam zaufać albo <a href="https://github.com/rustcut/rustcut/blob/main/CONTRIBUTING.md">zbudować program na własnym komputerze</a>, jednym poleceniem.</p>
+  </div>
+</section>
+<section>
+  <h2>Z czym się łączy?</h2>
+  <div>
+    <p>Nic, co tworzysz, nigdy nie opuszcza twojego komputera. Nie ma konta ani śledzenia. To cała lista:</p>
+    <dl>
+      <dt>github.com</dt><dd>Szuka nowej wersji przy starcie i podczas działania, a przed instalacją pyta. Jeśli chcesz usunąć tło, stąd raz pobiera potrzebny do tego model, 7,5 MB.</dd>
+      <dt>huggingface.co</dt><dd>Model, który pisze napisy, 416 lub 574 MB. Raz, po kliknięciu przycisku, który o tym mówi. Do tego 56 MB, jeśli chcesz zaznaczać obiekty kliknięciem.</dd>
+      <dt>rustcut.github.io</dt><dd>Tylko gdy otworzysz „Od innych” w bibliotece. Stąd pochodzi lista tego, czym dzielą się ludzie, i to, co z niej bierzesz.</dd>
+      <dt>freesound.org</dt><dd>Tylko gdy szukasz dźwięków. Wpisane słowa trafiają tam po naciśnięciu Enter.</dd>
+      <dt>Discord</dt><dd>Wyłączone, dopóki nie włączysz. Wtedy na twoim profilu widać, że montujesz w rustcut i jak długi jest film, ale bez jego nazwy i obrazu.</dd>
+    </dl>
+  </div>
+</section>
+<section>
+  <h2>Czy mogę otworzyć cudzy projekt?</h2>
+  <div>
+    <p><b>Przed wersją 0.3.0-beta.4 nie było to bezpieczne.</b> Projekt przygotowany przez kogoś o złych zamiarach mógł sprawić, że rustcut zapisze pliki na twoim komputerze albo połączy się z komputerem tej osoby. Wystarczyło go otworzyć.</p>
+    <p>To jest naprawione i nie wiemy o nikim, kto by to wykorzystał. Starszych wersji nie da się już pobrać. Jeśli masz jeszcze którąś z nich, <a href="/pl/">pobierz nową</a>. A jeśli zdarzyło się w niej otworzyć projekt od kogoś nieznajomego, przejrzyj swoje pliki.</p>
+  </div>
+</section>
+<section>
+  <h2>Kto szuka dziur?</h2>
+  <div>
+    <p>Cały <a href="https://github.com/rustcut/rustcut">kod</a> jest otwarty, a osoby z zewnątrz czytały go i zgłaszały, co znalazły. Biblioteki, które dołączamy, także ffmpeg, są codziennie porównywane z listą znanych luk.</p>
+  </div>
+</section>
+<section id="report">
+  <h2>Widzę lukę. Gdzie ją zgłosić?</h2>
+  <div>
+    <p>Prosimy, nie publicznie. <a href="https://github.com/rustcut/rustcut/security/advisories/new">Zgłoszenie luki</a> trafia tylko do nas. Najbardziej pomagają: wersja, twój system oraz plik albo kroki, które pokazują problem.</p>
+    <p>Gdy ludziom coś grozi, aktualizacja jest oznaczana jako wymagana i każdy otwarty rustcut o nią prosi. Kiedy już wyjdzie, piszemy, co to było, z twoim imieniem, jeśli chcesz.</p>
+  </div>
+</section>
+<section id="check">
+  <h2>Czy mam prawdziwy plik?</h2>
+  <div>
+    <p>Pobieraj rustcut tylko z tej strony albo z <a href="https://github.com/rustcut/rustcut/releases">naszych wydań</a> na GitHubie. Każde wydanie ma plik sha256.txt. Długa liczba w nim musi być taka sama jak ta, którą wyliczy twój komputer:</p>
+    <pre><code>certutil -hashfile rustcut-VERSION-windows-setup.exe SHA256
+sha256sum rustcut-VERSION-linux.tar.gz
+shasum -a 256 rustcut-VERSION-macos.dmg</code></pre>
+    <p>Pierwsza linia jest dla Windows, druga dla Linuksa, trzecia dla Maca. Aktualizacje sprawdzają się same: rustcut instaluje tylko taką, która jest podpisana naszym kluczem, a tego klucza nie ma na żadnej stronie ani maszynie budującej.</p>
+  </div>
+</section>
+</div>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rustcut का रोडमैप: क्या चलता है, क्या बन रहा है, आगे क्या आएगा</title>
+<meta name="description" content="271 में से 174 काम पूरे। क्या चलता है, अभी क्या बन रहा है, बाद में क्या आएगा, और हम क्या कभी नहीं करेंगे।">
+<link rel="canonical" href="https://rustcut.github.io/hi/roadmap/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/roadmap/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/roadmap/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/roadmap/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/roadmap/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/roadmap/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/roadmap/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/roadmap/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/roadmap/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/roadmap/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/roadmap/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/roadmap/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/roadmap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="rustcut किधर जा रहा है">
+<meta property="og:description" content="271 में से 174 काम पूरे। क्या चलता है, अभी क्या बन रहा है, बाद में क्या आएगा, और हम क्या कभी नहीं करेंगे।">
+<meta property="og:url" content="https://rustcut.github.io/hi/roadmap/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="कैंची जैसी बाँहों वाला rustcut का केकड़ा, प्रोग्राम की विंडो के पास">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/hi/" aria-label="rustcut, डाउनलोड पर जाएँ"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="पेज">
+    <a href="/hi/features/">फ़ीचर</a>
+    <a href="/hi/guide/">गाइड</a>
+    <a href="/hi/install/">इंस्टॉल</a>
+    <a href="/hi/roadmap/" aria-current="page">रोडमैप</a>
+    <a href="/hi/safe/">सुरक्षा</a>
+    <a href="/hi/versions/">वर्ज़न</a>
+    <a href="/hi/help/">मदद करें</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="भाषा: हिन्दी">हिन्दी</summary>
+    <nav aria-label="भाषा">
+      <a href="/roadmap/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/roadmap/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/roadmap/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/roadmap/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है" aria-current="true">हिन्दी</a>
+      <a href="/es/roadmap/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/roadmap/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/roadmap/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/roadmap/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/roadmap/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/roadmap/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/roadmap/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>रोडमैप</h1>
+<p>वर्ज़न 1.0 कुल 271 कामों की एक सूची है। सब पूरे होने पर वह आएगा, कोई तारीख तय नहीं है।</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, 174fr) minmax(min-content, 75fr) minmax(min-content, 22fr)">
+  <div class="clip"><b>174</b><small>पूरे</small></div>
+  <div class="clip"><b>75</b><small>शुरू</small></div>
+  <div class="clip"><b>22</b><small>बाकी</small></div>
+</figure>
+<p class="count">गिनती 1 जनवरी 2027 की है। “पूरे” का मतलब है बन गया और टेस्ट हो गया। जिसे किसी ने असली हार्डवेयर या असली फ़ुटेज पर नहीं आज़माया, वह सिर्फ़ शुरू गिना जाता है।</p>
+
+<div class="asks">
+<section>
+  <h2>चलता है</h2>
+  <ul>
+    <li><b>कटिंग।</b> जितने चाहें ट्रैक, बाकी को खिसकाकर या बिना खिसकाए ट्रिम, स्नैपिंग, मार्कर, हर चीज़ के लिए अनडू</li>
+    <li><b>एडिट्स।</b> एक क्लिक में आपके गाने की बीट पर ज़ूम, शेक, फ़्लैश और स्पीड, और उसमें सब कुछ बदला जा सकता है</li>
+    <li><b>लंबी रिकॉर्डिंग।</b> स्ट्रीम के सबसे जोशीले पल ढूँढकर छोटी क्लिप बना दी जाती हैं</li>
+    <li><b>मूवमेंट।</b> कर्व वाले कीफ़्रेम, तैयार एनिमेशन, स्पीड रैंप, मोशन ब्लर</li>
+    <li><b>तस्वीर।</b> मास्क, ब्लेंड मोड, ब्लर, लाइट, पार्टिकल, शेप, ड्रॉइंग, 56 ट्रांज़िशन, फ़िल्टर और LUT। किसी ऑब्जेक्ट पर क्लिक करके उसे काटकर अलग करें</li>
+    <li><b>साउंड।</b> मिक्सर, इक्वलाइज़र, कंप्रेसर, नॉइज़ रिमूवल, YouTube और दूसरों के लिए लाउडनेस, आवाज़ से रिकॉर्डिंग का मिलान, और आपके अपने VST2, VST3 और CLAP प्लगइन। गाना आवाज़, ड्रम, बेस और बाकी हिस्से में अलग हो जाता है</li>
+    <li><b>टेक्स्ट से कटिंग।</b> शब्द डिलीट करें, वीडियो वहीं कट जाता है। वाक्य खींचकर कहीं और ले जाएँ, वीडियो साथ चलता है। फ़ालतू शब्द, ठहराव और गालियाँ अपने आप ढूँढ ली जाती हैं</li>
+    <li><b>टेक्स्ट।</b> हर शब्द अपने स्टाइल में, कर्व पर या कॉलम में, पीछे बबल और मार्कर के साथ, उछलते अक्षर, और चलते हुए क्रेडिट</li>
+    <li><b>एक क्लिक में कैप्शन,</b> बोला जा रहा शब्द चमकता हुआ, और SRT, VTT और ASS फ़ाइलें अंदर और बाहर</li>
+    <li><b>टेम्पलेट,</b> और चौड़े वीडियो से वर्टिकल, जिसमें इंसान फ़्रेम में रहता है</li>
+    <li><b>आवाज़ें।</b> आपके कंप्यूटर की आवाज़ें आपके टेक्स्ट और कैप्शन पढ़ती हैं</li>
+    <li><b>दूसरों के पैक:</b> लोगों के शेयर किए फ़्री इफ़ेक्ट, स्टिकर, साउंड और बहुत कुछ, हर एक के साथ बनाने वाले का नाम और लाइसेंस</li>
+    <li><b>एक्सपोर्ट</b> H.264, HEVC, AV1 और ProRes में, 4K में भी, बिना लिमिट। या Premiere Pro, DaVinci Resolve और Final Cut Pro के लिए टाइमलाइन के रूप में</li>
+    <li><b>ग्यारह भाषाएँ,</b> जिनमें से नौ का अनुवाद अभी तक मशीन का है</li>
+    <li><b>आपका काम सुरक्षित है।</b> rustcut कभी भी अचानक बंद हो जाए, ज़्यादा से ज़्यादा 30 सेकंड का काम जाता है</li>
+  </ul>
+</section>
+<section>
+  <h2>अभी बन रहा है</h2>
+  <ul>
+    <li>अभी कोई बड़ी चीज़ नहीं। पिछले बीटा में बहुत कुछ आया, और 0.5.0 में वह ठीक होगा जो टेस्टर ढूँढें</li>
+  </ul>
+</section>
+<section>
+  <h2>चलता है, पर कुछ कमियाँ हैं</h2>
+  <ul>
+    <li>साउंड के प्लगइन: Windows पर सिर्फ़ कुछ असली प्लगइन आज़माए गए हैं, और 32 bit वाला एक भी असली नहीं</li>
+    <li>कई कैमरे: हमारी खुद बनाई रिकॉर्डिंग पर आज़माया गया, असली पर नहीं</li>
+    <li>ग्रीन स्क्रीन: बालों के किनारे थोड़े कट जाते हैं</li>
+    <li>ऑब्जेक्ट सिलेक्ट करना: उसके पीछे चलने में हर फ़्रेम पर लगभग एक सेकंड लगता है, इसलिए लंबी क्लिप में समय लगता है</li>
+    <li>3D: टेक्स्ट, फ़ोटो और वीडियो हैं, पर दूसरे प्रोग्रामों के मॉडल नहीं</li>
+    <li>स्क्रीन रिकॉर्डिंग: Mac पर नहीं, और Wayland पर भी नहीं</li>
+    <li>गाने को अलग-अलग करना: 1.8 GB का डाउनलोड, और ग्राफ़िक्स कार्ड के बिना धीमा</li>
+    <li>हाइलाइट खोजना: किसी असली स्ट्रीम पर अभी तक नहीं आज़माया गया</li>
+    <li>Windows, Linux और Mac: अभी तक कम ही असली कंप्यूटरों पर आज़माया गया है, और Intel Mac के लिए कुछ नहीं है</li>
+  </ul>
+</section>
+<section>
+  <h2>बाद में आएगा</h2>
+  <ul>
+    <li>ffmpeg को अलग-थलग रखना, ताकि नुकसान के इरादे से बना वीडियो आपकी फ़ाइलों तक न पहुँच सके</li>
+    <li>CapCut के प्रोजेक्ट, जहाँ तक उनका फ़ॉर्मैट इजाज़त दे</li>
+    <li>तस्वीर से कोई ऑब्जेक्ट मिटाना, और पुराना फ़ुटेज बड़ा और साफ़ करना</li>
+    <li>ऐसा इंस्टॉलर जिस पर Windows चेतावनी न दे</li>
+    <li>1.0 के बाद: HDR और असली 10 bit, कैमरा RAW, Premiere और Resolve के प्रोजेक्ट, साथ मिलकर लाइव एडिटिंग, आपके फ़ोन पर रिमोट</li>
+  </ul>
+</section>
+<section>
+  <h2>ऐसा नहीं होगा</h2>
+  <ul>
+    <li>पेड वर्ज़न, ज़बरदस्ती का वॉटरमार्क, एक्सपोर्ट की लिमिट या अकाउंट बनाने की मजबूरी</li>
+    <li>आपके कहे बिना आपका फ़ुटेज कहीं अपलोड करना</li>
+    <li>अपना अलग वीडियो कोडेक। ffmpeg यह काम अच्छे से करता है</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">कुछ कमी है? <a href="https://github.com/rustcut/rustcut/issues/new/choose">बताएँ कि आप क्या बनाने की कोशिश कर रहे थे</a>। किसी फ़ीचर के नाम से ज़्यादा मदद इससे मिलती है।</p>
+<p class="credit">सभी 271 काम, हर एक में अभी क्या बाकी है इसके साथ, <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">लंबी सूची</a> में हैं।</p>
+</main>
+
+<footer>
+  <nav aria-label="लिंक">
+    <a href="/hi/features/">फ़ीचर</a>
+    <a href="/hi/guide/">गाइड</a>
+    <a href="/hi/install/">इंस्टॉल</a>
+    <a href="/hi/roadmap/" aria-current="page">रोडमैप</a>
+    <a href="/hi/safe/">सुरक्षा</a>
+    <a href="/hi/versions/">वर्ज़न</a>
+    <a href="/hi/help/">मदद करें</a>
+    <a href="https://github.com/rustcut/rustcut">कोड</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">इस पेज का अनुवाद मशीन ने किया है। कुछ अटपटा लगे तो <a href="https://github.com/rustcut/rustcut/issues/new/choose">हमें बताएँ कि आप इसे कैसे कहेंगे</a>।</p>
+    <p>rustcut Rust में लिखा गया है और <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a> के तहत है। आपके वीडियो आपके हैं। Ferris केकड़ा <a href="https://rustacean.net">Karen Rustad Tölva</a> का बनाया है, कैंची हमारी है।</p>
+</footer>
+</body>
+</html>

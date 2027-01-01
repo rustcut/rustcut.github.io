@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apakah rustcut aman? Koneksinya dan yang belum bisa dibuktikan</title>
+<meta name="description" content="Terhubung ke mana saja, kenapa Windows memberi peringatan, cara mengecek file kamu, dan apa yang belum beres.">
+<link rel="canonical" href="https://rustcut.github.io/id/safe/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/safe/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/safe/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/safe/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/safe/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/safe/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/safe/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/safe/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/safe/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/safe/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/safe/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/safe/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/safe/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Apakah rustcut aman?">
+<meta property="og:description" content="Terhubung ke mana saja, kenapa Windows memberi peringatan, cara mengecek file kamu, dan apa yang belum beres.">
+<meta property="og:url" content="https://rustcut.github.io/id/safe/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kepiting rustcut dengan lengan gunting, di samping jendela programnya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/id/" aria-label="rustcut, ke unduhan"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Halaman">
+    <a href="/id/features/">Fitur</a>
+    <a href="/id/guide/">Panduan</a>
+    <a href="/id/install/">Pasang</a>
+    <a href="/id/roadmap/">Roadmap</a>
+    <a href="/id/safe/" aria-current="page">Aman?</a>
+    <a href="/id/versions/">Versi</a>
+    <a href="/id/help/">Bantu kami</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="Bahasa: Bahasa Indonesia">Bahasa Indonesia</summary>
+    <nav aria-label="Bahasa">
+      <a href="/safe/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/safe/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/safe/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/safe/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/safe/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/safe/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/safe/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/safe/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia" aria-current="true">Bahasa Indonesia</a>
+      <a href="/de/safe/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/safe/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/safe/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>Apakah aman?</h1>
+<p>Pertanyaan yang wajar untuk program dari internet yang tidak ditandatangani siapa pun. Ini yang bisa kamu cek, dan yang belum bisa.</p>
+
+<div class="asks">
+<section>
+  <h2>Kenapa komputer memberi peringatan?</h2>
+  <div>
+    <p>Sertifikat untuk tanda tangan digital harus dibayar tiap tahun, sedangkan rustcut tidak menghasilkan uang. Windows menyebut “penerbit tidak dikenal” untuk setiap program baru yang tidak punya sertifikat, dan macOS menahannya dengan alasan yang sama. <a href="/id/install/">Apa yang harus diklik</a>.</p>
+    <p>Beberapa antivirus juga menebak dengan cara yang sama. Kalau antivirus kamu menyebut sesuatu, <a href="https://discord.gg/5M2BxscqTw">kabari kami</a> antivirus apa dan nama apa yang disebut.</p>
+  </div>
+</section>
+<section>
+  <h2>Apa yang belum bisa kalian buktikan?</h2>
+  <div>
+    <p><b>Programnya tidak ditandatangani.</b> Tidak ada perusahaan yang menjamin kami.</p>
+    <p><b>File untuk Windows dan Linux kami build di komputer sendiri.</b> Jadi orang luar belum bisa menelusuri bahwa file itu memang berasal dari kodenya. File Mac di-build di GitHub, dan kami ingin yang dua lagi juga begitu. Sampai saat itu, kamu bisa percaya pada kami, atau <a href="https://github.com/rustcut/rustcut/blob/main/CONTRIBUTING.md">build sendiri</a> dengan satu perintah.</p>
+  </div>
+</section>
+<section>
+  <h2>Terhubung ke mana saja?</h2>
+  <div>
+    <p>Apa pun yang kamu buat tidak pernah keluar dari komputer kamu. Tidak ada akun dan tidak ada pelacakan. Ini daftar lengkapnya:</p>
+    <dl>
+      <dt>github.com</dt><dd>Mencari versi baru saat dibuka dan selama berjalan, dan bertanya dulu sebelum memasangnya. Kalau kamu mau menghapus latar belakang, model untuk itu diambil dari sini sekali saja, 7,5 MB.</dd>
+      <dt>huggingface.co</dt><dd>Model yang menulis caption, 416 atau 574 MB. Sekali saja, setelah kamu klik tombol yang menyebutkannya. Dan 56 MB kalau kamu mau memilih objek dengan satu klik.</dd>
+      <dt>rustcut.github.io</dt><dd>Hanya saat kamu membuka “Dari orang lain” di library. Daftar hal yang dibagikan orang datang dari sana, begitu juga yang kamu ambil darinya.</dd>
+      <dt>freesound.org</dt><dd>Hanya saat kamu mencari suara. Kata pencarianmu dikirim ke sana saat kamu menekan Enter.</dd>
+      <dt>Discord</dt><dd>Mati sampai kamu nyalakan. Setelah itu profil kamu menunjukkan bahwa kamu sedang mengedit dengan rustcut dan berapa panjang videonya, tapi tanpa nama dan gambarnya.</dd>
+    </dl>
+  </div>
+</section>
+<section>
+  <h2>Boleh buka proyek dari orang asing?</h2>
+  <div>
+    <p><b>Sebelum 0.3.0-beta.4 itu tidak aman.</b> Proyek yang dibuat orang berniat jahat bisa membuat rustcut menulis file di komputer kamu, atau terhubung ke komputer milik orang itu. Cukup dengan membukanya saja.</p>
+    <p>Sekarang sudah diperbaiki, dan setahu kami tidak ada yang pernah memanfaatkannya. Versi-versi lama sudah tidak bisa diunduh lagi. Kalau kamu masih punya, <a href="/id/">ambil yang baru</a>. Dan kalau kamu pernah membuka proyek dari orang yang tidak kamu kenal dengan versi lama itu, periksa file-file kamu.</p>
+  </div>
+</section>
+<section>
+  <h2>Siapa yang mencari celah?</h2>
+  <div>
+    <p>Seluruh <a href="https://github.com/rustcut/rustcut">kodenya</a> terbuka, dan orang dari luar sudah membacanya serta melaporkan temuan mereka. Library yang kami sertakan, termasuk ffmpeg, dicocokkan setiap hari dengan daftar celah yang sudah diketahui.</p>
+  </div>
+</section>
+<section id="report">
+  <h2>Aku menemukan celah. Lapor ke mana?</h2>
+  <div>
+    <p>Tolong jangan di tempat umum. <a href="https://github.com/rustcut/rustcut/security/advisories/new">Laporan kerentanan</a> hanya sampai ke kami. Yang paling membantu: versinya, sistem kamu, dan sebuah file atau langkah-langkah yang menunjukkan masalahnya.</p>
+    <p>Kalau ada orang yang terancam bahaya, update ditandai wajib, dan setiap rustcut yang terbuka akan memintanya. Setelah update keluar, kami jelaskan apa masalahnya, dengan namamu kalau kamu mau.</p>
+  </div>
+</section>
+<section id="check">
+  <h2>Apakah file ini asli?</h2>
+  <div>
+    <p>Ambil rustcut hanya dari halaman ini atau dari <a href="https://github.com/rustcut/rustcut/releases">rilis kami</a> di GitHub. Setiap rilis punya sha256.txt. Angka panjang di dalamnya harus sama dengan yang dihitung komputer kamu:</p>
+    <pre><code>certutil -hashfile rustcut-VERSION-windows-setup.exe SHA256
+sha256sum rustcut-VERSION-linux.tar.gz
+shasum -a 256 rustcut-VERSION-macos.dmg</code></pre>
+    <p>Baris pertama untuk Windows, kedua untuk Linux, ketiga untuk Mac. Update memeriksa dirinya sendiri: rustcut hanya memasang update yang ditandatangani dengan kunci kami, dan kunci itu tidak ada di situs web maupun di mesin build mana pun.</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <nav aria-label="Tautan">
+    <a href="/id/features/">Fitur</a>
+    <a href="/id/guide/">Panduan</a>
+    <a href="/id/install/">Pasang</a>
+    <a href="/id/roadmap/">Roadmap</a>
+    <a href="/id/safe/" aria-current="page">Aman?</a>
+    <a href="/id/versions/">Versi</a>
+    <a href="/id/help/">Bantu kami</a>
+    <a href="https://github.com/rustcut/rustcut">Kode</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">Halaman ini diterjemahkan oleh mesin. Kalau ada yang terdengar aneh, <a href="https://github.com/rustcut/rustcut/issues/new/choose">kasih tahu kami cara kamu mengatakannya</a>.</p>
+    <p>rustcut ditulis dengan Rust dan berlisensi <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Video kamu milik kamu. Kepiting Ferris karya <a href="https://rustacean.net">Karen Rustad Tölva</a>, guntingnya dari kami.</p>
+</footer>
+</body>
+</html>

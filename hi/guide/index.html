@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>वीडियो एडिट कैसे करें: शुरुआत करने वालों के लिए आठ छोटे पाठ</title>
+<meta name="description" content="पहला वीडियो, बीट पर एडिट, चौड़े वीडियो से शॉर्ट, ऑटो कैप्शन। बिना वॉटरमार्क वाले फ़्री एडिटर में, हर पाठ के साथ एक तस्वीर।">
+<link rel="canonical" href="https://rustcut.github.io/hi/guide/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/guide/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/guide/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/guide/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/guide/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/guide/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/guide/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/guide/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/guide/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/guide/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/guide/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/guide/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="वीडियो एडिट कैसे करें">
+<meta property="og:description" content="पहला वीडियो, बीट पर एडिट, चौड़े वीडियो से शॉर्ट, ऑटो कैप्शन। बिना वॉटरमार्क वाले फ़्री एडिटर में, हर पाठ के साथ एक तस्वीर।">
+<meta property="og:url" content="https://rustcut.github.io/hi/guide/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="कैंची जैसी बाँहों वाला rustcut का केकड़ा, प्रोग्राम की विंडो के पास">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/hi/" aria-label="rustcut, डाउनलोड पर जाएँ"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="पेज">
+    <a href="/hi/features/">फ़ीचर</a>
+    <a href="/hi/guide/" aria-current="page">गाइड</a>
+    <a href="/hi/install/">इंस्टॉल</a>
+    <a href="/hi/roadmap/">रोडमैप</a>
+    <a href="/hi/safe/">सुरक्षा</a>
+    <a href="/hi/versions/">वर्ज़न</a>
+    <a href="/hi/help/">मदद करें</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="भाषा: हिन्दी">हिन्दी</summary>
+    <nav aria-label="भाषा">
+      <a href="/guide/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/guide/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/guide/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/guide/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है" aria-current="true">हिन्दी</a>
+      <a href="/es/guide/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/guide/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/guide/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/guide/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/guide/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/guide/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/guide/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>आपका पहला वीडियो, एक-एक कदम</h1>
+<p>आठ छोटे पाठ उनके लिए जिन्होंने कभी कुछ एडिट नहीं किया। पहले से शुरू करें, फिर जिसकी ज़रूरत हो वह पढ़ें।</p>
+
+<ol class="list">
+  <li><a href="#first">आपका पहला वीडियो</a></li>
+  <li><a href="#beat">बीट पर एडिट</a></li>
+  <li><a href="#short">चौड़े वीडियो से शॉर्ट</a></li>
+  <li><a href="#captions">बोली से कैप्शन</a></li>
+  <li><a href="#text">टेक्स्ट से कटिंग</a></li>
+  <li><a href="#highlights">स्ट्रीम से हाइलाइट</a></li>
+  <li><a href="#tutorial">ट्यूटोरियल रिकॉर्ड करना</a></li>
+  <li><a href="#export">एक्सपोर्ट करना</a></li>
+</ol>
+<p class="count">आपको चाहिए <a href="/hi/install/">अपने कंप्यूटर पर rustcut</a> और कुछ वीडियो, फ़ोन वाले भी चलेंगे। आप जो भी करें, उसे Ctrl+Z से वापस कर सकते हैं (Mac पर Cmd+Z), और प्रोजेक्ट अपने आप सेव होता रहता है।</p>
+
+<div class="asks lessons">
+<section id="first">
+  <div>
+    <h2>आपका पहला वीडियो</h2>
+    <p>कुछ क्लिप एक के बाद एक, साथ में टाइटल और म्यूज़िक, एक ऐसी फ़ाइल के रूप में जिसे आप भेज सकें।</p>
+  </div>
+  <ol>
+    <li>अपने वीडियो फ़ोल्डर से खींचकर विंडो में डालें। अब वे <b>मीडिया</b> टैब में हैं।</li>
+    <li>उन्हें नीचे टाइमलाइन पर खींचें, एक के पीछे एक। वे इसी क्रम में चलेंगे।</li>
+    <li>बोरिंग हिस्से काट दें: जहाँ वह शुरू होता है वहाँ क्लिक करें और <b>स्प्लिट</b> दबाएँ, जहाँ खत्म होता है वहाँ भी यही करें। बीच वाले टुकड़े पर क्लिक करें और Delete दबाएँ। बाकी हिस्सा आगे खिसककर जगह भर देता है।</li>
+    <li><b>टेक्स्ट</b> खोलें, कोई स्टाइल चुनें, और शब्द बदलने के लिए प्लेयर में उन पर डबल-क्लिक करें।</li>
+    <li>एक गाना भी विंडो में डालें और उसे वीडियो के नीचे खींच लाएँ।</li>
+    <li>ऊपर दाईं ओर <b>एक्सपोर्ट</b> दबाएँ, और जो विंडो खुले उसमें फिर से <b>एक्सपोर्ट</b>।</li>
+  </ol>
+  <div class="pic" style="--x: -51%"><img src="/lessons/first-hi.webp" width="1360" height="850" alt="rustcut की विंडो: बाईं ओर फ़ाइलें, प्लेयर में Patagonia टाइटल के साथ एक लामा, टाइमलाइन पर तीन क्लिप और एक गाना।"></div>
+</section>
+
+<section id="beat">
+  <div>
+    <h2>बीट पर एडिट</h2>
+    <p>आपके गाने की हर बीट पर तस्वीर ज़ूम होती, हिलती या चमकती है।</p>
+  </div>
+  <ol>
+    <li>अपनी क्लिप टाइमलाइन पर रखें और गाना उनके नीचे।</li>
+    <li>बाईं ओर <b>एडिट्स</b> खोलें और <b>बीट खोजें</b> दबाएँ। rustcut गाना सुनकर उसकी बीट मार्क कर देता है।</li>
+    <li>क्लिप सिलेक्ट करें, Ctrl+A से सारी एक साथ।</li>
+    <li>कोई एडिट चुनें, जैसे <b>बीट ज़ूम</b>। बाकी एडिट पर माउस रोकें तो पहले अपनी ही क्लिप पर दिख जाएँगे।</li>
+    <li>ज़्यादा हो गया? <b>स्ट्रेंथ</b> घटाएँ, या <b>हर</b> वाली पंक्ति में <b>2री</b> या <b>4थी</b> चुनें।</li>
+  </ol>
+  <div class="pic" style="--x: 0%"><img src="/lessons/beat-hi.webp" width="1360" height="850" loading="lazy" alt="बाईं ओर एडिट्स टैब और उसके कार्ड। प्लेयर में एक बड़ा खरगोश, टाइमलाइन पर चार क्लिप, और एक गाना जिसकी हर बीट पर निशान है।"></div>
+</section>
+
+<section id="short">
+  <div>
+    <h2>चौड़े वीडियो से शॉर्ट</h2>
+    <p>TikTok, Reels और Shorts के लिए वर्टिकल, और वीडियो का हीरो फ़्रेम में बना रहता है।</p>
+  </div>
+  <ol>
+    <li>चौड़ा वीडियो टाइमलाइन पर रखें और उस पर क्लिक करें।</li>
+    <li>दाईं ओर <b>ट्रैकिंग</b> खोलें और <b>कोई चीज़ ट्रैक करें</b> दबाएँ।</li>
+    <li>प्लेयर में उस इंसान, या जो भी दिखता रहना चाहिए, उसके चारों ओर बॉक्स बनाएँ। rustcut पूरी क्लिप में उसके पीछे चलता है।</li>
+    <li><b>वर्टिकल बनाएँ</b> दबाएँ। अब पूरा प्रोजेक्ट 9:16 है, और तस्वीर साथ-साथ खिसकती है।</li>
+    <li>जिन क्लिप में कुछ ट्रैक नहीं करना, उनके लिए <b>वीडियो</b> टैब में <b>भरें</b> चुनें।</li>
+  </ol>
+  <div class="pic" style="--x: -86%"><img src="/lessons/short-hi.webp" width="1360" height="850" loading="lazy" alt="प्लेयर में एक वर्टिकल वीडियो जिसमें खरगोश के चारों ओर हरा बॉक्स है। दाईं ओर ट्रैकिंग टैब।"></div>
+</section>
+
+<section id="captions">
+  <div>
+    <h2>बोली से कैप्शन</h2>
+    <p>rustcut जो बोला गया उसे लिखकर तस्वीर के नीचे लगा देता है। वह आपके अपने कंप्यूटर पर सुनता है, कुछ अपलोड नहीं होता।</p>
+  </div>
+  <ol>
+    <li><b>टेक्स्ट</b> खोलें, फिर <b>कैप्शन</b>, और <b>बोली से</b> दबाएँ।</li>
+    <li>पहली बार इसे 416 या 574 MB की एक फ़ाइल चाहिए। जब आप उसके लिए बटन दबाते हैं, तब वह एक बार डाउनलोड होती है।</li>
+    <li>चुनें कि एक बार में कितना दिखे, और <b>बोला जा रहा शब्द</b> चमके या नहीं। फिर <b>कैप्शन लिखें</b> दबाएँ।</li>
+    <li>बाईं ओर की सूची पढ़ें और जो गलत सुना गया उसे ठीक करें। नाम अक्सर गलत होते हैं।</li>
+    <li><b>स्टाइल</b> दबाएँ, फिर दाईं ओर के पैनल से सारे कैप्शन का फ़ॉन्ट, रंग और जगह एक साथ बदल जाती है।</li>
+  </ol>
+  <div class="pic" style="--x: -51%"><img src="/lessons/captions-hi.webp" width="1360" height="850" loading="lazy" alt="बाईं ओर कैप्शन की सूची। प्लेयर में दो लोग आग के पास बैठे हैं, नीचे एक कैप्शन है।"></div>
+</section>
+
+<section id="text">
+  <div>
+    <h2>टेक्स्ट से कटिंग</h2>
+    <p>भाषण, इंटरव्यू और पॉडकास्ट के लिए। आप शब्द डिलीट करते हैं, और वीडियो वहीं से कट जाता है।</p>
+  </div>
+  <ol>
+    <li>रिकॉर्डिंग टाइमलाइन पर रखें और ऊपर <b>असेंबल</b> पेज खोलें।</li>
+    <li><b>ट्रांसक्रिप्ट</b> पैनल में <b>बोली पहचानें</b> दबाएँ। थोड़ी देर में जो कुछ बोला गया वह टेक्स्ट के रूप में सामने होता है।</li>
+    <li>किसी भी टेक्स्ट की तरह शब्द सिलेक्ट करें और Delete दबाएँ। वे वीडियो से भी हट जाते हैं, और गैप भर जाता है।</li>
+    <li>कोई वाक्य खींचकर कहीं और ले जाएँ, तो वीडियो का वह टुकड़ा भी साथ जाता है।</li>
+    <li><b>सफ़ाई करें</b> फ़ालतू शब्द, लंबे ठहराव और दो बार कहे गए वाक्य ढूँढता है। क्या हटाना है, आप तय करते हैं।</li>
+  </ol>
+  <div class="pic" style="--x: 0%"><img src="/lessons/text-hi.webp" width="1360" height="850" loading="lazy" alt="बाईं ओर एक फ़िल्म के शब्द टेक्स्ट के रूप में, एक वाक्य सिलेक्ट है। दाईं ओर उससे जुड़ी तस्वीर।"></div>
+</section>
+
+<section id="highlights">
+  <div>
+    <h2>स्ट्रीम से हाइलाइट</h2>
+    <p>लंबी रिकॉर्डिंग के सबसे मज़ेदार पल छोटी क्लिप बन जाते हैं, और आपको पूरी रिकॉर्डिंग दोबारा नहीं देखनी पड़ती।</p>
+  </div>
+  <ol>
+    <li>रिकॉर्डिंग टाइमलाइन पर रखें और उस पर क्लिक करें।</li>
+    <li><b>टूल</b> खोलें, फिर <b>हाइलाइट खोजें</b>। लंबी स्ट्रीम में थोड़ा समय लगता है, तब तक आप एडिट करते रह सकते हैं।</li>
+    <li>सूची देखें और जो मिला उसे चलाकर देखें। जो पसंद न आए उसका टिक हटा दें, और जहाँ क्लिप देर से शुरू हो या जल्दी रुक जाए, वहाँ तस्वीर के नीचे उसके सिरे खींचें।</li>
+    <li>अगर वीडियो फ़ोन के लिए है तो <b>वर्टिकल 9:16</b> चालू करें।</li>
+    <li>हर पल का अलग वीडियो चाहिए तो <b>अलग टाइमलाइन</b> दबाएँ, या एक ही वीडियो के लिए <b>एक के बाद एक</b>।</li>
+  </ol>
+  <p class="note">यह आवाज़ की तेज़ी और हलचल पर चलता है, क्या हो रहा है यह नहीं समझता। धीरे से कहा गया मज़ाक आपको खुद ढूँढना होगा।</p>
+  <div class="pic" style="--x: -31%"><img src="/lessons/highlights-hi.webp" width="1360" height="850" loading="lazy" alt="हाइलाइट खोजें वाली विंडो: पूरी रिकॉर्डिंग कितनी जोशीली है, तस्वीरों के साथ छह पलों की सूची, और प्लेयर में चुना हुआ पल।"></div>
+</section>
+
+<section id="tutorial">
+  <div>
+    <h2>ट्यूटोरियल रिकॉर्ड करना</h2>
+    <p>आपकी स्क्रीन और आपकी आवाज़। जहाँ आप क्लिक करें वहाँ ज़ूम हो सकता है, और जो कीज़ दबाएँ वे दिख सकती हैं।</p>
+  </div>
+  <ol>
+    <li><b>टूल</b> खोलें, फिर <b>स्क्रीन रिकॉर्ड करें</b>।</li>
+    <li>जो चाहिए वह चालू करें: <b>स्क्रीन</b>, <b>वेबकैम</b>, <b>माइक्रोफ़ोन</b>, और अपने प्रोग्रामों की आवाज़ के लिए <b>कंप्यूटर</b>।</li>
+    <li><b>ट्यूटोरियल के लिए</b> के नीचे <b>ज़ूम</b>, <b>माउस</b> और <b>कीज़</b> चालू करें।</li>
+    <li><b>रिकॉर्ड करें</b> दबाएँ और जो दिखाना है दिखाएँ। रिकॉर्डिंग किस की से रुकेगी, यह बटन के नीचे लिखा है।</li>
+    <li>रिकॉर्डिंग टाइमलाइन पर आ जाती है। उस पर क्लिक करें, तो दाईं ओर ज़ूम, माउस और कीज़ बाद में भी बंद कर सकते हैं।</li>
+  </ol>
+  <p class="note">यह अभी Mac पर काम नहीं करता, और Linux पर सिर्फ़ X11 के साथ, Wayland के साथ नहीं।</p>
+  <div class="pic" style="--x: -110%"><img src="/lessons/tutorial-hi.webp" width="1360" height="850" loading="lazy" alt="दाईं ओर रिकॉर्ड पैनल, जिसमें स्क्रीन की छोटी तस्वीर, रिकॉर्ड बटन, और ज़ूम, माउस और कीज़ के स्विच हैं।"></div>
+</section>
+
+<section id="export">
+  <div>
+    <h2>एक्सपोर्ट करना</h2>
+    <p>तैयार फ़ाइल। न वॉटरमार्क, न लिमिट, जितनी बार चाहें।</p>
+  </div>
+  <ol>
+    <li><b>एक्सपोर्ट</b> दबाएँ, वीडियो को नाम दें और फ़ोल्डर चुनें।</li>
+    <li><b>क्वालिटी</b> को <b>रिकमेंडेड</b> पर रहने दें, वह हर जगह अच्छी दिखती है। चैट में भेजने के लिए <b>छोटी फ़ाइल</b> है।</li>
+    <li>सिर्फ़ काटा है, न टाइटल, न इफ़ेक्ट, न साइज़ बदला? तो <b>ओरिजिनल</b> लें। यह तस्वीर को जैसी है वैसी कॉपी करता है, जिससे क्वालिटी ज़रा भी नहीं घटती और काम बहुत तेज़ होता है। अगर आपकी क्लिप के साथ यह न हो सके, तो rustcut वजह बताता है।</li>
+    <li>बड़ा <b>एक्सपोर्ट</b> बटन दबाएँ। पूरा होने पर वहीं का एक बटन फ़ाइल या उसका फ़ोल्डर खोल देता है।</li>
+  </ol>
+  <div class="pic" style="--x: -63%"><img src="/lessons/export-hi.webp" width="1360" height="850" loading="lazy" alt="एक्सपोर्ट विंडो जिसमें नाम, फ़ोल्डर, फ़ॉर्मैट और क्वालिटी हैं। ओरिजिनल चुना हुआ है, और नीचे लिखा है कि लगभग हर फ़्रेम कॉपी होता है।"></div>
+</section>
+</div>
+
+<p class="say">किसी कदम पर अटक गए? <a href="https://discord.gg/5M2BxscqTw">Discord पर पूछें</a>, और हम वह पाठ भी ठीक कर देंगे।</p>
+<p class="credit">तस्वीरों वाली फ़िल्में <a href="https://peach.blender.org">Big Buck Bunny</a>, <a href="https://durian.blender.org">Sintel</a> और <a href="https://studio.blender.org/projects/caminandes-2/">Caminandes 2: Gran Dillama</a> हैं, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>।</p>
+</main>
+
+<footer>
+  <nav aria-label="लिंक">
+    <a href="/hi/features/">फ़ीचर</a>
+    <a href="/hi/guide/" aria-current="page">गाइड</a>
+    <a href="/hi/install/">इंस्टॉल</a>
+    <a href="/hi/roadmap/">रोडमैप</a>
+    <a href="/hi/safe/">सुरक्षा</a>
+    <a href="/hi/versions/">वर्ज़न</a>
+    <a href="/hi/help/">मदद करें</a>
+    <a href="https://github.com/rustcut/rustcut">कोड</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">इस पेज का अनुवाद मशीन ने किया है। कुछ अटपटा लगे तो <a href="https://github.com/rustcut/rustcut/issues/new/choose">हमें बताएँ कि आप इसे कैसे कहेंगे</a>।</p>
+    <p>rustcut Rust में लिखा गया है और <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a> के तहत है। आपके वीडियो आपके हैं। Ferris केकड़ा <a href="https://rustacean.net">Karen Rustad Tölva</a> का बनाया है, कैंची हमारी है।</p>
+</footer>
+</body>
+</html>

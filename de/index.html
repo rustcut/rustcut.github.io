@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rustcut: kostenloser Videoeditor ohne Wasserzeichen</title>
+<meta name="description" content="Videos schneiden, kostenlos und Open Source: ohne Konto und Wasserzeichen, mit automatischen Untertiteln, Edits auf den Beat und Effekten. CapCut-Alternative am PC.">
+<link rel="canonical" href="https://rustcut.github.io/de/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="rustcut, kostenloser Videoeditor">
+<meta property="og:description" content="Videos schneiden, kostenlos und Open Source: ohne Konto und Wasserzeichen, mit automatischen Untertiteln, Edits auf den Beat und Effekten. CapCut-Alternative am PC.">
+<meta property="og:url" content="https://rustcut.github.io/de/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Die rustcut-Krabbe mit Scheren als Armen, neben dem Fenster des Programms">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<meta name="google-site-verification" content="T469E9Zhp_jnzR9dJrVTADZ19QfN8G3EckPGUh-kzLI">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "rustcut", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Video editor", "operatingSystem": "Windows, Linux, macOS", "url": "https://rustcut.github.io/", "image": "https://rustcut.github.io/social.jpg", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": "https://github.com/rustcut/rustcut"}
+</script>
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/de/" aria-label="rustcut, zum Download"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Seiten">
+    <a href="/de/features/">Funktionen</a>
+    <a href="/de/guide/">Anleitung</a>
+    <a href="/de/install/">Installieren</a>
+    <a href="/de/roadmap/">Roadmap</a>
+    <a href="/de/safe/">Sicher?</a>
+    <a href="/de/versions/">Versionen</a>
+    <a href="/de/help/">Mithelfen</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="Sprache: Deutsch">Deutsch</summary>
+    <nav aria-label="Sprache">
+      <a href="/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch" aria-current="true">Deutsch</a>
+      <a href="/ja/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>rustcut ist ein kostenloser Videoeditor</h1>
+<p>Kein Konto, kein Wasserzeichen, kein „Pro“ am Export-Knopf. Noch eine Beta.</p>
+
+<div class="tape">
+<div class="track" data-about="Version {version}, {mb} MB, {date}" data-size="{mb} MB"
+  data-later="Für dieses System ist die neueste Version noch nicht fertig, es dauert nur ein paar Minuten. Die vorige liegt auf GitHub."
+  data-copied="Kopiert. Schick es dir selbst in einem Chat." data-type="Gib rustcut.github.io an deinem Computer ein.">
+  <button class="clip" id="phone" hidden>
+    <span class="name">rustcut.github.io</span>
+    <b>Link an deinen Computer schicken</b>
+    <small aria-live="polite">Auf Handys und Tablets läuft rustcut nicht.</small>
+  </button>
+  <div class="clip" id="intel" hidden>
+    <span class="name">Intel-Mac</span>
+    <b>Noch nicht für Intel-Macs</b>
+    <small>Die Mac-Datei braucht einen Apple-Chip, M1 oder neuer.</small>
+  </div>
+  <a class="clip" id="windows" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">windows-setup.exe</span><span class="short">setup.exe</span></span>
+    <b><span class="long">Download für Windows</span><span class="short">Windows</span></b>
+    <small><span class="long">Die neueste Version, auf GitHub</span><span class="short">Auf GitHub</span></small>
+  </a>
+  <a class="clip" id="linux" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">linux.tar.gz</span><span class="short">linux.tar.gz</span></span>
+    <b><span class="long">Download für Linux</span><span class="short">Linux</span></b>
+    <small><span class="long">Die neueste Version, auf GitHub</span><span class="short">Auf GitHub</span></small>
+  </a>
+  <a class="clip" id="mac" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">macos.dmg</span><span class="short">macos.dmg</span></span>
+    <b><span class="long">Download für Mac</span><span class="short">Mac</span></b>
+    <small><span class="long">Die neueste Version, auf GitHub</span><span class="short">Auf GitHub</span></small>
+  </a>
+</div>
+
+<div class="lane">
+  <p data-for="none">Für Windows 10 und 11, Linux auf dem PC und Macs mit Apple-Chip. Nimm die Datei, die zu deinem Computer passt.</p>
+  <p data-for="windows" hidden>Für Windows 10 und 11.</p>
+  <p data-for="linux" hidden>Für Ubuntu 20.04, Debian 10, Fedora 29 und alles Neuere, auf einem PC.</p>
+  <p data-for="mac" hidden>Für Macs mit Apple-Chip, M1 oder neuer, ab macOS 11. Welchen Chip deiner hat, steht im Apple-Menü unter „Über diesen Mac“.</p>
+  <p data-for="intel" hidden>Dieser Mac hat einen Intel-Chip. Falls du noch einen anderen Computer hast: Die Datei dafür findest du auch hier.</p>
+  <p data-for="phone" hidden>Öffne den Link am Computer, dort wartet schon die richtige Datei.</p>
+  <svg class="crab" viewBox="0 0 512 512" aria-hidden="true">
+    <image href="/crab.svg" width="512" height="512"/>
+    <g transform="translate(256 256) scale(.415) translate(-593 -190)">
+      <path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#a8a29b"/>
+      <g transform="translate(1186 0) scale(-1 1)"><path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#eeeae4"/></g>
+      <circle cx="593" cy="-42" r="30" fill="#1b1b1b"/>
+    </g>
+  </svg>
+</div>
+</div>
+
+<section class="steps" id="steps-windows" tabindex="-1" aria-labelledby="next-windows">
+  <h2 id="next-windows">So geht’s unter Windows weiter</h2>
+  <p class="github">Nimm auf der GitHub-Seite die Datei, die auf windows-setup.exe endet.</p>
+  <ol>
+    <li>Starte die Datei. Windows warnt vielleicht vor einem unbekannten Herausgeber: Klick auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.</li>
+    <li>Wähle einen Ordner oder lass ihn, wie er ist. Administratorrechte brauchst du nicht.</li>
+  </ol>
+  <p>Die Warnung kommt, weil ein Zertifikat zum Signieren jedes Jahr Geld kostet und rustcut keins verdient.
+  <a href="/de/safe/">Ist das sicher?</a></p>
+</section>
+<section class="steps" id="steps-linux" tabindex="-1" aria-labelledby="next-linux">
+  <h2 id="next-linux">So geht’s unter Linux weiter</h2>
+  <p class="github">Nimm auf der GitHub-Seite die Datei, die auf linux.tar.gz endet.</p>
+  <ol>
+    <li>Entpacke die Datei.</li>
+    <li>Starte „rustcut“ aus dem Ordner.</li>
+  </ol>
+  <p>Unter Ubuntu, Debian oder Mint kannst du stattdessen das <a href="https://github.com/rustcut/rustcut/releases/latest">.deb von GitHub</a> nehmen. Das aktualisiert sich aber nicht selbst.</p>
+  <p>Installiert sein muss nur der Treiber deiner Grafikkarte.
+  <a href="/de/safe/">Ist das sicher?</a></p>
+</section>
+<section class="steps" id="steps-mac" tabindex="-1" aria-labelledby="next-mac">
+  <h2 id="next-mac">So geht’s auf deinem Mac weiter</h2>
+  <p class="github">Nimm auf der GitHub-Seite die Datei, die auf macos.dmg endet.</p>
+  <ol>
+    <li>Öffne die Datei und zieh rustcut in den Ordner „Programme“.</li>
+    <li>Starte rustcut. macOS meldet, dass es das Programm nicht überprüfen konnte. Klick auf „Fertig“, nicht auf „In den Papierkorb legen“.</li>
+    <li>Öffne im Apple-Menü die Systemeinstellungen und dann „Datenschutz &amp; Sicherheit“. Scroll runter bis „Sicherheit“ und klick auf „Dennoch öffnen“. Den Knopf gibt es etwa eine Stunde lang.</li>
+    <li>Bestätige mit „Dennoch öffnen“ und deinem Passwort. Das ist nur einmal nötig.</li>
+  </ol>
+  <p>macOS blockiert rustcut, weil es nicht mit einem bezahlten Apple-Zertifikat signiert ist.
+  <a href="/de/safe/">Ist das sicher?</a></p>
+  <p>Die Mac-Version ist neu und wurde bisher nur auf Rechnern bei GitHub ausprobiert. <a href="https://discord.gg/5M2BxscqTw">Schreib uns</a>, wie sie auf deinem läuft.</p>
+</section>
+<script src="/site.js"></script>
+
+<figure>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="/still.webp">
+    <img src="/moving.webp" width="1200" height="750" alt="Das Fenster von rustcut. Eine Wüste wird schwarzweiß, dann zu einem alten Foto, dann warm. Ein Titel wird hineingetippt und wird golden. Er steht im Sand und wirft einen Schatten.">
+  </picture>
+  <figcaption>
+    <span>In rustcut aufgenommen, in einem Durchgang. Der Film ist <a href="https://durian.blender.org">Sintel</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>.</span>
+    <button type="button" hidden data-stop="Stopp" data-play="Abspielen"></button>
+  </figcaption>
+</figure>
+
+<div class="what">
+  <div>
+    <h2>Was rustcut kann</h2>
+    <p>Du schneidest deine Clips, legst Titel, Effekte, Farbe und Musik drauf und exportierst das Video. Die Untertitel schreibt rustcut auch, direkt auf deinem Computer. Ein Gesicht bleibt weichgezeichnet, auch wenn es sich bewegt, und den Beat in einem Song findet rustcut ebenfalls.</p>
+    <p>Noch nie ein Video geschnitten? <a href="/de/guide/">Acht kurze Lektionen</a> bringen dich vom ersten Clip bis zur fertigen Datei.</p>
+  </div>
+  <div>
+    <h2><img src="/cry.png" width="128" height="128" alt="">Was noch nicht geht</h2>
+    <p>HDR, Plugins fürs Bild, Intel-Macs. Die ganze Liste steht in der <a href="/de/roadmap/">Roadmap</a>.</p>
+    <p>Ein paar Fehler kennen wir, die anderen findest du. Dein Projekt speichert sich selbst, aber fang nicht mit dem Video an, das morgen fertig sein muss.</p>
+  </div>
+</div>
+
+<p class="say">Etwas ist kaputt, oder du suchst seit fünf Minuten einen Knopf? <a href="https://discord.gg/5M2BxscqTw">Sag es uns auf Discord</a>. <img src="/love.png" width="128" height="128" alt=""></p>
+</main>
+
+<footer>
+  <nav aria-label="Links zum Projekt">
+    <a href="/de/features/">Funktionen</a>
+    <a href="/de/guide/">Anleitung</a>
+    <a href="/de/install/">Installieren</a>
+    <a href="/de/roadmap/">Roadmap</a>
+    <a href="/de/safe/">Sicher?</a>
+    <a href="/de/versions/">Versionen</a>
+    <a href="/de/help/">Mithelfen</a>
+    <a href="https://github.com/rustcut/rustcut">Quellcode</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">Diese Seite hat eine Maschine übersetzt. Wenn etwas komisch klingt, <a href="https://github.com/rustcut/rustcut/issues/new/choose">sag uns, wie du es sagen würdest</a>.</p>
+    <p>rustcut ist in Rust geschrieben und steht unter der <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Deine Videos gehören dir. Die Krabbe Ferris stammt von <a href="https://rustacean.net">Karen Rustad Tölva</a>, die Scheren sind von uns.</p>
+</footer>
+</body>
+</html>

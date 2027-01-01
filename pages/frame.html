@@ -1,27 +1,12 @@
 <!DOCTYPE html>
-<html lang="{{lang}}">
+<html lang="{{tag}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-<!--if english-->
-// The switch at the top leads to #en and #ru, and is remembered. Otherwise the first of the two that the browser asks for.
-try {
-  let lang = location.hash.slice(1);
-  if (lang === 'en') { localStorage.lang = lang; history.replaceState(null, '', location.pathname); }
-  else lang = localStorage.lang || navigator.languages.map(l => l.slice(0, 2)).find(l => l === 'en' || l === 'ru');
-  if (lang === 'ru') location.replace('{{other}}' + location.hash);
-} catch {}
-<!--else-->
-// chosen with the switch, see the English page
-try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceState(null, '', location.pathname); } } catch {}
-<!--end-->
-</script>
 <title>{{title}}</title>
 <meta name="description" content="{{about}}">
 <link rel="canonical" href="https://rustcut.github.io{{here}}">
-<link rel="alternate" hreflang="en" href="https://rustcut.github.io/{{path}}">
-<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/{{path}}">
+{{alternates}}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="rustcut">
 <meta property="og:title" content="{{short}}">
@@ -50,9 +35,28 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
     {{menu}}
   </nav>
   <a href="https://discord.gg/5M2BxscqTw">Discord</a>
-  <!--if english--><a href="{{other}}#ru" lang="ru" hreflang="ru">Русский</a><!--else--><a href="{{other}}#en" lang="en" hreflang="en">English</a><!--end-->
-
+  <details class="langs">
+    <summary aria-label="{{language}}: {{name}}">{{name}}</summary>
+    <nav aria-label="{{language}}">
+      {{switch}}
+    </nav>
+  </details>
 </header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
 
 <main>
 {{body}}</main>
@@ -63,6 +67,8 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
     <a href="https://github.com/rustcut/rustcut">{{code}}</a>
     <a href="https://discord.gg/5M2BxscqTw">Discord</a>
   </nav>
+  <!--if machine--><p class="machine">{{machine}}</p>
+  <!--end-->
   <p>{{foot}}</p>
 </footer>
 </body>

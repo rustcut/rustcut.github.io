@@ -1,0 +1,117 @@
+title: rustcut: darmowy program do montażu filmów bez znaku wodnego
+short: rustcut, darmowy edytor wideo
+about: Montaż filmów za darmo i z otwartym kodem: bez konta i znaku wodnego, z automatycznymi napisami, editami w bit i efektami. Alternatywa dla CapCuta na twoim komputerze.
+
+<h1>rustcut to darmowy program do montażu wideo</h1>
+<p>Bez konta, bez znaku wodnego, bez „Pro” na przycisku eksportu. Na razie to beta.</p>
+
+<div class="tape">
+<div class="track" data-about="Wersja {version}, {mb} MB, {date}" data-size="{mb} MB"
+  data-later="Najnowsza wersja na ten system nie jest jeszcze gotowa, to kwestia paru minut. Poprzednia jest na GitHubie."
+  data-copied="Skopiowane. Wklej to w czacie do siebie." data-type="Wpisz rustcut.github.io na komputerze.">
+  <button class="clip" id="phone" hidden>
+    <span class="name">rustcut.github.io</span>
+    <b>Wyślij link na komputer</b>
+    <small aria-live="polite">rustcut nie działa na telefonach ani tabletach.</small>
+  </button>
+  <div class="clip" id="intel" hidden>
+    <span class="name">Mac z Intelem</span>
+    <b>Jeszcze nie na Maki z Intelem</b>
+    <small>Plik na Maca wymaga układu Apple, M1 lub nowszego.</small>
+  </div>
+  <a class="clip" id="windows" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">windows-setup.exe</span><span class="short">setup.exe</span></span>
+    <b><span class="long">Pobierz na Windows</span><span class="short">Windows</span></b>
+    <small><span class="long">Najnowsza wersja, z GitHuba</span><span class="short">Z GitHuba</span></small>
+  </a>
+  <a class="clip" id="linux" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">linux.tar.gz</span><span class="short">linux.tar.gz</span></span>
+    <b><span class="long">Pobierz na Linuksa</span><span class="short">Linux</span></b>
+    <small><span class="long">Najnowsza wersja, z GitHuba</span><span class="short">Z GitHuba</span></small>
+  </a>
+  <a class="clip" id="mac" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">macos.dmg</span><span class="short">macos.dmg</span></span>
+    <b><span class="long">Pobierz na Maca</span><span class="short">Mac</span></b>
+    <small><span class="long">Najnowsza wersja, z GitHuba</span><span class="short">Z GitHuba</span></small>
+  </a>
+</div>
+
+<div class="lane">
+  <p data-for="none">Na Windows 10 i 11, Linuksa na PC i Maki z układem Apple. Weź plik pasujący do twojego komputera.</p>
+  <p data-for="windows" hidden>Na Windows 10 i 11.</p>
+  <p data-for="linux" hidden>Na Ubuntu 20.04, Debiana 10, Fedorę 29 i wszystko nowsze, na PC.</p>
+  <p data-for="mac" hidden>Na Maki z układem Apple, M1 lub nowszym, i z macOS 11 lub nowszym. Jaki układ ma twój, sprawdzisz w menu Apple, w oknie Ten Mac.</p>
+  <p data-for="intel" hidden>Ten Mac ma procesor Intela. Jeśli masz też inny komputer, plik dla niego również tu znajdziesz.</p>
+  <p data-for="phone" hidden>Otwórz link na komputerze, właściwy plik już tam czeka.</p>
+  <svg class="crab" viewBox="0 0 512 512" aria-hidden="true">
+    <image href="/crab.svg" width="512" height="512"/>
+    <g transform="translate(256 256) scale(.415) translate(-593 -190)">
+      <path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#a8a29b"/>
+      <g transform="translate(1186 0) scale(-1 1)"><path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#eeeae4"/></g>
+      <circle cx="593" cy="-42" r="30" fill="#1b1b1b"/>
+    </g>
+  </svg>
+</div>
+</div>
+
+<section class="steps" id="steps-windows" tabindex="-1" aria-labelledby="next-windows">
+  <h2 id="next-windows">Co dalej w Windows</h2>
+  <p class="github">Na stronie GitHuba weź plik z końcówką windows-setup.exe.</p>
+  <ol>
+    <li>Uruchom plik. Windows może ostrzec przed nieznanym wydawcą: kliknij „Więcej informacji”, a potem „Uruchom mimo to”.</li>
+    <li>Wybierz folder albo zostaw ten, który jest. Uprawnienia administratora nie są potrzebne.</li>
+  </ol>
+  <p>Ostrzeżenie bierze się stąd, że certyfikat do podpisywania kosztuje co roku pieniądze, a rustcut na siebie nie zarabia.
+  <a href="/pl/safe/">Czy to bezpieczne?</a></p>
+</section>
+<section class="steps" id="steps-linux" tabindex="-1" aria-labelledby="next-linux">
+  <h2 id="next-linux">Co dalej w Linuksie</h2>
+  <p class="github">Na stronie GitHuba weź plik z końcówką linux.tar.gz.</p>
+  <ol>
+    <li>Rozpakuj plik.</li>
+    <li>Uruchom „rustcut” z tego folderu.</li>
+  </ol>
+  <p>Na Ubuntu, Debianie czy Mincie możesz zamiast tego wziąć <a href="https://github.com/rustcut/rustcut/releases/latest">plik .deb z GitHuba</a>. Ta wersja nie aktualizuje się sama.</p>
+  <p>Zainstalowany musi być tylko sterownik karty graficznej.
+  <a href="/pl/safe/">Czy to bezpieczne?</a></p>
+</section>
+<section class="steps" id="steps-mac" tabindex="-1" aria-labelledby="next-mac">
+  <h2 id="next-mac">Co dalej na Macu</h2>
+  <p class="github">Na stronie GitHuba weź plik z końcówką macos.dmg.</p>
+  <ol>
+    <li>Otwórz plik i przeciągnij rustcut do folderu Aplikacje.</li>
+    <li>Uruchom program. macOS powie, że nie udało się go sprawdzić. Kliknij „Gotowe”, a nie „Przenieś do Kosza”.</li>
+    <li>Otwórz menu Apple &gt; Ustawienia systemowe &gt; Prywatność i ochrona. Przewiń w dół do sekcji Ochrona i kliknij „Otwórz mimo to”. Ten przycisk jest tam przez mniej więcej godzinę.</li>
+    <li>Potwierdź przyciskiem „Otwórz mimo to” i swoim hasłem. Wystarczy zrobić to raz.</li>
+  </ol>
+  <p>macOS blokuje rustcut, bo program nie jest podpisany płatnym certyfikatem Apple.
+  <a href="/pl/safe/">Czy to bezpieczne?</a></p>
+  <p>Wersja na Maca jest nowa i na razie sprawdzono ją tylko na maszynach GitHuba. <a href="https://discord.gg/5M2BxscqTw">Daj nam znać</a>, jak działa u ciebie.</p>
+</section>
+<script src="/site.js"></script>
+
+<figure>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="/still.webp">
+    <img src="/moving.webp" width="1200" height="750" alt="Okno programu rustcut. Pustynia robi się czarno-biała, potem jak stare zdjęcie, potem ciepła. Ktoś wpisuje na niej tytuł, który robi się złoty. Tytuł stoi w piasku i rzuca cień.">
+  </picture>
+  <figcaption>
+    <span>Nagrane w rustcut za jednym podejściem. Film to <a href="https://durian.blender.org">Sintel</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>.</span>
+    <button type="button" hidden data-stop="Zatrzymaj" data-play="Odtwórz"></button>
+  </figcaption>
+</figure>
+
+<div class="what">
+  <div>
+    <h2>Co potrafi</h2>
+    <p>Tniesz klipy, dodajesz tytuły, efekty, kolor i muzykę, a na koniec eksportujesz film. rustcut sam też napisze napisy, na twoim komputerze. Twarz zostaje rozmyta, nawet gdy się rusza, a bit w piosence program znajduje sam.</p>
+    <p>Pierwszy montaż w życiu? <a href="/pl/guide/">Osiem krótkich lekcji</a> prowadzi od pierwszego klipu do gotowego pliku.</p>
+  </div>
+  <div>
+    <h2><img src="/cry.png" width="128" height="128" alt="">Czego jeszcze nie umie</h2>
+    <p>{{cant}} Pełna lista jest w <a href="/pl/roadmap/">planach</a>.</p>
+    <p>Część błędów znamy, resztę znajdziesz ty. Projekt zapisuje się sam, ale nie zaczynaj od filmu, który ma być gotowy na jutro.</p>
+  </div>
+</div>
+
+<p class="say">Coś się zepsuło albo od pięciu minut szukasz jakiegoś przycisku? <a href="https://discord.gg/5M2BxscqTw">Napisz nam o tym na Discordzie</a>. <img src="/love.png" width="128" height="128" alt=""></p>

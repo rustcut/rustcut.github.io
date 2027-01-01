@@ -1,0 +1,94 @@
+title: rustcut installieren unter Windows, Linux und Mac
+short: rustcut installieren
+about: Entpacken, starten, was du bei der Warnung deines Computers anklickst, Updates, Proxy und wie du rustcut wieder loswirst.
+
+<h1>Installieren und loslegen</h1>
+<p><a href="/de/">Hol dir zuerst die Datei</a>, falls du sie noch nicht hast.</p>
+
+<div class="systems">
+<details open id="on-windows">
+  <summary><h2>Windows 10 und 11</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>Starte windows-setup.exe. Windows warnt vielleicht vor einem unbekannten Herausgeber: Klick auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. <a href="/de/safe/">Warum Windows das macht</a>.</li>
+    <li>Wähle einen Ordner. rustcut wird nur für dich installiert und braucht keine Administratorrechte. Nimm nicht „Programme“, denn rustcut muss in den Ordner schreiben dürfen, wenn es sich aktualisiert.</li>
+  </ol>
+  <p>Ohne Installation: Lade das Zip von <a href="https://github.com/rustcut/rustcut/releases/latest">GitHub</a> herunter, entpacke es in einen eigenen Ordner und starte rustcut.exe.</p>
+  </div><div>
+  <h3>Wieder loswerden</h3>
+  <p>Einstellungen, Apps, rustcut, Deinstallieren. Dabei wirst du gefragt, ob diese beiden auch weg sollen. Beim Zip löschst du seinen Ordner und tippst die beiden Namen in die Adressleiste des Explorers:</p>
+  <dl>
+    <dt>%APPDATA%\rustcut</dt><dd>Einstellungen, Entwürfe und die letzten zehn Versionen jedes Projekts. Schau rein, bevor du den Ordner löschst.</dd>
+    <dt>%LOCALAPPDATA%\rustcut</dt><dd>Der Cache und die Modelle für Untertitel und Hintergründe.</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-linux">
+  <summary><h2>Linux</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>Dein System braucht glibc 2.28 oder neuer. Das haben Ubuntu 20.04, Debian 10, Fedora 29 und alle Versionen danach.</li>
+    <li>Entpacke die Datei in einen Ordner, der dir gehört, damit Updates hineinkönnen.</li>
+    <li>Starte darin „rustcut“.</li>
+  </ol>
+  <h3>Der Treiber deiner Grafikkarte</h3>
+  <p>Er ist das Einzige, was du mitbringen musst. rustcut zeichnet mit Vulkan, und ohne Vulkan mit OpenGL. Wenn „kein nutzbarer Grafiktreiber“ gemeldet wird, installiere den für deine Karte. Beim Export kommt zuerst die Grafikkarte dran. Schafft sie es nicht, übernimmt der Prozessor, nur langsamer.</p>
+  <p>Die Bildschirmaufnahme geht unter Wayland noch nicht. Melde dich dafür mit einer X11-Sitzung an.</p>
+  </div><div>
+  <h3>Wieder loswerden</h3>
+  <p>Lösche den Ordner und diese drei:</p>
+  <dl>
+    <dt>~/.config/rustcut</dt><dd>Einstellungen, Entwürfe und die letzten zehn Versionen jedes Projekts. Schau rein, bevor du den Ordner löschst.</dd>
+    <dt>~/.cache/rustcut</dt><dd>Der Cache.</dd>
+    <dt>~/.local/share/rustcut</dt><dd>Die Modelle für Untertitel und Hintergründe.</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-mac">
+  <summary><h2>Mac ab M1</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>Du brauchst macOS 11 oder neuer. Öffne macos.dmg und zieh rustcut in den Ordner „Programme“.</li>
+    <li>Starte rustcut. macOS meldet, dass es das Programm nicht überprüfen konnte. Klick auf „Fertig“, nicht auf „In den Papierkorb legen“.</li>
+    <li>Öffne im Apple-Menü die Systemeinstellungen und dann „Datenschutz &amp; Sicherheit“. Scroll runter bis „Sicherheit“ und klick auf „Dennoch öffnen“. Den Knopf gibt es etwa eine Stunde lang.</li>
+    <li>Bestätige mit „Dennoch öffnen“ und deinem Passwort. Das machst du nur einmal, Updates starten ohne.</li>
+  </ol>
+  <p>Die Mac-Version ist neu und wurde bisher nur auf Rechnern bei GitHub ausprobiert. <a href="https://discord.gg/5M2BxscqTw">Schreib uns</a>, wie sie auf deinem läuft. Bildschirm und Webcam kann sie noch nicht aufnehmen, und für Intel-Macs gibt es keine.</p>
+  </div><div>
+  <h3>Wieder loswerden</h3>
+  <p>Zieh rustcut aus „Programme“ in den Papierkorb, und diese beiden auch:</p>
+  <dl>
+    <dt>~/Library/Application Support/rustcut</dt><dd>Einstellungen, Entwürfe, die letzten zehn Versionen jedes Projekts und die Modelle. Schau rein, bevor du den Ordner löschst.</dd>
+    <dt>~/Library/Caches/rustcut</dt><dd>Der Cache.</dd>
+  </dl>
+  </div></div>
+</details>
+</div>
+<script src="/site.js"></script>
+
+<div class="first">
+  <h2>Die ersten Minuten</h2>
+  <picture><img src="/tutorial-en.webp" width="1400" height="860" loading="lazy" alt="{{tutorial}}"></picture>
+  <div>
+    <p><b>Noch nie ein Video geschnitten?</b> Beim ersten Start bietet dir rustcut ein Tutorial an. Du schneidest selbst einen kurzen Film, mit den echten Knöpfen, in etwa zehn Minuten. Du kannst jederzeit aufhören und später weitermachen. Wiederfinden kannst du es unter Hilfe, Tutorial. Zum Lesen gibt es <a href="/de/guide/">acht kurze Lektionen</a>.</p>
+    <p><b>Schon mal gemacht?</b> Zieh deine Dateien aus einem Ordner ins Fenster. Das Projekt speichert sich selbst. Unter Einstellungen, Tastenkürzel kannst du die Tasten von Premiere, Resolve, Final Cut, After Effects, Vegas oder CapCut wählen. Strg+P findet alles andere.</p>
+    <p><b>Hängst du fest?</b> Frag <a href="https://discord.gg/5M2BxscqTw">auf Discord</a>. Wenn du seit fünf Minuten einen Knopf suchst, ist das unser Fehler, und wir wollen davon wissen.</p>
+  </div>
+</div>
+
+<div class="asks">
+<section id="updates">
+  <h2>Updates</h2>
+  <div>
+    <p>rustcut sagt dir, wenn es eine neue Version gibt, und fragt nach. Sagst du ja, lädt es die Datei herunter, prüft unsere Signatur und installiert sie, wenn du das Programm schließt. Wie oft es nachsieht und welche Versionen es anbietet, änderst du unter Einstellungen, Updates und Internet.</p>
+  </div>
+</section>
+<section id="proxy">
+  <h2>GitHub ist bei dir langsam oder gesperrt?</h2>
+  <div>
+    <p>Einstellungen, Updates und Internet, Netzwerk-Proxy für Downloads. Eine Adresse sieht so aus:</p>
+    <pre><code>socks5://127.0.0.1:1080</code></pre>
+    <p>http:// geht auch. rustcut benutzt sie dann für Updates, Modelle und Freesound. Ist das Feld leer, gelten die Einstellungen deines Systems. Den allerersten Download macht dein Browser, also muss der Proxy dort eingestellt sein.</p>
+  </div>
+</section>
+</div>

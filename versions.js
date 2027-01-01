@@ -1,5 +1,5 @@
 'use strict';
-// The list of all versions. files() and ENDS are in site.js.
+// The list of all versions. files(), day() and ENDS are in site.js.
 
 // The little Markdown that our notes use, as plain data: headings, list items and paragraphs, each made of pieces of text.
 // Nothing of it ever becomes HTML by itself, show() makes the elements.
@@ -34,7 +34,6 @@ function make(tag, from, ...inside) {
 }
 
 function versions(all, place) {
-  const day = new Intl.DateTimeFormat(document.documentElement.lang === 'en' ? 'en-GB' : 'ru', { day: 'numeric', month: 'long', year: 'numeric' });
   // "tests" and "ffmpeg-small" are releases too, but only for our own checks
   return all.filter(r => /^v\d/.test(r.tag_name) && !r.draft).map(r => {
     const body = make('div', { className: 'notes', lang: 'en' });
@@ -49,7 +48,7 @@ function versions(all, place) {
       const inside = [make('b', {}, name), make('small', {}, f ? place.dataset.size.replace('{mb}', f.mb) : place.dataset.none)];
       return f ? make('a', { className: 'clip', href: f.url }, ...inside) : make('div', { className: 'clip none' }, ...inside);
     }));
-    const head = make('div', {}, make('h2', {}, r.tag_name.slice(1)), make('p', {}, day.format(new Date(r.published_at)).replace(' г.', '')), track);
+    const head = make('div', {}, make('h2', {}, r.tag_name.slice(1)), make('p', {}, day(r.published_at)), track);
     return make('article', { id: r.tag_name }, head, body);
   });
 }

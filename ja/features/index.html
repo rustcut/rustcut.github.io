@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rustcutの機能：自動字幕、顔ぼかし、3D文字</title>
+<meta name="description" content="字幕の自動作成、テンプレート、顔の追従、ビート検出。すべて無料、透かしなし、動画のアップロードも不要です。">
+<link rel="canonical" href="https://rustcut.github.io/ja/features/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/features/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/features/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/features/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/features/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/features/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/features/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/features/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/features/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/features/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/features/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/features/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/features/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="rustcutでできること">
+<meta property="og:description" content="字幕の自動作成、テンプレート、顔の追従、ビート検出。すべて無料、透かしなし、動画のアップロードも不要です。">
+<meta property="og:url" content="https://rustcut.github.io/ja/features/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="はさみの腕を持つrustcutのカニと、ソフトのウィンドウ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/ja/" aria-label="rustcut、ダウンロードへ"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="ページ">
+    <a href="/ja/features/" aria-current="page">機能</a>
+    <a href="/ja/guide/">使い方</a>
+    <a href="/ja/install/">導入</a>
+    <a href="/ja/roadmap/">予定</a>
+    <a href="/ja/safe/">安全性</a>
+    <a href="/ja/versions/">履歴</a>
+    <a href="/ja/help/">手伝う</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="言語: 日本語">日本語</summary>
+    <nav aria-label="言語">
+      <a href="/features/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/features/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/features/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/features/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/features/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/features/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/features/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/features/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/features/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/features/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます" aria-current="true">日本語</a>
+      <a href="/pl/features/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>できること</h1>
+<p>編集ソフトが何をするものかはご存じのはず。ここでは特に気に入っている機能を紹介します。すべて無料です。</p>
+
+<section class="show">
+  <div class="pic" style="--x: -56%"><img src="/captions-en.webp" width="1600" height="1000" alt="rustcutの字幕。左に文の一覧、中央の映像にそのうちの一文が表示され、読まれている単語が黄色になっています。"></div>
+  <div>
+    <h2>字幕を作ってくれる</h2>
+    <p>rustcutはお使いのパソコン上で音声を聞き取ります。何もアップロードされず、制限もありません。間違いは一覧で直せて、スタイルを変えれば全部の字幕がまとめて変わります。読まれている単語を光らせることもできます。字幕は話されている言語で作られます。ヨーロッパの25言語なら高速に、遅めのモデルを使えば99言語に対応します。</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: 0%"><img src="/templates-en.webp" width="1600" height="1000" loading="lazy" alt="rustcutのテンプレート。左では8個のクリップが枠を埋め、下のタイムラインは音楽に合わせてカットされています。"></div>
+  <div>
+    <h2>クリップを入れれば動画ができる</h2>
+    <p>5つのテンプレートから1つ選び、クリップをまとめてドロップします。枠は自動で埋まります。曲を変えると、カット点もそのビートに合わせて動きます。自分のプロジェクトもテンプレートにして、人に送れます。</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -52%"><img src="/follow-en.webp" width="1600" height="1000" loading="lazy" alt="rustcutの追従。顔を枠で囲み、顔にぼかしがかかっています。"></div>
+  <div>
+    <h2>顔のぼかしが外れない</h2>
+    <p>一度枠で囲めば、rustcutがクリップの中でずっと追いかけます。名前、絵文字、別の動画も同じように追従させられます。同じ枠を使って、横長の動画を人物が外れない縦型動画にもできます。</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -110%"><img src="/beat-en.webp" width="1600" height="1000" loading="lazy" alt="空を飛ぶドラゴンの上にタイトル。右側では、そのアニメーションが音楽に反応するように設定されています。"></div>
+  <div>
+    <h2>音楽を聞き取る</h2>
+    <p>バスドラムを1つクリックすると、残りも見つけてくれます。そこでカットしたり、そのたびにタイトルを弾ませたりできます。どの音に反応させるかは、小さなイコライザーで選びます。</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -52%"><img src="/cameras-en.webp" width="1600" height="1000" loading="lazy" alt="プレーヤーに3台のカメラの映像が並び、下のタイムラインには別のカメラを選んだところごとにカットがあります。"></div>
+  <div>
+    <h2>複数のカメラを一度に</h2>
+    <p>録画をまとめて入れると、rustcutが音を手がかりに位置を合わせます。あとは再生しながら、クリックか1〜9のキーでカメラを選ぶだけです。一人一台のカメラがあれば、話している人に自動で切り替えることもできます。</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -52%"><img src="/still.webp" width="1200" height="750" loading="lazy" alt="実写の砂漠の砂の上に、金色の3Dタイトルが立って影を落としています。"></div>
+  <div>
+    <h2>映像の中に立つタイトル</h2>
+    <p>金、クローム、ガラスの厚みのある文字に、照明と地面の影がつきます。写真や動画も同じ空間に置いて、その脇をカメラで飛び抜けられます。</p>
+  </div>
+</section>
+
+<div class="asks">
+<section>
+  <h2>当然ほしい機能も</h2>
+  <div>
+    <p>トラックは何本でも。何にでもカーブ付きのキーフレーム。マスク、描画モード、調整レイヤー。トランジション、フィルター、LUT。ミキサー、ノイズ除去、イコライザー。中間の映像を作り出すスローモーション。プロンプターと音声録音。H.264、HEVC、AV1、ProResでの書き出しは4Kも可能で、透かしも制限もありません。</p>
+  </div>
+</section>
+<section>
+  <h2><img src="/cry.png" width="128" height="128" alt="">まだできないこと</h2>
+  <div>
+    <p>HDR、映像用プラグイン、Intel Macにはまだ対応していません。これから作るものと、まだ半分しかできていないものは<a href="/ja/roadmap/">ロードマップ</a>にあります。</p>
+    <p><a href="/ja/">rustcutを入手して</a>、ほかの機能も試してみてください。</p>
+  </div>
+</section>
+</div>
+<p class="credit">画像の映画は<a href="https://durian.blender.org">Sintel</a>、© Blender Foundation、<a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>。3台のカメラの映像は、この映画から切り出した3つの部分です。</p>
+</main>
+
+<footer>
+  <nav aria-label="リンク">
+    <a href="/ja/features/" aria-current="page">機能</a>
+    <a href="/ja/guide/">使い方</a>
+    <a href="/ja/install/">導入</a>
+    <a href="/ja/roadmap/">予定</a>
+    <a href="/ja/safe/">安全性</a>
+    <a href="/ja/versions/">履歴</a>
+    <a href="/ja/help/">手伝う</a>
+    <a href="https://github.com/rustcut/rustcut">コード</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">このページは機械翻訳です。不自然なところがあれば、<a href="https://github.com/rustcut/rustcut/issues/new/choose">どう言えばよいか教えてください</a>。</p>
+    <p>rustcutはRustで書かれ、<a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>で公開されています。動画はあなたのものです。カニのFerrisは<a href="https://rustacean.net">Karen Rustad Tölva</a>の作品、はさみは私たちが足しました。</p>
+</footer>
+</body>
+</html>

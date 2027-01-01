@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-// The switch at the top leads to #en and #ru, and is remembered. Otherwise the first of the two that the browser asks for.
-try {
-  let lang = location.hash.slice(1);
-  if (lang === 'en') { localStorage.lang = lang; history.replaceState(null, '', location.pathname); }
-  else lang = localStorage.lang || navigator.languages.map(l => l.slice(0, 2)).find(l => l === 'en' || l === 'ru');
-  if (lang === 'ru') location.replace('/ru/help/' + location.hash);
-} catch {}
-</script>
 <title>Help out with rustcut, with and without code</title>
 <meta name="description" content="Try it, say where it hurts, translate it, or build a piece of it.">
 <link rel="canonical" href="https://rustcut.github.io/help/">
 <link rel="alternate" hreflang="en" href="https://rustcut.github.io/help/">
 <link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/help/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/help/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/help/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/help/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/help/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/help/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/help/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/help/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/help/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/help/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/help/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="rustcut">
 <meta property="og:title" content="Help out with rustcut">
@@ -37,6 +38,7 @@ try {
   <a href="/" aria-label="rustcut, to the download"><img src="/icon.svg" alt=""></a>
   <nav aria-label="Pages">
     <a href="/features/">Features</a>
+    <a href="/guide/">Guide</a>
     <a href="/install/">Install</a>
     <a href="/roadmap/">Roadmap</a>
     <a href="/safe/">Is it safe?</a>
@@ -44,8 +46,38 @@ try {
     <a href="/help/" aria-current="page">Help out</a>
   </nav>
   <a href="https://discord.gg/5M2BxscqTw">Discord</a>
-  <a href="/ru/help/#ru" lang="ru" hreflang="ru">Русский</a>
+  <details class="langs">
+    <summary aria-label="Language: English">English</summary>
+    <nav aria-label="Language">
+      <a href="/help/" lang="en" hreflang="en" data-also="This page is also in English" aria-current="true">English</a>
+      <a href="/ru/help/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/help/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/help/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/help/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/help/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/help/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/help/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/help/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/help/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/help/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
 </header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
 
 <main>
 <h1>Help out</h1>
@@ -74,7 +106,7 @@ try {
 <section>
   <h2>Translate</h2>
   <div>
-    <p>rustcut speaks English and Russian. All its sentences are in one file that any text editor or <a href="https://poedit.net">Poedit</a> opens. If you speak another language at home, <a href="https://github.com/rustcut/rustcut/blob/main/docs/RECIPES.md">here’s how to add it</a>. And if something in the English or the Russian sounds off, tell us that too.</p>
+    <p>rustcut and this page speak eleven languages, and a machine translated nine of them. If one of those is yours and a sentence sounds off, <a href="https://github.com/rustcut/rustcut/issues/new/choose">write us a better one</a>. All the texts of the program are in one file for each language that any text editor or <a href="https://poedit.net">Poedit</a> opens, and <a href="https://github.com/rustcut/rustcut/blob/main/docs/RECIPES.md">here’s how to add another one</a>.</p>
   </div>
 </section>
 <section>
@@ -90,6 +122,7 @@ try {
 <footer>
   <nav aria-label="Links">
     <a href="/features/">Features</a>
+    <a href="/guide/">Guide</a>
     <a href="/install/">Install</a>
     <a href="/roadmap/">Roadmap</a>
     <a href="/safe/">Is it safe?</a>
@@ -98,7 +131,7 @@ try {
     <a href="https://github.com/rustcut/rustcut">Code</a>
     <a href="https://discord.gg/5M2BxscqTw">Discord</a>
   </nav>
-  <p>rustcut is written in Rust and is under the <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Your videos are yours. Ferris the crab is by <a href="https://rustacean.net">Karen Rustad Tölva</a>, the scissors are ours.</p>
+    <p>rustcut is written in Rust and is under the <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Your videos are yours. Ferris the crab is by <a href="https://rustacean.net">Karen Rustad Tölva</a>, the scissors are ours.</p>
 </footer>
 </body>
 </html>

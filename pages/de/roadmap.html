@@ -1,0 +1,51 @@
+title: rustcut Roadmap: was geht, woran wir bauen, was noch kommt
+short: Wohin es mit rustcut geht
+about: {{done}} von {{all}} Punkten sind fertig. Was geht, woran gerade gebaut wird, was später kommt und was wir nie machen werden.
+
+<h1>Die Roadmap</h1>
+<p>Version 1.0 ist eine Liste mit {{all}} Punkten. Sie erscheint, wenn alle erledigt sind, ein Datum gibt es nicht.</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, {{done}}fr) minmax(min-content, {{begun}}fr) minmax(min-content, {{open}}fr)">
+  <div class="clip"><b>{{done}}</b><small>fertig</small></div>
+  <div class="clip"><b>{{begun}}</b><small>begonnen</small></div>
+  <div class="clip"><b>{{open}}</b><small>offen</small></div>
+</figure>
+<p class="count">Gezählt am {{counted}}. „Fertig“ heißt gebaut und getestet. Hat es noch niemand mit echter Hardware oder echtem Material ausprobiert, zählt es nur als begonnen.</p>
+
+<div class="asks">
+<section>
+  <h2>Das geht</h2>
+  <ul>
+{{works}}
+  </ul>
+</section>
+<section>
+  <h2>Daran bauen wir gerade</h2>
+  <ul>
+{{building}}
+  </ul>
+</section>
+<section>
+  <h2>Geht, mit Lücken</h2>
+  <ul>
+{{gaps}}
+  </ul>
+</section>
+<section>
+  <h2>Kommt später</h2>
+  <ul>
+{{later}}
+  </ul>
+</section>
+<section>
+  <h2>Wird es nicht geben</h2>
+  <ul>
+    <li>Bezahlversionen, erzwungene Wasserzeichen, Exportlimits oder Konten, die du anlegen musst</li>
+    <li>Dass dein Material irgendwohin hochgeladen wird, ohne dass du das willst</li>
+    <li>Einen eigenen Videocodec. Das kann ffmpeg gut</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">Dir fehlt etwas? <a href="https://github.com/rustcut/rustcut/issues/new/choose">Erzähl uns, was du machen wolltest</a>. Das hilft mehr als der Name einer Funktion.</p>
+<p class="credit">Alle {{all}} Punkte stehen in der <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">langen Liste</a>, jeder mit dem, was noch fehlt.</p>

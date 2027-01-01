@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomóż w rozwoju rustcut, z kodem i bez</title>
+<meta name="description" content="Wypróbuj, napisz, co uwiera, przetłumacz albo zbuduj jakiś kawałek.">
+<link rel="canonical" href="https://rustcut.github.io/pl/help/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/help/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/help/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/help/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/help/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/help/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/help/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/help/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/help/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/help/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/help/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/help/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/help/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Pomóż przy rustcut">
+<meta property="og:description" content="Wypróbuj, napisz, co uwiera, przetłumacz albo zbuduj jakiś kawałek.">
+<meta property="og:url" content="https://rustcut.github.io/pl/help/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Krab rustcut z nożyczkami zamiast ramion, obok okna programu">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/pl/" aria-label="rustcut, do pobrania"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Strony">
+    <a href="/pl/features/">Funkcje</a>
+    <a href="/pl/guide/">Poradnik</a>
+    <a href="/pl/install/">Instalacja</a>
+    <a href="/pl/roadmap/">Plany</a>
+    <a href="/pl/safe/">Bezpieczne?</a>
+    <a href="/pl/versions/">Wersje</a>
+    <a href="/pl/help/" aria-current="page">Pomóż</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="Język: Polski">Polski</summary>
+    <nav aria-label="Język">
+      <a href="/help/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/help/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/help/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/help/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/help/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/help/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/help/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/help/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/help/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/help/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/help/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku" aria-current="true">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>Pomóż nam</h1>
+<p>Nie trzeba programować. Najbardziej przydaje się, gdy zmontujesz film i powiesz nam, co przy tym uwierało.</p>
+
+<div class="asks">
+<section>
+  <h2><img src="/love.png" width="128" height="128" alt="">Pierwszy montaż w życiu?</h2>
+  <div>
+    <p>W takim razie potrzebujemy cię najbardziej, bo widzisz to, czego my już nie zauważamy. <a href="/pl/">Pobierz rustcut</a>, przejdź samouczek i napisz nam <a href="https://discord.gg/5M2BxscqTw">na Discordzie</a>, gdzie pojawił się problem.</p>
+  </div>
+</section>
+<section>
+  <h2>Coś jest zepsute</h2>
+  <div>
+    <p>Napisz o tym na <a href="https://discord.gg/5M2BxscqTw">Discordzie</a> albo <a href="https://github.com/rustcut/rustcut/issues/new/choose">na GitHubie</a>, w dowolnym języku. W rustcut Ustawienia &gt; Sprawdź ten komputer tworzy raport, który odpowiada na większość naszych pytań. Pomaga też zrzut ekranu albo krótki filmik.</p>
+    <p>Jeśli błąd można wykorzystać przeciwko ludziom, <a href="/pl/safe/#report">powiedz o nim tylko nam</a>.</p>
+  </div>
+</section>
+<section>
+  <h2>Sprawdź to, czego nikt nie sprawdził</h2>
+  <div>
+    <p>Nie mamy dużo sprzętu. Kamerka, karta graficzna Intela, prawdziwy Mac, laptop z 4 GB pamięci, materiał z twojego aparatu lub telefonu, dwugodzinny film: jeśli masz coś z tego, uruchom na tym rustcut i napisz, co się dzieje.</p>
+  </div>
+</section>
+<section>
+  <h2>Tłumacz</h2>
+  <div>
+    <p>rustcut i ta strona mówią w jedenastu językach, z czego dziewięć przetłumaczyła maszyna. Jeśli jeden z nich jest twój i jakieś zdanie brzmi źle, <a href="https://github.com/rustcut/rustcut/issues/new/choose">napisz nam lepsze</a>. Wszystkie teksty programu w danym języku są w jednym pliku, który otworzy każdy edytor tekstu albo <a href="https://poedit.net">Poedit</a>, a <a href="https://github.com/rustcut/rustcut/blob/main/docs/RECIPES.md">tutaj opisujemy, jak dodać kolejny</a>.</p>
+  </div>
+</section>
+<section>
+  <h2>Pisz kod</h2>
+  <div>
+    <p><a href="https://github.com/rustcut/rustcut/issues/4">Do wzięcia</a> to lista rzeczy, nad którymi nikt nie pracuje, od roboty na jeden wieczór po kilka tygodni. Napisz komentarz z numerem, a zadanie jest twoje i nikt nie zrobi go drugi raz. <a href="https://github.com/rustcut/rustcut/blob/main/CONTRIBUTING.md">Jak to zbudować i przetestować</a>, opisaliśmy krótko.</p>
+    <p>Trzy zasady: jeden pull request to jedna rzecz. Pomysły z innych edytorów są mile widziane, ich kod nie. I nic, co bez pytania wysyła cokolwiek dokądkolwiek.</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <nav aria-label="Linki">
+    <a href="/pl/features/">Funkcje</a>
+    <a href="/pl/guide/">Poradnik</a>
+    <a href="/pl/install/">Instalacja</a>
+    <a href="/pl/roadmap/">Plany</a>
+    <a href="/pl/safe/">Bezpieczne?</a>
+    <a href="/pl/versions/">Wersje</a>
+    <a href="/pl/help/" aria-current="page">Pomóż</a>
+    <a href="https://github.com/rustcut/rustcut">Kod</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">Tę stronę przetłumaczyła maszyna. Jeśli coś brzmi dziwnie, <a href="https://github.com/rustcut/rustcut/issues/new/choose">napisz nam, jak brzmiałoby to u ciebie</a>.</p>
+    <p>rustcut jest napisany w języku Rust i objęty licencją <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Twoje filmy należą do ciebie. Autorem kraba Ferrisa jest <a href="https://rustacean.net">Karen Rustad Tölva</a>, nożyczki są nasze.</p>
+</footer>
+</body>
+</html>

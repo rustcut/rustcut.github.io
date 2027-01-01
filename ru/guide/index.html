@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как монтировать видео: восемь коротких уроков для начинающих</title>
+<meta name="description" content="Первое видео, эдит под музыку, вертикальный ролик из горизонтального, субтитры из речи. В бесплатном редакторе без водяных знаков, с картинкой к каждому уроку.">
+<link rel="canonical" href="https://rustcut.github.io/ru/guide/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/guide/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/guide/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/guide/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/guide/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/guide/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/guide/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/guide/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/guide/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/guide/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/guide/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/guide/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Как монтировать видео, для начинающих">
+<meta property="og:description" content="Первое видео, эдит под музыку, вертикальный ролик из горизонтального, субтитры из речи. В бесплатном редакторе без водяных знаков, с картинкой к каждому уроку.">
+<meta property="og:url" content="https://rustcut.github.io/ru/guide/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Краб rustcut с ножницами вместо клешней и окно программы">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/ru/" aria-label="rustcut, к скачиванию"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Страницы">
+    <a href="/ru/features/">Возможности</a>
+    <a href="/ru/guide/" aria-current="page">Уроки</a>
+    <a href="/ru/install/">Установка</a>
+    <a href="/ru/roadmap/">Планы</a>
+    <a href="/ru/safe/">Безопасность</a>
+    <a href="/ru/versions/">Версии</a>
+    <a href="/ru/help/">Помочь</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="Язык: Русский">Русский</summary>
+    <nav aria-label="Язык">
+      <a href="/guide/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/guide/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском" aria-current="true">Русский</a>
+      <a href="/zh/guide/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/guide/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/guide/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/guide/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/guide/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/guide/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/guide/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/guide/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/guide/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>Первое видео, шаг за шагом</h1>
+<p>Восемь коротких уроков для тех, кто ещё ничего не монтировал. Начните с первого, остальные берите по мере надобности.</p>
+
+<ol class="list">
+  <li><a href="#first">Первое видео</a></li>
+  <li><a href="#beat">Эдит в бит</a></li>
+  <li><a href="#short">Вертикальный ролик из горизонтального видео</a></li>
+  <li><a href="#captions">Субтитры из речи</a></li>
+  <li><a href="#text">Монтаж по тексту</a></li>
+  <li><a href="#highlights">Хайлайты из стрима</a></li>
+  <li><a href="#tutorial">Запись обучающего видео</a></li>
+  <li><a href="#export">Экспорт</a></li>
+</ol>
+<p class="count">Понадобятся <a href="/ru/install/">rustcut на компьютере</a> и несколько видео, хватит и снятых на телефон. Любое действие отменяет Ctrl+Z, на Mac Cmd+Z, а проект сохраняется сам.</p>
+
+<div class="asks lessons">
+<section id="first">
+  <div>
+    <h2>Первое видео</h2>
+    <p>Несколько клипов подряд, с титром и музыкой, готовым файлом, который можно отправить.</p>
+  </div>
+  <ol>
+    <li>Перетащите видео из папки в окно. Они появятся на вкладке <b>Медиа</b>.</li>
+    <li>Перетащите их вниз на таймлайн, одно за другим. В этом порядке они и пойдут.</li>
+    <li>Вырежьте скучное: щёлкните там, где оно начинается, и нажмите <b>Разрезать</b>, потом так же там, где оно кончается. Щёлкните кусок между разрезами и нажмите Delete. Остальное сомкнётся само.</li>
+    <li>Откройте <b>Текст</b>, нажмите на стиль, а потом дважды щёлкните надпись в плеере и впишите свою.</li>
+    <li>Песню тоже бросьте в окно и перетащите под видео.</li>
+    <li>Нажмите <b>Экспорт</b> справа вверху и ещё раз <b>Экспорт</b> в открывшемся окне.</li>
+  </ol>
+  <div class="pic" style="--x: -51%"><img src="/lessons/first-ru.webp" width="1360" height="850" alt="Окно rustcut: слева файлы, в плеере лама и титр Patagonia, на таймлайне три клипа и песня."></div>
+</section>
+
+<section id="beat">
+  <div>
+    <h2>Эдит в бит</h2>
+    <p>Картинка приближается, трясётся или вспыхивает на каждый бит вашей песни.</p>
+  </div>
+  <ol>
+    <li>Положите клипы на таймлайн, а под них песню.</li>
+    <li>Откройте слева <b>Эдиты</b> и нажмите <b>Найти их</b>. rustcut послушает песню и отметит биты.</li>
+    <li>Выделите клипы. Все сразу выделяет Ctrl+A.</li>
+    <li>Нажмите на эдит, например <b>Зум в бит</b>. Остальные можно сначала примерить: наведите мышь, и плеер покажет их на вашем клипе.</li>
+    <li>Слишком сильно? Убавьте ползунок <b>Сила</b> или выберите <b>2-й</b> или <b>4-й</b> в строке <b>На каждый</b>.</li>
+  </ol>
+  <div class="pic" style="--x: 0%"><img src="/lessons/beat-ru.webp" width="1360" height="850" loading="lazy" alt="Слева вкладка «Эдиты» с карточками, в плеере большой кролик, на таймлайне четыре клипа и песня, где отмечен каждый бит."></div>
+</section>
+
+<section id="short">
+  <div>
+    <h2>Вертикальный ролик из горизонтального видео</h2>
+    <p>Для TikTok, Reels и Shorts, и герой не выпадает из кадра.</p>
+  </div>
+  <ol>
+    <li>Положите горизонтальное видео на таймлайн и щёлкните его.</li>
+    <li>Справа откройте <b>Трекинг</b> и нажмите <b>Отследить объект</b>.</li>
+    <li>Обведите в плеере рамкой человека или то, что должно остаться в кадре. rustcut проследит за ним до конца клипа.</li>
+    <li>Нажмите <b>Сделать вертикальным</b>. Весь проект станет 9:16, а кадр поедет за героем.</li>
+    <li>Клипам, где следить не за кем, поставьте <b>Заполнить</b> на вкладке <b>Видео</b>.</li>
+  </ol>
+  <div class="pic" style="--x: -86%"><img src="/lessons/short-ru.webp" width="1360" height="850" loading="lazy" alt="Вертикальное видео в плеере, кролик обведён зелёной рамкой. Справа вкладка «Трекинг»."></div>
+</section>
+
+<section id="captions">
+  <div>
+    <h2>Субтитры из речи</h2>
+    <p>rustcut записывает то, что говорят, и ставит под картинку. Слушает он на вашем компьютере, ничего никуда не отправляется.</p>
+  </div>
+  <ol>
+    <li>Откройте <b>Текст</b>, затем <b>Субтитры</b> и нажмите <b>Из речи</b>.</li>
+    <li>В первый раз понадобится файл на 416 или 574 МБ. Он скачивается один раз, когда вы нажмёте кнопку загрузки.</li>
+    <li>Выберите, сколько слов показывать сразу и выделять ли <b>Звучащее слово</b>. Потом нажмите <b>Написать субтитры</b>.</li>
+    <li>Прочитайте список слева и поправьте, что расслышано неверно. Чаще всего это имена.</li>
+    <li>Нажмите <b>Стиль</b>, и панель справа будет менять шрифт, цвет и место сразу у всех субтитров.</li>
+  </ol>
+  <div class="pic" style="--x: -51%"><img src="/lessons/captions-ru.webp" width="1360" height="850" loading="lazy" alt="Слева список субтитров. В плеере двое сидят у огня, под ними субтитр."></div>
+</section>
+
+<section id="text">
+  <div>
+    <h2>Монтаж по тексту</h2>
+    <p>Для лекций, интервью и подкастов. Вы удаляете слова, и видео разрезается в этом месте.</p>
+  </div>
+  <ol>
+    <li>Положите запись на таймлайн и откройте вверху страницу <b>Отбор</b>.</li>
+    <li>На панели <b>Расшифровка</b> нажмите <b>Распознать речь</b>. Через некоторое время там появится всё, что сказано.</li>
+    <li>Выделите слова, как в обычном тексте, и нажмите Delete. Из видео они тоже исчезнут, а промежуток закроется.</li>
+    <li>Перетащите предложение в другое место, и кусок видео переедет вместе с ним.</li>
+    <li><b>Почистить</b> находит слова-паразиты, долгие паузы и предложения, сказанные дважды. Что убрать, решаете вы.</li>
+  </ol>
+  <div class="pic" style="--x: 0%"><img src="/lessons/text-ru.webp" width="1360" height="850" loading="lazy" alt="Слева слова из фильма текстом, одно предложение выделено. Справа кадр, который к нему относится."></div>
+</section>
+
+<section id="highlights">
+  <div>
+    <h2>Хайлайты из стрима</h2>
+    <p>Самые живые моменты длинной записи короткими клипами, и не нужно пересматривать её целиком.</p>
+  </div>
+  <ol>
+    <li>Положите запись на таймлайн и щёлкните её.</li>
+    <li>Откройте <b>Инструменты</b>, <b>Найти хайлайты</b>. Длинный стрим обрабатывается не сразу, но монтировать можно дальше.</li>
+    <li>Просмотрите то, что нашлось. Снимите галочку с лишнего и потяните края под картинкой, если момент начинается поздно или обрывается рано.</li>
+    <li>Включите <b>Вертикально 9:16</b>, если это для телефона.</li>
+    <li>Нажмите <b>Каждому таймлайн</b>, чтобы из каждого момента вышло своё видео, или <b>Друг за другом</b>, чтобы получилось одно.</li>
+  </ol>
+  <p class="note">Поиск идёт по громкости и движению, смысла происходящего программа не понимает. Тихую шутку придётся искать самим.</p>
+  <div class="pic" style="--x: -31%"><img src="/lessons/highlights-ru.webp" width="1360" height="850" loading="lazy" alt="Окно «Найти хайлайты»: насколько оживлённая вся запись, список из шести моментов с картинками и выбранный момент в плеере."></div>
+</section>
+
+<section id="tutorial">
+  <div>
+    <h2>Запись обучающего видео</h2>
+    <p>Ваш экран с вашим голосом. Картинка может приближаться там, где вы щёлкаете, а нажатые клавиши видны зрителям.</p>
+  </div>
+  <ol>
+    <li>Откройте <b>Инструменты</b>, <b>Записать экран</b>.</li>
+    <li>Включите, что нужно: <b>Экран</b>, <b>Веб-камера</b>, <b>Микрофон</b> и <b>Компьютер</b>, это звук программ.</li>
+    <li>В разделе <b>Для обучающего видео</b> включите <b>Зум</b>, <b>Мышь</b> и <b>Клавиши</b>.</li>
+    <li>Нажмите <b>Запись</b> и покажите, что хотели. Под кнопкой написано, какой клавишей остановить.</li>
+    <li>Запись окажется на таймлайне. Щёлкните её, и справа зум, мышь и клавиши ещё можно выключить.</li>
+  </ol>
+  <p class="note">На Mac это пока не работает, а на Linux работает только в X11, не в Wayland.</p>
+  <div class="pic" style="--x: -110%"><img src="/lessons/tutorial-ru.webp" width="1360" height="850" loading="lazy" alt="Справа панель записи: маленькая картинка экрана, кнопка «Запись» и переключатели для зума, мыши и клавиш."></div>
+</section>
+
+<section id="export">
+  <div>
+    <h2>Экспорт</h2>
+    <p>Готовый файл. Без водяных знаков и ограничений, сколько угодно раз.</p>
+  </div>
+  <ol>
+    <li>Нажмите <b>Экспорт</b>, дайте видео имя и выберите папку.</li>
+    <li>Оставьте <b>Качество</b> на <b>Рекомендуется</b>, так видео везде выглядит хорошо. <b>Меньше размер</b> нужен, чтобы отправить его в чат.</li>
+    <li>Вы только резали, без титров, эффектов и другого размера? Тогда выберите <b>Оригинал</b>. Картинка копируется как есть, без потерь и намного быстрее. Если с вашими клипами так нельзя, rustcut скажет почему.</li>
+    <li>Нажмите большую кнопку <b>Экспорт</b>. Когда всё готово, там же можно открыть файл или папку с ним.</li>
+  </ol>
+  <div class="pic" style="--x: -63%"><img src="/lessons/export-ru.webp" width="1360" height="850" loading="lazy" alt="Окно экспорта: имя, папка, формат и качество. Выбран «Оригинал», ниже сказано, что почти все кадры копируются."></div>
+</section>
+</div>
+
+<p class="say">Застряли на каком-то шаге? <a href="https://discord.gg/5M2BxscqTw">Спросите в Discord</a>, и урок мы тоже поправим.</p>
+<p class="credit">Фильмы на картинках: <a href="https://peach.blender.org">Big Buck Bunny</a>, <a href="https://durian.blender.org">Sintel</a> и <a href="https://studio.blender.org/projects/caminandes-2/">Caminandes 2: Gran Dillama</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>.</p>
+</main>
+
+<footer>
+  <nav aria-label="Ссылки">
+    <a href="/ru/features/">Возможности</a>
+    <a href="/ru/guide/" aria-current="page">Уроки</a>
+    <a href="/ru/install/">Установка</a>
+    <a href="/ru/roadmap/">Планы</a>
+    <a href="/ru/safe/">Безопасность</a>
+    <a href="/ru/versions/">Версии</a>
+    <a href="/ru/help/">Помочь</a>
+    <a href="https://github.com/rustcut/rustcut">Код</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+    <p>rustcut написан на Rust, лицензия <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Ваши видео принадлежат вам. Автор краба Ферриса <a href="https://rustacean.net">Karen Rustad Tölva</a>, ножницы наши.</p>
+</footer>
+</body>
+</html>

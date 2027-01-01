@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap rustcut: yang sudah bisa, yang dibuat, yang menyusul</title>
+<meta name="description" content="174 dari 271 hal sudah selesai. Apa yang sudah bisa, apa yang sedang dibuat, apa yang menyusul, dan apa yang tidak akan pernah kami lakukan.">
+<link rel="canonical" href="https://rustcut.github.io/id/roadmap/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/roadmap/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/roadmap/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/roadmap/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/roadmap/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/roadmap/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/roadmap/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/roadmap/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/roadmap/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/roadmap/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/roadmap/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/roadmap/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/roadmap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Arah rustcut ke depan">
+<meta property="og:description" content="174 dari 271 hal sudah selesai. Apa yang sudah bisa, apa yang sedang dibuat, apa yang menyusul, dan apa yang tidak akan pernah kami lakukan.">
+<meta property="og:url" content="https://rustcut.github.io/id/roadmap/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kepiting rustcut dengan lengan gunting, di samping jendela programnya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/id/" aria-label="rustcut, ke unduhan"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Halaman">
+    <a href="/id/features/">Fitur</a>
+    <a href="/id/guide/">Panduan</a>
+    <a href="/id/install/">Pasang</a>
+    <a href="/id/roadmap/" aria-current="page">Roadmap</a>
+    <a href="/id/safe/">Aman?</a>
+    <a href="/id/versions/">Versi</a>
+    <a href="/id/help/">Bantu kami</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="Bahasa: Bahasa Indonesia">Bahasa Indonesia</summary>
+    <nav aria-label="Bahasa">
+      <a href="/roadmap/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/roadmap/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/roadmap/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/roadmap/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/roadmap/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/roadmap/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/roadmap/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/roadmap/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia" aria-current="true">Bahasa Indonesia</a>
+      <a href="/de/roadmap/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/roadmap/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/roadmap/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>Roadmap</h1>
+<p>Versi 1.0 adalah daftar berisi 271 hal. Versi itu keluar kalau semuanya sudah selesai, tanpa tanggal pasti.</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, 174fr) minmax(min-content, 75fr) minmax(min-content, 22fr)">
+  <div class="clip"><b>174</b><small>selesai</small></div>
+  <div class="clip"><b>75</b><small>dimulai</small></div>
+  <div class="clip"><b>22</b><small>belum</small></div>
+</figure>
+<p class="count">Dihitung pada 1 Januari 2027. “Selesai” artinya sudah dibuat dan dites. Kalau belum ada yang mencobanya di perangkat atau rekaman asli, statusnya baru “dimulai”.</p>
+
+<div class="asks">
+<section>
+  <h2>Sudah bisa</h2>
+  <ul>
+    <li><b>Memotong.</b> Track sebanyak yang kamu mau, trim dengan atau tanpa menggeser sisanya, snap, marker, urungkan untuk semuanya</li>
+    <li><b>Edits.</b> Satu klik untuk zoom, guncangan, kilat, dan kecepatan mengikuti beat lagu kamu, dan semua isinya bisa diubah</li>
+    <li><b>Rekaman panjang.</b> Momen paling seru dari sebuah stream ditemukan dan dijadikan klip pendek</li>
+    <li><b>Gerakan.</b> Keyframe dengan kurva, animasi siap pakai, speed ramp, motion blur</li>
+    <li><b>Gambar.</b> Mask, mode blend, blur, cahaya, partikel, bentuk, coretan, 56 transisi, filter, dan LUT. Klik sebuah objek untuk memisahkannya</li>
+    <li><b>Suara.</b> Mixer, equalizer, kompresor, penghilang noise, loudness untuk YouTube dan lainnya, menyelaraskan rekaman lewat suaranya, dan plugin VST2, VST3, serta CLAP milikmu. Lagu bisa dipecah jadi vokal, drum, bass, dan sisanya</li>
+    <li><b>Memotong lewat teks.</b> Hapus kata, dan video terpotong di situ. Seret kalimat ke tempat lain, dan videonya ikut. Kata pengisi, jeda, dan kata kasar ditemukan otomatis</li>
+    <li><b>Teks.</b> Setiap kata dengan gayanya sendiri, melengkung atau berkolom, dengan balon dan stabilo di belakangnya, huruf yang memantul, dan kredit bergulir</li>
+    <li><b>Caption sekali klik,</b> dengan kata yang diucapkan menyala, serta impor dan ekspor file SRT, VTT, dan ASS</li>
+    <li><b>Template,</b> dan video lebar dijadikan vertikal dengan orangnya tetap terlihat</li>
+    <li><b>Suara dari komputer</b> kamu membacakan teks dan caption</li>
+    <li><b>Paket dari orang lain:</b> efek, stiker, suara, dan lainnya yang dibagikan gratis, masing-masing dengan pembuat dan lisensinya</li>
+    <li><b>Ekspor</b> ke H.264, HEVC, AV1, dan ProRes, 4K juga, tanpa batasan. Atau sebagai timeline untuk Premiere Pro, DaVinci Resolve, dan Final Cut Pro</li>
+    <li><b>Sebelas bahasa,</b> sembilan di antaranya sejauh ini diterjemahkan oleh mesin</li>
+    <li><b>Kerjaan kamu aman.</b> Kapan pun rustcut dimatikan paksa, yang hilang paling banyak 30 detik</li>
+  </ul>
+</section>
+<section>
+  <h2>Sedang dibuat</h2>
+  <ul>
+    <li>Saat ini tidak ada yang besar. Beta terakhir membawa banyak hal, dan 0.5.0 akan berisi temuan para penguji</li>
+  </ul>
+</section>
+<section>
+  <h2>Bisa, tapi ada kurangnya</h2>
+  <ul>
+    <li>Plugin suara: baru sedikit plugin asli yang dicoba di Windows, dan belum ada yang asli 32 bit</li>
+    <li>Beberapa kamera: dicoba dengan rekaman buatan kami sendiri, bukan rekaman asli</li>
+    <li>Green screen: pinggiran rambut agak hilang</li>
+    <li>Memilih objek: pelacakannya butuh sekitar satu detik per frame, jadi klip panjang makan waktu</li>
+    <li>3D: teks, foto, dan video, tapi belum bisa model dari program lain</li>
+    <li>Rekam layar: tidak di Mac, dan tidak di Wayland</li>
+    <li>Memecah lagu: unduhan 1,8 GB, dan lambat tanpa kartu grafis</li>
+    <li>Cari highlight: belum dicoba dengan stream asli</li>
+    <li>Windows, Linux, dan Mac: baru dicoba di sedikit komputer asli, dan tidak ada versi untuk Mac Intel</li>
+  </ul>
+</section>
+<section>
+  <h2>Menyusul nanti</h2>
+  <ul>
+    <li>Mengisolasi ffmpeg, supaya video yang dibuat untuk merusak tidak bisa menyentuh file kamu</li>
+    <li>Proyek dari CapCut, sejauh formatnya memungkinkan</li>
+    <li>Menghapus objek dari gambar, serta memperbesar dan membersihkan rekaman lama</li>
+    <li>Installer yang tidak memicu peringatan Windows</li>
+    <li>Setelah 1.0: HDR dan 10 bit sungguhan, RAW kamera, proyek dari Premiere dan Resolve, edit bareng secara langsung, remote di HP</li>
+  </ul>
+</section>
+<section>
+  <h2>Tidak akan ada</h2>
+  <ul>
+    <li>Versi berbayar, watermark paksaan, batas ekspor, atau akun yang wajib dibuat</li>
+    <li>Mengunggah rekaman kamu ke mana pun tanpa kamu minta</li>
+    <li>Codec video buatan sendiri. ffmpeg sudah melakukannya dengan baik</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">Ada yang kurang? <a href="https://github.com/rustcut/rustcut/issues/new/choose">Ceritakan apa yang mau kamu buat</a>. Itu lebih membantu daripada sekadar nama fitur.</p>
+<p class="credit">Semua 271 hal, masing-masing dengan apa yang masih kurang, ada di <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">daftar lengkap</a>.</p>
+</main>
+
+<footer>
+  <nav aria-label="Tautan">
+    <a href="/id/features/">Fitur</a>
+    <a href="/id/guide/">Panduan</a>
+    <a href="/id/install/">Pasang</a>
+    <a href="/id/roadmap/" aria-current="page">Roadmap</a>
+    <a href="/id/safe/">Aman?</a>
+    <a href="/id/versions/">Versi</a>
+    <a href="/id/help/">Bantu kami</a>
+    <a href="https://github.com/rustcut/rustcut">Kode</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">Halaman ini diterjemahkan oleh mesin. Kalau ada yang terdengar aneh, <a href="https://github.com/rustcut/rustcut/issues/new/choose">kasih tahu kami cara kamu mengatakannya</a>.</p>
+    <p>rustcut ditulis dengan Rust dan berlisensi <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Video kamu milik kamu. Kepiting Ferris karya <a href="https://rustacean.net">Karen Rustad Tölva</a>, guntingnya dari kami.</p>
+</footer>
+</body>
+</html>

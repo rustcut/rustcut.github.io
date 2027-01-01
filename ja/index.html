@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rustcut：透かしなしの無料動画編集ソフト</title>
+<meta name="description" content="登録も透かしも有料版もない無料の動画編集ソフト。自動字幕、ビートに合わせた編集、エフェクトやタイトル。CapCutの代わりに。">
+<link rel="canonical" href="https://rustcut.github.io/ja/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="rustcut、無料の動画編集ソフト">
+<meta property="og:description" content="登録も透かしも有料版もない無料の動画編集ソフト。自動字幕、ビートに合わせた編集、エフェクトやタイトル。CapCutの代わりに。">
+<meta property="og:url" content="https://rustcut.github.io/ja/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="はさみの腕を持つrustcutのカニと、ソフトのウィンドウ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<meta name="google-site-verification" content="T469E9Zhp_jnzR9dJrVTADZ19QfN8G3EckPGUh-kzLI">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "rustcut", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Video editor", "operatingSystem": "Windows, Linux, macOS", "url": "https://rustcut.github.io/", "image": "https://rustcut.github.io/social.jpg", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": "https://github.com/rustcut/rustcut"}
+</script>
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/ja/" aria-label="rustcut、ダウンロードへ"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="ページ">
+    <a href="/ja/features/">機能</a>
+    <a href="/ja/guide/">使い方</a>
+    <a href="/ja/install/">導入</a>
+    <a href="/ja/roadmap/">予定</a>
+    <a href="/ja/safe/">安全性</a>
+    <a href="/ja/versions/">履歴</a>
+    <a href="/ja/help/">手伝う</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="言語: 日本語">日本語</summary>
+    <nav aria-label="言語">
+      <a href="/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます" aria-current="true">日本語</a>
+      <a href="/pl/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>rustcutは無料の動画編集ソフトです</h1>
+<p>アカウント登録なし、透かしなし、書き出しボタンに「Pro」の文字もありません。まだベータ版です。</p>
+
+<div class="tape">
+<div class="track" data-about="バージョン{version}、{mb} MB、{date}" data-size="{mb} MB"
+  data-later="このシステム向けの最新版はまだ準備中です。数分お待ちください。一つ前の版はGitHubにあります。"
+  data-copied="コピーしました。自分宛てのチャットに貼り付けてください。" data-type="パソコンでrustcut.github.ioと入力してください。">
+  <button class="clip" id="phone" hidden>
+    <span class="name">rustcut.github.io</span>
+    <b>パソコンにリンクを送る</b>
+    <small aria-live="polite">rustcutはスマホやタブレットでは動きません。</small>
+  </button>
+  <div class="clip" id="intel" hidden>
+    <span class="name">Intel Mac</span>
+    <b>Intel Macには未対応です</b>
+    <small>Mac版にはAppleチップ（M1以降）が必要です。</small>
+  </div>
+  <a class="clip" id="windows" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">windows-setup.exe</span><span class="short">setup.exe</span></span>
+    <b><span class="long">Windows版をダウンロード</span><span class="short">Windows</span></b>
+    <small><span class="long">最新版はGitHubにあります</span><span class="short">GitHubへ</span></small>
+  </a>
+  <a class="clip" id="linux" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">linux.tar.gz</span><span class="short">linux.tar.gz</span></span>
+    <b><span class="long">Linux版をダウンロード</span><span class="short">Linux</span></b>
+    <small><span class="long">最新版はGitHubにあります</span><span class="short">GitHubへ</span></small>
+  </a>
+  <a class="clip" id="mac" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">macos.dmg</span><span class="short">macos.dmg</span></span>
+    <b><span class="long">Mac版をダウンロード</span><span class="short">Mac</span></b>
+    <small><span class="long">最新版はGitHubにあります</span><span class="short">GitHubへ</span></small>
+  </a>
+</div>
+
+<div class="lane">
+  <p data-for="none">Windows 10と11、パソコン版のLinux、Appleチップ搭載のMacに対応しています。お使いのパソコンに合うものを選んでください。</p>
+  <p data-for="windows" hidden>Windows 10と11向けです。</p>
+  <p data-for="linux" hidden>パソコン版のUbuntu 20.04、Debian 10、Fedora 29と、それより新しいすべての版向けです。</p>
+  <p data-for="mac" hidden>Appleチップ（M1以降）とmacOS 11以降のMac向けです。お使いのチップは、Appleメニューの「このMacについて」で確認できます。</p>
+  <p data-for="intel" hidden>このMacはIntelチップです。ほかのパソコンをお持ちなら、そのためのファイルもここにあります。</p>
+  <p data-for="phone" hidden>パソコンでリンクを開いてください。合うファイルが待っています。</p>
+  <svg class="crab" viewBox="0 0 512 512" aria-hidden="true">
+    <image href="/crab.svg" width="512" height="512"/>
+    <g transform="translate(256 256) scale(.415) translate(-593 -190)">
+      <path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#a8a29b"/>
+      <g transform="translate(1186 0) scale(-1 1)"><path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#eeeae4"/></g>
+      <circle cx="593" cy="-42" r="30" fill="#1b1b1b"/>
+    </g>
+  </svg>
+</div>
+</div>
+
+<section class="steps" id="steps-windows" tabindex="-1" aria-labelledby="next-windows">
+  <h2 id="next-windows">次の手順（Windows）</h2>
+  <p class="github">GitHubのページで、末尾がwindows-setup.exeのファイルを選んでください。</p>
+  <ol>
+    <li>ファイルを実行します。発行元が不明だとWindowsが警告することがあります。「詳細情報」、続けて「実行」をクリックしてください。</li>
+    <li>フォルダーを選ぶか、そのままにします。管理者権限は要りません。</li>
+  </ol>
+  <p>警告が出るのは、署名用の証明書には毎年お金がかかり、rustcutには収入がないためです。<a href="/ja/safe/">安全ですか？</a></p>
+</section>
+<section class="steps" id="steps-linux" tabindex="-1" aria-labelledby="next-linux">
+  <h2 id="next-linux">次の手順（Linux）</h2>
+  <p class="github">GitHubのページで、末尾がlinux.tar.gzのファイルを選んでください。</p>
+  <ol>
+    <li>ファイルを展開します。</li>
+    <li>フォルダー内の「rustcut」を起動します。</li>
+  </ol>
+  <p>Ubuntu、Debian、Mintなら、代わりに<a href="https://github.com/rustcut/rustcut/releases/latest">GitHubの.deb</a>も使えます。こちらは自動では更新されません。</p>
+  <p>グラフィックボードのドライバー以外に、インストールするものはありません。<a href="/ja/safe/">安全ですか？</a></p>
+</section>
+<section class="steps" id="steps-mac" tabindex="-1" aria-labelledby="next-mac">
+  <h2 id="next-mac">次の手順（お使いのMac）</h2>
+  <p class="github">GitHubのページで、末尾がmacos.dmgのファイルを選んでください。</p>
+  <ol>
+    <li>ファイルを開き、rustcutを「アプリケーション」にドラッグします。</li>
+    <li>起動します。macOSが、確認できなかったと表示します。「ゴミ箱に入れる」ではなく「完了」をクリックしてください。</li>
+    <li>Appleメニューから「システム設定」、「プライバシーとセキュリティ」を開きます。「セキュリティ」まで下にスクロールし、「このまま開く」をクリックします。このボタンが表示されるのは約1時間です。</li>
+    <li>「このまま開く」とパスワードで確定します。必要なのは一度だけです。</li>
+  </ol>
+  <p>rustcutは有料のApple証明書で署名されていないため、macOSが起動を止めます。<a href="/ja/safe/">安全ですか？</a></p>
+  <p>Mac版はできたばかりで、今のところGitHubのマシンでしか試していません。お使いのMacでどうだったか、<a href="https://discord.gg/5M2BxscqTw">教えてください</a>。</p>
+</section>
+<script src="/site.js"></script>
+
+<figure>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="/still.webp">
+    <img src="/moving.webp" width="1200" height="750" alt="rustcutのウィンドウ。砂漠の映像が白黒になり、次に古い写真風、そして暖かい色になります。タイトルが打ち込まれて金色に変わり、砂の上に立って影を落とします。">
+  </picture>
+  <figcaption>
+    <span>rustcutで一発録りしたものです。映画は<a href="https://durian.blender.org">Sintel</a>、© Blender Foundation、<a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>。</span>
+    <button type="button" hidden data-stop="停止" data-play="再生"></button>
+  </figcaption>
+</figure>
+
+<div class="what">
+  <div>
+    <h2>できること</h2>
+    <p>クリップを切って、タイトル、エフェクト、色、音楽を加え、動画を書き出します。字幕もrustcutがお使いのパソコン上で作ります。動く顔にぼかしをかけ続けたり、曲のビートを見つけたりもできます。</p>
+    <p>動画編集が初めてなら、<a href="/ja/guide/">8つの短いレッスン</a>で、最初のクリップから完成ファイルまで進めます。</p>
+  </div>
+  <div>
+    <h2><img src="/cry.png" width="128" height="128" alt="">まだできないこと</h2>
+    <p>HDR、映像用プラグイン、Intel Macにはまだ対応していません。詳しい一覧は<a href="/ja/roadmap/">ロードマップ</a>にあります。</p>
+    <p>把握しているバグもありますが、ほかのバグはあなたが見つけることになるでしょう。プロジェクトは自動保存されますが、明日が締め切りの動画で試すのはやめてください。</p>
+  </div>
+</div>
+
+<p class="say">何か壊れた、あるいはボタンを5分探しても見つからない。そんなときは<a href="https://discord.gg/5M2BxscqTw">Discordで教えてください</a>。<img src="/love.png" width="128" height="128" alt=""></p>
+</main>
+
+<footer>
+  <nav aria-label="リンク">
+    <a href="/ja/features/">機能</a>
+    <a href="/ja/guide/">使い方</a>
+    <a href="/ja/install/">導入</a>
+    <a href="/ja/roadmap/">予定</a>
+    <a href="/ja/safe/">安全性</a>
+    <a href="/ja/versions/">履歴</a>
+    <a href="/ja/help/">手伝う</a>
+    <a href="https://github.com/rustcut/rustcut">コード</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">このページは機械翻訳です。不自然なところがあれば、<a href="https://github.com/rustcut/rustcut/issues/new/choose">どう言えばよいか教えてください</a>。</p>
+    <p>rustcutはRustで書かれ、<a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>で公開されています。動画はあなたのものです。カニのFerrisは<a href="https://rustacean.net">Karen Rustad Tölva</a>の作品、はさみは私たちが足しました。</p>
+</footer>
+</body>
+</html>

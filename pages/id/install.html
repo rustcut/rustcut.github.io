@@ -1,0 +1,94 @@
+title: Cara pasang rustcut di Windows, Linux, Mac, dan langkah awal
+short: Memasang rustcut
+about: Ekstrak, jalankan, apa yang diklik saat komputer memperingatkan, update, proxy, dan cara menghapusnya.
+
+<h1>Pasang dan mulai</h1>
+<p><a href="/id/">Ambil filenya</a> dulu kalau belum punya.</p>
+
+<div class="systems">
+<details open id="on-windows">
+  <summary><h2>Windows 10 dan 11</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>Jalankan windows-setup.exe. Windows mungkin memperingatkan soal penerbit tidak dikenal: klik “Info selengkapnya”, lalu “Tetap jalankan”. <a href="/id/safe/">Kenapa muncul peringatan</a>.</li>
+    <li>Pilih folder. rustcut dipasang hanya untuk kamu dan tidak perlu administrator. Jangan di Program Files, karena rustcut harus boleh menulis di folder itu saat memperbarui dirinya.</li>
+  </ol>
+  <p>Tanpa instalasi: ambil file zip dari <a href="https://github.com/rustcut/rustcut/releases/latest">GitHub</a>, ekstrak ke folder tersendiri, lalu jalankan rustcut.exe.</p>
+  </div><div>
+  <h3>Menghapusnya lagi</h3>
+  <p>Pengaturan, Aplikasi, rustcut, Hapus instalan. Kamu akan ditanya apakah dua folder ini ikut dihapus. Kalau pakai zip, hapus foldernya, lalu ketik kedua nama ini di bilah alamat Explorer:</p>
+  <dl>
+    <dt>%APPDATA%\rustcut</dt><dd>Pengaturan, draf, dan sepuluh versi terakhir setiap proyek. Cek isinya sebelum dihapus.</dd>
+    <dt>%LOCALAPPDATA%\rustcut</dt><dd>Cache, serta model untuk caption dan latar belakang.</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-linux">
+  <summary><h2>Linux</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>Sistem kamu butuh glibc 2.28 atau lebih baru. Itu berarti Ubuntu 20.04, Debian 10, Fedora 29, dan semua yang sesudahnya.</li>
+    <li>Ekstrak file ke folder milik kamu sendiri, supaya update bisa masuk.</li>
+    <li>Jalankan “rustcut” di dalamnya.</li>
+  </ol>
+  <h3>Driver kartu grafis</h3>
+  <p>Cuma ini yang harus kamu sediakan. rustcut menggambar dengan Vulkan, dan dengan OpenGL kalau Vulkan tidak ada. Kalau muncul pesan bahwa tidak ada driver grafis yang bisa dipakai, pasang driver untuk kartu kamu. Ekspor mencoba kartu grafis dulu. Kalau kartu grafisnya tidak sanggup, prosesor yang mengerjakan, hanya lebih lambat.</p>
+  <p>Rekam layar belum bisa di Wayland. Untuk itu, masuk dengan sesi X11.</p>
+  </div><div>
+  <h3>Menghapusnya lagi</h3>
+  <p>Hapus foldernya, dan tiga ini:</p>
+  <dl>
+    <dt>~/.config/rustcut</dt><dd>Pengaturan, draf, dan sepuluh versi terakhir setiap proyek. Cek isinya sebelum dihapus.</dd>
+    <dt>~/.cache/rustcut</dt><dd>Cache.</dd>
+    <dt>~/.local/share/rustcut</dt><dd>Model untuk caption dan latar belakang.</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-mac">
+  <summary><h2>Mac dengan M1 atau lebih baru</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>Kamu butuh macOS 11 ke atas. Buka macos.dmg dan seret rustcut ke Aplikasi.</li>
+    <li>Jalankan. macOS bilang tidak bisa memeriksanya. Klik “Selesai”, jangan “Pindahkan ke Tong Sampah”.</li>
+    <li>Buka menu Apple, Pengaturan Sistem, Privasi &amp; Keamanan. Gulir ke bawah sampai bagian Keamanan lalu klik “Tetap Buka”. Tombol itu ada selama kira-kira satu jam.</li>
+    <li>Konfirmasi dengan “Tetap Buka” dan kata sandi kamu. Cukup sekali, setelah update langsung jalan tanpa itu.</li>
+  </ol>
+  <p>Versi Mac masih baru dan sejauh ini baru dicoba di mesin milik GitHub. <a href="https://discord.gg/5M2BxscqTw">Kabari kami</a> bagaimana jalannya di Mac kamu. Versi ini belum bisa merekam layar atau webcam, dan tidak ada versi untuk Mac Intel.</p>
+  </div><div>
+  <h3>Menghapusnya lagi</h3>
+  <p>Seret rustcut dari Aplikasi ke Tong Sampah, beserta dua folder ini:</p>
+  <dl>
+    <dt>~/Library/Application Support/rustcut</dt><dd>Pengaturan, draf, sepuluh versi terakhir setiap proyek, dan modelnya. Cek isinya sebelum dihapus.</dd>
+    <dt>~/Library/Caches/rustcut</dt><dd>Cache.</dd>
+  </dl>
+  </div></div>
+</details>
+</div>
+<script src="/site.js"></script>
+
+<div class="first">
+  <h2>Menit-menit pertama</h2>
+  <picture><img src="/tutorial-en.webp" width="1400" height="860" loading="lazy" alt="{{tutorial}}"></picture>
+  <div>
+    <p><b>Belum pernah edit video?</b> Saat pertama kali dibuka, rustcut menawarkan tutorial. Kamu sendiri yang mengedit film pendek, dengan tombol-tombol asli, sekitar sepuluh menit. Bisa berhenti kapan saja dan lanjut nanti. Tutorialnya bisa dibuka lagi di Bantuan, Tutorial. Kalau lebih suka membaca, ada <a href="/id/guide/">delapan pelajaran singkat</a>.</p>
+    <p><b>Sudah biasa mengedit?</b> Seret file dari folder ke jendela rustcut. Proyeknya tersimpan sendiri. Di Pengaturan, Shortcut kamu bisa pakai tombol pintas ala Premiere, Resolve, Final Cut, After Effects, Vegas, atau CapCut. Ctrl+P mencari semua yang lain.</p>
+    <p><b>Mentok?</b> Tanya <a href="https://discord.gg/5M2BxscqTw">di Discord</a>. Kalau sudah lima menit kamu mencari satu tombol, itu salah kami dan kami ingin tahu.</p>
+  </div>
+</div>
+
+<div class="asks">
+<section id="updates">
+  <h2>Update versi</h2>
+  <div>
+    <p>rustcut memberi tahu kalau ada versi baru dan bertanya dulu. Kalau kamu setuju, filenya diunduh, tanda tangan kami diperiksa, lalu dipasang saat program ditutup. Seberapa sering ia mengecek, dan versi mana yang ditawarkan, bisa diatur di Pengaturan, Update dan internet.</p>
+  </div>
+</section>
+<section id="proxy">
+  <h2>GitHub lambat atau diblokir di tempatmu?</h2>
+  <div>
+    <p>Pengaturan, Update dan internet, Proxy untuk unduhan. Alamatnya seperti ini:</p>
+    <pre><code>socks5://127.0.0.1:1080</code></pre>
+    <p>http:// juga bisa. rustcut lalu memakainya untuk update, model, dan Freesound. Kalau kolomnya kosong, yang dipakai pengaturan sistem kamu. Unduhan paling pertama dilakukan browser, jadi proxy-nya harus diatur di sana.</p>
+  </div>
+</section>
+</div>

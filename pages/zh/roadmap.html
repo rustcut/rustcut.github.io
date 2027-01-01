@@ -1,0 +1,51 @@
+title: rustcut 路线图：能用的、在做的、以后的
+short: rustcut 的方向
+about: {{all}} 项中已完成 {{done}} 项。现在能用什么、正在做什么、以后做什么，以及什么绝不会做。
+
+<h1>路线图</h1>
+<p>1.0 版是一张有 {{all}} 项的清单。全部完成就发布，没有定日期。</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, {{done}}fr) minmax(min-content, {{begun}}fr) minmax(min-content, {{open}}fr)">
+  <div class="clip"><b>{{done}}</b><small>已完成</small></div>
+  <div class="clip"><b>{{begun}}</b><small>已动工</small></div>
+  <div class="clip"><b>{{open}}</b><small>未开始</small></div>
+</figure>
+<p class="count">统计于 {{counted}}。“已完成”指做好并测试过。还没有人在真实硬件或真实素材上试过的，只算已动工。</p>
+
+<div class="asks">
+<section>
+  <h2>能用的</h2>
+  <ul>
+{{works}}
+  </ul>
+</section>
+<section>
+  <h2>正在做</h2>
+  <ul>
+{{building}}
+  </ul>
+</section>
+<section>
+  <h2>能用，但有缺口</h2>
+  <ul>
+{{gaps}}
+  </ul>
+</section>
+<section>
+  <h2>以后再做</h2>
+  <ul>
+{{later}}
+  </ul>
+</section>
+<section>
+  <h2>不会做</h2>
+  <ul>
+    <li>付费版、强制水印、导出限制，或者必须注册的账号</li>
+    <li>没经你要求就把素材上传到任何地方</li>
+    <li>自己造视频编解码器。ffmpeg 已经做得很好</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">缺了什么？<a href="https://github.com/rustcut/rustcut/issues/new/choose">告诉我们你当时想做出什么</a>。这比只说一个功能名字更有用。</p>
+<p class="credit">全部 {{all}} 项，以及每项还缺什么，都在<a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">完整清单</a>里。</p>

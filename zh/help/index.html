@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参与 rustcut：写不写代码都行</title>
+<meta name="description" content="试用、说说哪里别扭、帮忙翻译，或者动手做一个功能。">
+<link rel="canonical" href="https://rustcut.github.io/zh/help/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/help/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/help/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/help/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/help/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/help/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/help/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/help/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/help/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/help/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/help/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/help/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/help/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="参与 rustcut">
+<meta property="og:description" content="试用、说说哪里别扭、帮忙翻译，或者动手做一个功能。">
+<meta property="og:url" content="https://rustcut.github.io/zh/help/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="rustcut 的螃蟹吉祥物，两只手臂是剪刀，旁边是软件窗口">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/zh/" aria-label="rustcut，前往下载"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="页面">
+    <a href="/zh/features/">功能</a>
+    <a href="/zh/guide/">教程</a>
+    <a href="/zh/install/">安装</a>
+    <a href="/zh/roadmap/">路线图</a>
+    <a href="/zh/safe/">安全吗</a>
+    <a href="/zh/versions/">版本</a>
+    <a href="/zh/help/" aria-current="page">参与</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="语言: 简体中文">简体中文</summary>
+    <nav aria-label="语言">
+      <a href="/help/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/help/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/help/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版" aria-current="true">简体中文</a>
+      <a href="/hi/help/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/help/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/help/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/help/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/help/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/help/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/help/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/help/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>参与进来</h1>
+<p>不会写代码也能帮忙。最有用的事，是剪一个视频，然后告诉我们哪里让你难受。</p>
+
+<div class="asks">
+<section>
+  <h2><img src="/love.png" width="128" height="128" alt="">从没剪过视频？</h2>
+  <div>
+    <p>那我们最需要的就是你，我们已经看不出来的问题，你能看出来。<a href="/zh/">下载 rustcut</a>，做一遍教程，然后<a href="https://discord.gg/5M2BxscqTw">在 Discord 上</a>告诉我们你卡在哪里。</p>
+  </div>
+</section>
+<section>
+  <h2>有东西坏了</h2>
+  <div>
+    <p>在 <a href="https://discord.gg/5M2BxscqTw">Discord</a> 或 <a href="https://github.com/rustcut/rustcut/issues/new/choose">GitHub 上</a>说一声，用什么语言都行。在 rustcut 里打开“设置”中的“检查这台电脑”，会生成一份报告，我们想问的大部分问题它都能回答。附上截图或短录屏也有帮助。</p>
+    <p>如果这个问题可能被人用来害人，请<a href="/zh/safe/#report">只告诉我们</a>。</p>
+  </div>
+</section>
+<section>
+  <h2>试试还没人试过的</h2>
+  <div>
+    <p>我们手头的硬件不多。摄像头、Intel 显卡、真正的 Mac、4 GB 内存的笔记本、你相机或手机拍的素材、两小时的长片：只要你有其中一样，就在上面跑一下 rustcut，告诉我们结果。</p>
+  </div>
+</section>
+<section>
+  <h2>翻译</h2>
+  <div>
+    <p>rustcut 和这个网站有十一种语言，其中九种是机器翻译的。如果里面有你的母语，而某句话读着别扭，<a href="https://github.com/rustcut/rustcut/issues/new/choose">给我们写个更好的说法</a>。软件里的所有文字，每种语言放在一个文件里，任何文本编辑器或 <a href="https://poedit.net">Poedit</a> 都能打开；想增加一种语言，<a href="https://github.com/rustcut/rustcut/blob/main/docs/RECIPES.md">方法在这里</a>。</p>
+  </div>
+</section>
+<section>
+  <h2>写代码</h2>
+  <div>
+    <p><a href="https://github.com/rustcut/rustcut/issues/4">待认领清单</a>里是还没人做的事，花一个晚上到几周不等。留言写上编号，这件事就归你了，不会有人重复做。<a href="https://github.com/rustcut/rustcut/blob/main/CONTRIBUTING.md">构建和测试的方法</a>很短。</p>
+    <p>三条规矩：一个 pull request 只做一件事。欢迎借鉴其他剪辑软件的想法，但不能搬它们的代码。另外，任何东西都不能在没人要求的情况下往外发送数据。</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <nav aria-label="链接">
+    <a href="/zh/features/">功能</a>
+    <a href="/zh/guide/">教程</a>
+    <a href="/zh/install/">安装</a>
+    <a href="/zh/roadmap/">路线图</a>
+    <a href="/zh/safe/">安全吗</a>
+    <a href="/zh/versions/">版本</a>
+    <a href="/zh/help/" aria-current="page">参与</a>
+    <a href="https://github.com/rustcut/rustcut">代码</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">本页由机器翻译，哪里读着别扭，<a href="https://github.com/rustcut/rustcut/issues/new/choose">告诉我们你会怎么说</a>。</p>
+    <p>rustcut 用 Rust 编写，采用 <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a> 许可。你的视频归你所有。螃蟹 Ferris 由 <a href="https://rustacean.net">Karen Rustad Tölva</a> 创作，剪刀是我们加的。</p>
+</footer>
+</body>
+</html>

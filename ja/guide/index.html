@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動画編集のやり方：初心者向けの短い8レッスン</title>
+<meta name="description" content="初めての編集、ビート合わせ、横長動画の縦型化、自動字幕。透かしなしの無料ソフトで、全レッスン画像つき。">
+<link rel="canonical" href="https://rustcut.github.io/ja/guide/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/guide/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/guide/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/guide/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/guide/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/guide/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/guide/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/guide/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/guide/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/guide/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/guide/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/guide/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="初心者のための動画編集のやり方">
+<meta property="og:description" content="初めての編集、ビート合わせ、横長動画の縦型化、自動字幕。透かしなしの無料ソフトで、全レッスン画像つき。">
+<meta property="og:url" content="https://rustcut.github.io/ja/guide/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="はさみの腕を持つrustcutのカニと、ソフトのウィンドウ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/ja/" aria-label="rustcut、ダウンロードへ"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="ページ">
+    <a href="/ja/features/">機能</a>
+    <a href="/ja/guide/" aria-current="page">使い方</a>
+    <a href="/ja/install/">導入</a>
+    <a href="/ja/roadmap/">予定</a>
+    <a href="/ja/safe/">安全性</a>
+    <a href="/ja/versions/">履歴</a>
+    <a href="/ja/help/">手伝う</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="言語: 日本語">日本語</summary>
+    <nav aria-label="言語">
+      <a href="/guide/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/guide/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/guide/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/guide/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/guide/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/guide/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/guide/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/guide/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/guide/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/guide/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます" aria-current="true">日本語</a>
+      <a href="/pl/guide/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>はじめての動画を一歩ずつ</h1>
+<p>何も切ったことがない人のための、短い8つのレッスンです。まず1つ目から始めて、あとは必要なものを読んでください。</p>
+
+<ol class="list">
+  <li><a href="#first">はじめての動画</a></li>
+  <li><a href="#beat">ビートに合わせた編集</a></li>
+  <li><a href="#short">横長の動画からショート動画を作る</a></li>
+  <li><a href="#captions">音声から字幕を作る</a></li>
+  <li><a href="#text">文字で編集する</a></li>
+  <li><a href="#highlights">配信からハイライトを切り抜く</a></li>
+  <li><a href="#tutorial">チュートリアルを録画する</a></li>
+  <li><a href="#export">書き出す</a></li>
+</ol>
+<p class="count">必要なのは、<a href="/ja/install/">パソコンに入れたrustcut</a>と数本の動画です。スマホで撮ったもので十分です。操作はどれもCtrl+Z（MacではCmd+Z）で元に戻せて、プロジェクトは自動で保存されます。</p>
+
+<div class="asks lessons">
+<section id="first">
+  <div>
+    <h2>はじめての動画</h2>
+    <p>クリップをいくつか並べ、タイトルと音楽をつけて、人に送れるファイルにします。</p>
+  </div>
+  <ol>
+    <li>フォルダーから動画をウィンドウにドラッグします。動画は<b>メディア</b>タブに入ります。</li>
+    <li>それを下のタイムラインへ、順に後ろへつなげてドラッグします。並んだ順に再生されます。</li>
+    <li>退屈な部分を切り取ります。その始まりをクリックして<b>分割</b>を押し、終わりでも同じようにします。間の部分をクリックしてDeleteキーを押します。残りは自動で詰まります。</li>
+    <li><b>テキスト</b>を開いてスタイルをクリックし、プレーヤーで文字をダブルクリックして書き換えます。</li>
+    <li>曲もウィンドウに入れて、動画の下にドラッグします。</li>
+    <li>右上の<b>書き出し</b>を押し、開いた画面でもう一度<b>書き出し</b>を押します。</li>
+  </ol>
+  <div class="pic" style="--x: -51%"><img src="/lessons/first-ja.webp" width="1360" height="850" alt="rustcutのウィンドウ。左にファイル、プレーヤーにはリャマとPatagoniaというタイトル、タイムラインには3つのクリップと1曲があります。"></div>
+</section>
+
+<section id="beat">
+  <div>
+    <h2>ビートに合わせた編集</h2>
+    <p>曲のビートに合わせて、映像がズームしたり、揺れたり、光ったりします。</p>
+  </div>
+  <ol>
+    <li>クリップをタイムラインに置き、その下に曲を置きます。</li>
+    <li>左の<b>エディット</b>を開き、<b>検出する</b>を押します。rustcutが曲を聞き取って、ビートに印をつけます。</li>
+    <li>クリップを選択します。Ctrl+Aで全部選べます。</li>
+    <li>エディットを1つクリックします。たとえば<b>ビートズーム</b>です。ほかのエディットにマウスを乗せると、先に自分のクリップで確認できます。</li>
+    <li>激しすぎる場合は、<b>強さ</b>を下げるか、<b>間隔</b>の行で<b>2拍</b>か<b>4拍</b>を選びます。</li>
+  </ol>
+  <div class="pic" style="--x: 0%"><img src="/lessons/beat-ja.webp" width="1360" height="850" loading="lazy" alt="左にエディットタブとそのカード。プレーヤーには大きなウサギ、タイムラインには4つのクリップと、ビートごとに印がついた曲があります。"></div>
+</section>
+
+<section id="short">
+  <div>
+    <h2>横長の動画からショート動画を作る</h2>
+    <p>TikTok、リール、ショート向けの縦型にします。主役はずっと画面の中です。</p>
+  </div>
+  <ol>
+    <li>横長の動画をタイムラインに置いてクリックします。</li>
+    <li>右側の<b>トラッキング</b>を開き、<b>物を追跡</b>を押します。</li>
+    <li>プレーヤーで、人物など画面に残したいものを枠で囲みます。rustcutがクリップの中で追いかけます。</li>
+    <li><b>縦型にする</b>を押します。プロジェクト全体が9:16になり、映像も対象に合わせて動きます。</li>
+    <li>追いかけるものがないクリップは、<b>ビデオ</b>タブで<b>フィル</b>を選びます。</li>
+  </ol>
+  <div class="pic" style="--x: -86%"><img src="/lessons/short-ja.webp" width="1360" height="850" loading="lazy" alt="プレーヤーに縦型の動画があり、ウサギが緑の枠で囲まれています。右側はトラッキングタブです。"></div>
+</section>
+
+<section id="captions">
+  <div>
+    <h2>音声から字幕を作る</h2>
+    <p>rustcutが話している内容を書き起こして、映像の下に表示します。聞き取りはお使いのパソコン上で行い、何もアップロードしません。</p>
+  </div>
+  <ol>
+    <li><b>テキスト</b>、<b>字幕</b>の順に開き、<b>音声から</b>を押します。</li>
+    <li>初回は416 MBまたは574 MBのファイルが必要です。ダウンロードのボタンを押したときに、一度だけ取得します。</li>
+    <li>一度に表示する量と、<b>読まれている単語</b>を光らせるかを選びます。そして<b>字幕を作成</b>を押します。</li>
+    <li>左の一覧に目を通して、聞き間違いを直します。名前はたいてい間違っています。</li>
+    <li><b>スタイル</b>を押すと、右のパネルですべての字幕のフォント、色、位置をまとめて変えられます。</li>
+  </ol>
+  <div class="pic" style="--x: -51%"><img src="/lessons/captions-ja.webp" width="1360" height="850" loading="lazy" alt="左に字幕の一覧。プレーヤーでは二人がたき火のそばに座り、下に字幕が出ています。"></div>
+</section>
+
+<section id="text">
+  <div>
+    <h2>文字で編集する</h2>
+    <p>講演、インタビュー、ポッドキャスト向けです。言葉を消すと、動画もそこがカットされます。</p>
+  </div>
+  <ol>
+    <li>録画をタイムラインに置き、上部の<b>素材選び</b>ページを開きます。</li>
+    <li><b>文字起こし</b>パネルで<b>音声を認識</b>を押します。しばらくすると、話した内容がすべて文章になって並びます。</li>
+    <li>普通の文章のように言葉を選んでDeleteキーを押します。動画からもその部分が消え、ギャップは詰まります。</li>
+    <li>文を別の場所にドラッグすると、その部分の動画も一緒に移動します。</li>
+    <li><b>整える</b>は、フィラー、長い間、二度言った文を見つけます。何を消すかは自分で決めます。</li>
+  </ol>
+  <div class="pic" style="--x: 0%"><img src="/lessons/text-ja.webp" width="1360" height="850" loading="lazy" alt="左に映画のせりふが文章で表示され、一文が選択されています。右はそれに対応する映像です。"></div>
+</section>
+
+<section id="highlights">
+  <div>
+    <h2>配信からハイライトを切り抜く</h2>
+    <p>長い録画の盛り上がった場面を短いクリップにします。全部を見直す必要はありません。</p>
+  </div>
+  <ol>
+    <li>録画をタイムラインに置いてクリックします。</li>
+    <li><b>ツール</b>の<b>ハイライトを探す</b>を開きます。長い配信は時間がかかりますが、その間も編集を続けられます。</li>
+    <li>一覧を順に再生して確認します。気に入らないものはチェックを外し、始まりが遅すぎたり終わりが早すぎたりするときは、映像の下で両端を引っ張って調整します。</li>
+    <li>スマホ向けなら、<b>縦型 9:16</b>をオンにします。</li>
+    <li>場面ごとに別々の動画にするなら<b>個別タイムライン</b>、1本にまとめるなら<b>順に並べる</b>を押します。</li>
+  </ol>
+  <p class="note">判断の基準は音の大きさと動きで、何が起きているかは理解していません。小声の冗談は自分で探してください。</p>
+  <div class="pic" style="--x: -31%"><img src="/lessons/highlights-ja.webp" width="1360" height="850" loading="lazy" alt="「ハイライトを探す」の画面。録画全体の盛り上がり具合、画像つきの6つの場面の一覧、選んだ場面のプレーヤーがあります。"></div>
+</section>
+
+<section id="tutorial">
+  <div>
+    <h2>チュートリアルを録画する</h2>
+    <p>画面と自分の声を録ります。クリックした場所を拡大したり、押したキーを表示したりできます。</p>
+  </div>
+  <ol>
+    <li><b>ツール</b>の<b>画面を録画</b>を開きます。</li>
+    <li>必要なものをオンにします。<b>画面</b>、<b>ウェブカメラ</b>、<b>マイク</b>、アプリの音を録るなら<b>パソコン</b>です。</li>
+    <li><b>チュートリアル向け</b>の下で、<b>ズーム</b>、<b>マウス</b>、<b>キー</b>をオンにします。</li>
+    <li><b>録音</b>を押して、見せたい操作をします。停止するキーはボタンの下に書いてあります。</li>
+    <li>録画はタイムラインに置かれます。クリックすると、右側でズーム、マウス、キーをあとからオフにできます。</li>
+  </ol>
+  <p class="note">Macではまだ使えません。LinuxではX11のみ対応で、Waylandでは使えません。</p>
+  <div class="pic" style="--x: -110%"><img src="/lessons/tutorial-ja.webp" width="1360" height="850" loading="lazy" alt="右側の録音パネル。画面の小さなプレビュー、録音ボタン、ズーム、マウス、キーのスイッチがあります。"></div>
+</section>
+
+<section id="export">
+  <div>
+    <h2>書き出す</h2>
+    <p>完成ファイルを作ります。透かしも制限もなく、何度でもできます。</p>
+  </div>
+  <ol>
+    <li><b>書き出し</b>を押し、動画に名前をつけてフォルダーを選びます。</li>
+    <li><b>画質</b>は<b>おすすめ</b>のままで、どこで見てもきれいです。チャットで送るなら<b>軽いファイル</b>を選びます。</li>
+    <li>カットしただけで、タイトルもエフェクトもサイズ変更もないなら、<b>元のまま</b>を選びます。映像をそのままコピーするので、劣化せず、ずっと速く終わります。クリップがこの方法に合わないときは、rustcutが理由を表示します。</li>
+    <li>大きな<b>書き出し</b>ボタンを押します。終わると、そこのボタンからファイルやフォルダーを開けます。</li>
+  </ol>
+  <div class="pic" style="--x: -63%"><img src="/lessons/export-ja.webp" width="1360" height="850" loading="lazy" alt="書き出しの画面。名前、フォルダー、形式、画質の欄があります。「元のまま」が選ばれ、ほぼすべての映像がコピーされると下に書かれています。"></div>
+</section>
+</div>
+
+<p class="say">途中でつまずいたら、<a href="https://discord.gg/5M2BxscqTw">Discordで聞いてください</a>。レッスンのほうも直します。</p>
+<p class="credit">画像の映画は<a href="https://peach.blender.org">Big Buck Bunny</a>、<a href="https://durian.blender.org">Sintel</a>、<a href="https://studio.blender.org/projects/caminandes-2/">Caminandes 2: Gran Dillama</a>、© Blender Foundation、<a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>。</p>
+</main>
+
+<footer>
+  <nav aria-label="リンク">
+    <a href="/ja/features/">機能</a>
+    <a href="/ja/guide/" aria-current="page">使い方</a>
+    <a href="/ja/install/">導入</a>
+    <a href="/ja/roadmap/">予定</a>
+    <a href="/ja/safe/">安全性</a>
+    <a href="/ja/versions/">履歴</a>
+    <a href="/ja/help/">手伝う</a>
+    <a href="https://github.com/rustcut/rustcut">コード</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">このページは機械翻訳です。不自然なところがあれば、<a href="https://github.com/rustcut/rustcut/issues/new/choose">どう言えばよいか教えてください</a>。</p>
+    <p>rustcutはRustで書かれ、<a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>で公開されています。動画はあなたのものです。カニのFerrisは<a href="https://rustacean.net">Karen Rustad Tölva</a>の作品、はさみは私たちが足しました。</p>
+</footer>
+</body>
+</html>

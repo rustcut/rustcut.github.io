@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rustcut 路线图：能用的、在做的、以后的</title>
+<meta name="description" content="271 项中已完成 174 项。现在能用什么、正在做什么、以后做什么，以及什么绝不会做。">
+<link rel="canonical" href="https://rustcut.github.io/zh/roadmap/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/roadmap/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/roadmap/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/roadmap/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/roadmap/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/roadmap/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/roadmap/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/roadmap/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/roadmap/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/roadmap/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/roadmap/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/roadmap/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/roadmap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="rustcut 的方向">
+<meta property="og:description" content="271 项中已完成 174 项。现在能用什么、正在做什么、以后做什么，以及什么绝不会做。">
+<meta property="og:url" content="https://rustcut.github.io/zh/roadmap/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="rustcut 的螃蟹吉祥物，两只手臂是剪刀，旁边是软件窗口">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/zh/" aria-label="rustcut，前往下载"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="页面">
+    <a href="/zh/features/">功能</a>
+    <a href="/zh/guide/">教程</a>
+    <a href="/zh/install/">安装</a>
+    <a href="/zh/roadmap/" aria-current="page">路线图</a>
+    <a href="/zh/safe/">安全吗</a>
+    <a href="/zh/versions/">版本</a>
+    <a href="/zh/help/">参与</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="语言: 简体中文">简体中文</summary>
+    <nav aria-label="语言">
+      <a href="/roadmap/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/roadmap/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/roadmap/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版" aria-current="true">简体中文</a>
+      <a href="/hi/roadmap/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/roadmap/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/roadmap/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/roadmap/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/roadmap/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/roadmap/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/roadmap/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/roadmap/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>路线图</h1>
+<p>1.0 版是一张有 271 项的清单。全部完成就发布，没有定日期。</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, 174fr) minmax(min-content, 75fr) minmax(min-content, 22fr)">
+  <div class="clip"><b>174</b><small>已完成</small></div>
+  <div class="clip"><b>75</b><small>已动工</small></div>
+  <div class="clip"><b>22</b><small>未开始</small></div>
+</figure>
+<p class="count">统计于 2027年1月1日。“已完成”指做好并测试过。还没有人在真实硬件或真实素材上试过的，只算已动工。</p>
+
+<div class="asks">
+<section>
+  <h2>能用的</h2>
+  <ul>
+    <li><b>剪辑。</b>轨道数量不限，修剪时后面的内容可以跟着移动，也可以不动，吸附、标记点，任何操作都能撤销</li>
+    <li><b>卡点。</b>点一下，缩放、抖动、闪光和变速就跟上歌曲的节拍，里面的每一项都能改</li>
+    <li><b>长录像。</b>自动找出直播里最热闹的时刻，做成短片段</li>
+    <li><b>运动。</b>带曲线的关键帧、现成动画、曲线变速、运动模糊</li>
+    <li><b>画面。</b>蒙版、混合模式、模糊、光效、粒子、形状、画笔、56 种转场、滤镜和 LUT。点一下物体就能把它抠出来</li>
+    <li><b>声音。</b>调音台、均衡器、压缩器、降噪、适配 YouTube 等平台的响度、按声音对齐多段录音，还支持你自己的 VST2、VST3 和 CLAP 插件。一首歌可以拆成人声、鼓、贝斯和其余部分</li>
+    <li><b>看着文字剪。</b>删掉文字，视频就在那里剪掉。把句子拖到别处，视频跟着走。口头禅、停顿和脏话会自动找出来</li>
+    <li><b>文字。</b>每个词可以有自己的样式，可以沿曲线排或分栏排，加气泡和马克笔底色，让字母弹跳，还有滚动片尾字幕</li>
+    <li><b>一键字幕，</b>正在读的词高亮，支持导入和导出 SRT、VTT、ASS 文件</li>
+    <li><b>模板，</b>以及把横屏视频改成竖屏，人物保持在画面里</li>
+    <li><b>朗读。</b>用电脑自带的语音读出你的文字和字幕</li>
+    <li><b>他人分享的素材包：</b>免费的特效、贴纸、声音等，每一个都标明作者和许可</li>
+    <li><b>导出</b> H.264、HEVC、AV1 和 ProRes，4K 也行，没有限制。也可以导出成 Premiere Pro、DaVinci Resolve 和 Final Cut Pro 的时间线</li>
+    <li><b>十一种语言，</b>其中九种目前是机器翻译</li>
+    <li><b>不怕丢。</b>rustcut 无论何时被强行关闭，最多丢失 30 秒的工作</li>
+  </ul>
+</section>
+<section>
+  <h2>正在做</h2>
+  <ul>
+    <li>眼下没有大的项目。上一个测试版加了很多东西，0.5.0 会处理测试者发现的问题</li>
+  </ul>
+</section>
+<section>
+  <h2>能用，但有缺口</h2>
+  <ul>
+    <li>声音插件：在 Windows 上只试过少数几个真实插件，32 位的一个都没试过</li>
+    <li>多机位：只用我们自己造的录像试过，没试过真实拍摄的</li>
+    <li>绿幕：头发边缘会损失一点</li>
+    <li>选取物体：跟踪时每帧大约要一秒，长片段很费时间</li>
+    <li>3D：支持文字、照片和视频，但不能导入其他软件的模型</li>
+    <li>录屏：Mac 上不行，Wayland 上也不行</li>
+    <li>分离歌曲：要下载 1.8 GB，没有显卡会很慢</li>
+    <li>查找高光：还没在真实直播上试过</li>
+    <li>Windows、Linux 和 Mac：目前只在少数真实电脑上试过，而且没有 Intel Mac 版</li>
+  </ul>
+</section>
+<section>
+  <h2>以后再做</h2>
+  <ul>
+    <li>把 ffmpeg 隔离起来，让恶意制作的视频碰不到你的文件</li>
+    <li>打开 CapCut 的项目，能做到什么程度取决于它的格式</li>
+    <li>从画面中抹掉物体，把老素材放大、修干净</li>
+    <li>Windows 不会弹警告的安装程序</li>
+    <li>1.0 之后：HDR 和真正的 10 bit、相机 RAW、打开 Premiere 和 Resolve 的项目、多人实时协作剪辑、手机遥控器</li>
+  </ul>
+</section>
+<section>
+  <h2>不会做</h2>
+  <ul>
+    <li>付费版、强制水印、导出限制，或者必须注册的账号</li>
+    <li>没经你要求就把素材上传到任何地方</li>
+    <li>自己造视频编解码器。ffmpeg 已经做得很好</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">缺了什么？<a href="https://github.com/rustcut/rustcut/issues/new/choose">告诉我们你当时想做出什么</a>。这比只说一个功能名字更有用。</p>
+<p class="credit">全部 271 项，以及每项还缺什么，都在<a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">完整清单</a>里。</p>
+</main>
+
+<footer>
+  <nav aria-label="链接">
+    <a href="/zh/features/">功能</a>
+    <a href="/zh/guide/">教程</a>
+    <a href="/zh/install/">安装</a>
+    <a href="/zh/roadmap/" aria-current="page">路线图</a>
+    <a href="/zh/safe/">安全吗</a>
+    <a href="/zh/versions/">版本</a>
+    <a href="/zh/help/">参与</a>
+    <a href="https://github.com/rustcut/rustcut">代码</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">本页由机器翻译，哪里读着别扭，<a href="https://github.com/rustcut/rustcut/issues/new/choose">告诉我们你会怎么说</a>。</p>
+    <p>rustcut 用 Rust 编写，采用 <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a> 许可。你的视频归你所有。螃蟹 Ferris 由 <a href="https://rustacean.net">Karen Rustad Tölva</a> 创作，剪刀是我们加的。</p>
+</footer>
+</body>
+</html>

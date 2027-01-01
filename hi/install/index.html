@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows, Linux और Mac पर rustcut इंस्टॉल करना और शुरुआती मिनट</title>
+<meta name="description" content="अनपैक करें, चालू करें, कंप्यूटर की चेतावनी पर क्या दबाएँ, अपडेट, प्रॉक्सी, और इसे हटाना।">
+<link rel="canonical" href="https://rustcut.github.io/hi/install/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/install/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/install/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/install/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/install/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/install/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/install/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/install/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/install/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/install/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/install/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/install/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/install/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="rustcut इंस्टॉल करें">
+<meta property="og:description" content="अनपैक करें, चालू करें, कंप्यूटर की चेतावनी पर क्या दबाएँ, अपडेट, प्रॉक्सी, और इसे हटाना।">
+<meta property="og:url" content="https://rustcut.github.io/hi/install/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="कैंची जैसी बाँहों वाला rustcut का केकड़ा, प्रोग्राम की विंडो के पास">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/hi/" aria-label="rustcut, डाउनलोड पर जाएँ"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="पेज">
+    <a href="/hi/features/">फ़ीचर</a>
+    <a href="/hi/guide/">गाइड</a>
+    <a href="/hi/install/" aria-current="page">इंस्टॉल</a>
+    <a href="/hi/roadmap/">रोडमैप</a>
+    <a href="/hi/safe/">सुरक्षा</a>
+    <a href="/hi/versions/">वर्ज़न</a>
+    <a href="/hi/help/">मदद करें</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="भाषा: हिन्दी">हिन्दी</summary>
+    <nav aria-label="भाषा">
+      <a href="/install/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/install/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/install/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/install/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है" aria-current="true">हिन्दी</a>
+      <a href="/es/install/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/install/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/install/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/install/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/install/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/install/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/install/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>इंस्टॉल और पहले कदम</h1>
+<p>अगर फ़ाइल आपके पास नहीं है तो पहले <a href="/hi/">डाउनलोड करें</a>।</p>
+
+<div class="systems">
+<details open id="on-windows">
+  <summary><h2>Windows 10 और 11</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>windows-setup.exe चलाएँ। Windows किसी अनजान पब्लिशर की चेतावनी दे सकता है: “More info” पर क्लिक करें, फिर “Run anyway” पर। <a href="/hi/safe/">ऐसा क्यों होता है</a>।</li>
+    <li>कोई फ़ोल्डर चुनें। यह सिर्फ़ आपके लिए इंस्टॉल होता है और एडमिनिस्ट्रेटर की ज़रूरत नहीं। Program Files के अंदर नहीं, क्योंकि अपडेट होते समय rustcut को वहाँ लिख पाना ज़रूरी है।</li>
+  </ol>
+  <p>बिना इंस्टॉल किए: <a href="https://github.com/rustcut/rustcut/releases/latest">GitHub</a> से zip लें, उसे उसके अपने फ़ोल्डर में अनपैक करें और rustcut.exe चलाएँ।</p>
+  </div><div>
+  <h3>इसे हटाना</h3>
+  <p>Settings, Apps, rustcut, Uninstall। यह पूछता है कि क्या ये दोनों भी हटानी हैं। zip वाले में उसका फ़ोल्डर डिलीट करें, और इनके नाम Explorer के एड्रेस बार में टाइप करें:</p>
+  <dl>
+    <dt>%APPDATA%\rustcut</dt><dd>सेटिंग्स, ड्राफ़्ट, और हर प्रोजेक्ट के पिछले दस वर्ज़न। डिलीट करने से पहले अंदर देख लें।</dd>
+    <dt>%LOCALAPPDATA%\rustcut</dt><dd>कैश, और कैप्शन व बैकग्राउंड के मॉडल।</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-linux">
+  <summary><h2>Linux</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>आपके सिस्टम में glibc 2.28 या उससे नया होना चाहिए। यानी Ubuntu 20.04, Debian 10, Fedora 29 और उनके बाद के सब।</li>
+    <li>फ़ाइल को ऐसे फ़ोल्डर में अनपैक करें जो आपका अपना हो, ताकि अपडेट लग सकें।</li>
+    <li>उसमें “rustcut” चलाएँ।</li>
+  </ol>
+  <h3>आपके ग्राफ़िक्स कार्ड का ड्राइवर</h3>
+  <p>बस यही एक चीज़ आपको खुद लानी है। rustcut Vulkan से ड्रॉ करता है, और Vulkan न हो तो OpenGL से। अगर वह कहे “काम लायक कोई ग्राफ़िक्स ड्राइवर नहीं है”, तो अपने कार्ड का ड्राइवर इंस्टॉल करें। एक्सपोर्ट पहले ग्राफ़िक्स कार्ड पर आज़माया जाता है। जब वह न कर पाए, तो प्रोसेसर करता है, बस धीरे।</p>
+  <p>Wayland पर स्क्रीन रिकॉर्डिंग अभी काम नहीं करती। उसके लिए X11 सेशन से लॉग इन करें।</p>
+  </div><div>
+  <h3>इसे हटाना</h3>
+  <p>प्रोग्राम का फ़ोल्डर डिलीट करें, और ये तीन भी:</p>
+  <dl>
+    <dt>~/.config/rustcut</dt><dd>सेटिंग्स, ड्राफ़्ट, और हर प्रोजेक्ट के पिछले दस वर्ज़न। डिलीट करने से पहले अंदर देख लें।</dd>
+    <dt>~/.cache/rustcut</dt><dd>कैश।</dd>
+    <dt>~/.local/share/rustcut</dt><dd>कैप्शन और बैकग्राउंड के मॉडल।</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-mac">
+  <summary><h2>M1 या उससे नई चिप वाला Mac</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>आपको macOS 11 या उसके बाद का चाहिए। macos.dmg खोलें और rustcut को Applications में खींच लें।</li>
+    <li>इसे चालू करें। macOS कहेगा कि वह इसकी जाँच नहीं कर सका। “Done” पर क्लिक करें, “Move to Trash” पर नहीं।</li>
+    <li>Apple मेन्यू खोलें, फिर System Settings, Privacy &amp; Security। नीचे Security तक स्क्रॉल करें और “Open Anyway” पर क्लिक करें। यह बटन लगभग एक घंटे तक रहता है।</li>
+    <li>“Open Anyway” और अपने पासवर्ड से पुष्टि करें। यह सिर्फ़ एक बार करना है, अपडेट इसके बिना ही चालू हो जाते हैं।</li>
+  </ol>
+  <p>Mac वर्ज़न नया है और अभी तक सिर्फ़ GitHub की मशीनों पर आज़माया गया है। <a href="https://discord.gg/5M2BxscqTw">हमें बताएँ</a> कि आपके Mac पर कैसा चलता है। यह अभी स्क्रीन या वेबकैम रिकॉर्ड नहीं कर सकता, और Intel Mac के लिए कोई वर्ज़न नहीं है।</p>
+  </div><div>
+  <h3>इसे हटाना</h3>
+  <p>rustcut को Applications से Trash में खींचें, और ये दोनों भी:</p>
+  <dl>
+    <dt>~/Library/Application Support/rustcut</dt><dd>सेटिंग्स, ड्राफ़्ट, हर प्रोजेक्ट के पिछले दस वर्ज़न, और मॉडल। डिलीट करने से पहले अंदर देख लें।</dd>
+    <dt>~/Library/Caches/rustcut</dt><dd>कैश।</dd>
+  </dl>
+  </div></div>
+</details>
+</div>
+<script src="/site.js"></script>
+
+<div class="first">
+  <h2>शुरुआती मिनट</h2>
+  <picture><img src="/tutorial-en.webp" width="1400" height="860" loading="lazy" alt="rustcut का ट्यूटोरियल: एक हिस्से को छोड़कर पूरी विंडो अँधेरी है, और कुछ शब्द बताते हैं कि वहाँ क्या करना है।"></picture>
+  <div>
+    <p><b>कभी वीडियो एडिट नहीं किया?</b> पहली बार चालू होने पर rustcut आपको एक ट्यूटोरियल देता है। आप असली बटनों पर, लगभग दस मिनट में, खुद एक छोटी फ़िल्म काटते हैं। कभी भी रोकें और बाद में वहीं से आगे बढ़ें। इसे दोबारा “मदद” में “ट्यूटोरियल” से खोल सकते हैं। पढ़ना पसंद हो तो <a href="/hi/guide/">आठ छोटे पाठ</a> हैं।</p>
+    <p><b>पहले एडिटिंग कर चुके हैं?</b> अपनी फ़ाइलें फ़ोल्डर से खींचकर विंडो में डालें। प्रोजेक्ट अपने आप सेव होता है। सेटिंग्स में शॉर्टकट के नीचे आप Premiere, Resolve, Final Cut, After Effects, Vegas या CapCut वाली कीज़ लगा सकते हैं। बाकी सब कुछ Ctrl+P से मिल जाता है।</p>
+    <p><b>अटक गए?</b> <a href="https://discord.gg/5M2BxscqTw">Discord पर</a> पूछें। अगर आप पाँच मिनट से कोई बटन ढूँढ रहे हैं, तो यह हमारी गलती है और हम जानना चाहते हैं।</p>
+  </div>
+</div>
+
+<div class="asks">
+<section id="updates">
+  <h2>अपडेट</h2>
+  <div>
+    <p>नया वर्ज़न आने पर rustcut बताता है और पूछता है। आप हाँ कहें, तो वह फ़ाइल लाता है, हमारा सिग्नेचर जाँचता है, और जब आप प्रोग्राम बंद करते हैं तब उसे लगा देता है। वह कितनी बार देखे और कौन-से वर्ज़न दिखाए, यह आप सेटिंग्स में “अपडेट और इंटरनेट” के नीचे बदल सकते हैं।</p>
+  </div>
+</section>
+<section id="proxy">
+  <h2>आपके यहाँ GitHub धीमा है या बंद है?</h2>
+  <div>
+    <p>सेटिंग्स, अपडेट और इंटरनेट, डाउनलोड के लिए प्रॉक्सी। पता ऐसा दिखता है:</p>
+    <pre><code>socks5://127.0.0.1:1080</code></pre>
+    <p>http:// भी चलता है। फिर rustcut इसे अपडेट, मॉडल और Freesound के लिए इस्तेमाल करता है। फ़ील्ड खाली हो तो वह आपके सिस्टम की सेटिंग्स के हिसाब से चलता है। सबसे पहला डाउनलोड आपके ब्राउज़र का काम है, इसलिए उसके लिए प्रॉक्सी वहीं सेट करनी होगी।</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <nav aria-label="लिंक">
+    <a href="/hi/features/">फ़ीचर</a>
+    <a href="/hi/guide/">गाइड</a>
+    <a href="/hi/install/" aria-current="page">इंस्टॉल</a>
+    <a href="/hi/roadmap/">रोडमैप</a>
+    <a href="/hi/safe/">सुरक्षा</a>
+    <a href="/hi/versions/">वर्ज़न</a>
+    <a href="/hi/help/">मदद करें</a>
+    <a href="https://github.com/rustcut/rustcut">कोड</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">इस पेज का अनुवाद मशीन ने किया है। कुछ अटपटा लगे तो <a href="https://github.com/rustcut/rustcut/issues/new/choose">हमें बताएँ कि आप इसे कैसे कहेंगे</a>।</p>
+    <p>rustcut Rust में लिखा गया है और <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a> के तहत है। आपके वीडियो आपके हैं। Ferris केकड़ा <a href="https://rustacean.net">Karen Rustad Tölva</a> का बनाया है, कैंची हमारी है।</p>
+</footer>
+</body>
+</html>

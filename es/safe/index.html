@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Es seguro rustcut? A qué se conecta y qué falta por demostrar</title>
+<meta name="description" content="A qué se conecta, por qué Windows te avisa, cómo comprobar tu archivo y qué queda pendiente.">
+<link rel="canonical" href="https://rustcut.github.io/es/safe/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/safe/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/safe/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/safe/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/safe/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/safe/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/safe/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/safe/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/safe/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/safe/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/safe/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/safe/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/safe/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="¿Es seguro rustcut?">
+<meta property="og:description" content="A qué se conecta, por qué Windows te avisa, cómo comprobar tu archivo y qué queda pendiente.">
+<meta property="og:url" content="https://rustcut.github.io/es/safe/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El cangrejo de rustcut, con tijeras por pinzas, junto a la ventana del programa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/es/" aria-label="rustcut, a la descarga"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Páginas">
+    <a href="/es/features/">Funciones</a>
+    <a href="/es/guide/">Guía</a>
+    <a href="/es/install/">Instalar</a>
+    <a href="/es/roadmap/">Planes</a>
+    <a href="/es/safe/" aria-current="page">¿Es seguro?</a>
+    <a href="/es/versions/">Versiones</a>
+    <a href="/es/help/">Ayudar</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="Idioma: Español">Español</summary>
+    <nav aria-label="Idioma">
+      <a href="/safe/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/safe/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/safe/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/safe/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/safe/" lang="es" hreflang="es" data-also="Esta página también está en español" aria-current="true">Español</a>
+      <a href="/fr/safe/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/safe/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/safe/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/safe/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/safe/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/safe/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>¿Es seguro?</h1>
+<p>Es una buena pregunta sobre un programa de internet que nadie ha firmado. Esto es lo que puedes comprobar y lo que todavía no.</p>
+
+<div class="asks">
+<section>
+  <h2>¿Por qué me avisa mi equipo?</h2>
+  <div>
+    <p>Un certificado para firmar cuesta dinero cada año, y rustcut no gana nada. Windows dice «editor desconocido» de todo programa nuevo que no lo tenga, y macOS lo bloquea por lo mismo. <a href="/es/install/">Qué pulsar</a>.</p>
+    <p>Algunos antivirus se guían por la misma sospecha. Si el tuyo detecta algo, <a href="https://discord.gg/5M2BxscqTw">dinos</a> qué antivirus y con qué nombre.</p>
+  </div>
+</section>
+<section>
+  <h2>¿Qué no se puede demostrar todavía?</h2>
+  <div>
+    <p><b>El programa no está firmado.</b> Ninguna empresa responde por nosotros.</p>
+    <p><b>Los archivos de Windows y Linux los compilamos en nuestro propio equipo.</b> Por eso nadie de fuera puede comprobar todavía que salen del código. El de Mac se compila en GitHub, y queremos lo mismo para los otros dos. Hasta entonces, o te fías de nosotros o lo <a href="https://github.com/rustcut/rustcut/blob/main/CONTRIBUTING.md">compilas tú</a> con un solo comando.</p>
+  </div>
+</section>
+<section>
+  <h2>¿A qué se conecta?</h2>
+  <div>
+    <p>Nada de lo que haces sale de tu equipo. No hay cuenta ni rastreo. Esta es la lista completa:</p>
+    <dl>
+      <dt>github.com</dt><dd>Busca una versión nueva al abrirse y mientras está abierto, y pregunta antes de instalarla. Si quieres quitar un fondo, descarga de aquí una vez el modelo para eso, 7.5 MB.</dd>
+      <dt>huggingface.co</dt><dd>El modelo que crea tus subtítulos, 416 o 574 MB. Una sola vez, cuando pulsas el botón que lo dice. Y 56 MB si quieres seleccionar un objeto con un clic.</dd>
+      <dt>rustcut.github.io</dt><dd>Solo cuando abres «De otros» en la biblioteca. De ahí vienen la lista de lo que comparte la gente y lo que tomes de ella.</dd>
+      <dt>freesound.org</dt><dd>Solo cuando buscas sonidos. Lo que escribes se envía allí al pulsar Intro.</dd>
+      <dt>Discord</dt><dd>Apagado hasta que lo actives. Entonces tu perfil dice que estás editando con rustcut y cuánto dura el video, pero no su nombre ni imágenes.</dd>
+    </dl>
+  </div>
+</section>
+<section>
+  <h2>¿Puedo abrir el proyecto de un desconocido?</h2>
+  <div>
+    <p><b>Antes de la 0.3.0-beta.4 no era seguro.</b> Un proyecto hecho con mala intención podía hacer que rustcut escribiera archivos en tu equipo o se conectara a un equipo de esa persona. Bastaba con abrirlo.</p>
+    <p>Está arreglado, y que sepamos nadie lo aprovechó. Las versiones antiguas ya no se pueden descargar. Si todavía tienes una, <a href="/es/">baja la nueva</a>. Y si con ella abriste proyectos de gente que no conoces, echa un vistazo a tus archivos.</p>
+  </div>
+</section>
+<section>
+  <h2>¿Quién busca agujeros?</h2>
+  <div>
+    <p>Todo <a href="https://github.com/rustcut/rustcut">el código</a> está abierto, y gente de fuera lo ha leído y ha avisado de lo que encontró. Las bibliotecas que incluimos, también ffmpeg, se comparan cada día con una lista de vulnerabilidades conocidas.</p>
+  </div>
+</section>
+<section id="report">
+  <h2>He encontrado uno. ¿Dónde lo digo?</h2>
+  <div>
+    <p>En público no, por favor. <a href="https://github.com/rustcut/rustcut/security/advisories/new">Informar de una vulnerabilidad</a> nos llega solo a nosotros. Lo que más ayuda: la versión, tu sistema y un archivo o los pasos que lo muestren.</p>
+    <p>Si hay gente en peligro, la actualización se marca como obligatoria y todos los rustcut abiertos la piden. Cuando ya está publicada contamos qué era, con tu nombre si quieres.</p>
+  </div>
+</section>
+<section id="check">
+  <h2>¿Tengo el archivo auténtico?</h2>
+  <div>
+    <p>Descarga rustcut solo desde esta página o desde <a href="https://github.com/rustcut/rustcut/releases">nuestras publicaciones</a> en GitHub. Cada versión tiene un sha256.txt. El número largo que contiene tiene que ser igual al que calcula tu equipo:</p>
+    <pre><code>certutil -hashfile rustcut-VERSION-windows-setup.exe SHA256
+sha256sum rustcut-VERSION-linux.tar.gz
+shasum -a 256 rustcut-VERSION-macos.dmg</code></pre>
+    <p>La primera línea es para Windows, la segunda para Linux y la tercera para Mac. Las actualizaciones se comprueban solas: rustcut solo instala una firmada con nuestra clave, y esa clave no está en ninguna web ni en ninguna máquina de compilación.</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <nav aria-label="Enlaces">
+    <a href="/es/features/">Funciones</a>
+    <a href="/es/guide/">Guía</a>
+    <a href="/es/install/">Instalar</a>
+    <a href="/es/roadmap/">Planes</a>
+    <a href="/es/safe/" aria-current="page">¿Es seguro?</a>
+    <a href="/es/versions/">Versiones</a>
+    <a href="/es/help/">Ayudar</a>
+    <a href="https://github.com/rustcut/rustcut">Código</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">Esta página la ha traducido una máquina. Si algo suena raro, <a href="https://github.com/rustcut/rustcut/issues/new/choose">dinos cómo lo dirías tú</a>.</p>
+    <p>rustcut está escrito en Rust y tiene licencia <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Tus videos son tuyos. El cangrejo Ferris es de <a href="https://rustacean.net">Karen Rustad Tölva</a>, las tijeras son nuestras.</p>
+</footer>
+</body>
+</html>

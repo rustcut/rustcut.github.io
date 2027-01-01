@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alle Versionen von rustcut, mit Neuerungen und Dateien</title>
+<meta name="description" content="Was in jeder Version neu ist, und ihre Dateien für Windows, Linux und Mac.">
+<link rel="canonical" href="https://rustcut.github.io/de/versions/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/versions/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/versions/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/versions/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/versions/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/versions/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/versions/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/versions/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/versions/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/versions/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/versions/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/versions/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/versions/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Alle Versionen von rustcut">
+<meta property="og:description" content="Was in jeder Version neu ist, und ihre Dateien für Windows, Linux und Mac.">
+<meta property="og:url" content="https://rustcut.github.io/de/versions/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Die rustcut-Krabbe mit Scheren als Armen, neben dem Fenster des Programms">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/de/" aria-label="rustcut, zum Download"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Seiten">
+    <a href="/de/features/">Funktionen</a>
+    <a href="/de/guide/">Anleitung</a>
+    <a href="/de/install/">Installieren</a>
+    <a href="/de/roadmap/">Roadmap</a>
+    <a href="/de/safe/">Sicher?</a>
+    <a href="/de/versions/" aria-current="page">Versionen</a>
+    <a href="/de/help/">Mithelfen</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="Sprache: Deutsch">Deutsch</summary>
+    <nav aria-label="Sprache">
+      <a href="/versions/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/versions/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/versions/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/versions/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/versions/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/versions/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/versions/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/versions/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/versions/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch" aria-current="true">Deutsch</a>
+      <a href="/ja/versions/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/versions/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>Alle Versionen</h1>
+<p>Für Updates musst du nicht wieder herkommen, rustcut sagt dir Bescheid. Auf <a href="/de/">der Startseite</a> liegt die neueste für deinen Computer.</p>
+
+<div id="versions" data-size="{mb}&nbsp;MB" data-none="Keine Datei">
+  <p class="instead">Die Liste mit allen Dateien gibt es <a href="https://github.com/rustcut/rustcut/releases">bei GitHub</a>.</p>
+</div>
+<p class="gone">Alles vor 0.3.0-beta.4 ist mit Absicht weg. Dort <a href="/de/safe/">war es nicht sicher</a>, ein fremdes Projekt zu öffnen.</p>
+<script src="/site.js"></script>
+<script src="/versions.js"></script>
+</main>
+
+<footer>
+  <nav aria-label="Links zum Projekt">
+    <a href="/de/features/">Funktionen</a>
+    <a href="/de/guide/">Anleitung</a>
+    <a href="/de/install/">Installieren</a>
+    <a href="/de/roadmap/">Roadmap</a>
+    <a href="/de/safe/">Sicher?</a>
+    <a href="/de/versions/" aria-current="page">Versionen</a>
+    <a href="/de/help/">Mithelfen</a>
+    <a href="https://github.com/rustcut/rustcut">Quellcode</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">Diese Seite hat eine Maschine übersetzt. Wenn etwas komisch klingt, <a href="https://github.com/rustcut/rustcut/issues/new/choose">sag uns, wie du es sagen würdest</a>.</p>
+    <p>rustcut ist in Rust geschrieben und steht unter der <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Deine Videos gehören dir. Die Krabbe Ferris stammt von <a href="https://rustacean.net">Karen Rustad Tölva</a>, die Scheren sind von uns.</p>
+</footer>
+</body>
+</html>

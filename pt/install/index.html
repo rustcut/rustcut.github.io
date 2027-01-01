@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalar o rustcut no Windows, Linux e Mac, e os primeiros passos</title>
+<meta name="description" content="Descompactar, abrir, onde clicar quando o computador avisa, atualizações, proxy e como desinstalar.">
+<link rel="canonical" href="https://rustcut.github.io/pt/install/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/install/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/install/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/install/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/install/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/install/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/install/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/install/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/install/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/install/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/install/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/install/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/install/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Instalar o rustcut">
+<meta property="og:description" content="Descompactar, abrir, onde clicar quando o computador avisa, atualizações, proxy e como desinstalar.">
+<meta property="og:url" content="https://rustcut.github.io/pt/install/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O caranguejo do rustcut, com tesouras no lugar das garras, ao lado da janela do programa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/pt/" aria-label="rustcut, para o download"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Páginas">
+    <a href="/pt/features/">Recursos</a>
+    <a href="/pt/guide/">Guia</a>
+    <a href="/pt/install/" aria-current="page">Instalar</a>
+    <a href="/pt/roadmap/">Roadmap</a>
+    <a href="/pt/safe/">É seguro?</a>
+    <a href="/pt/versions/">Versões</a>
+    <a href="/pt/help/">Ajudar</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="Idioma: Português">Português</summary>
+    <nav aria-label="Idioma">
+      <a href="/install/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/install/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/install/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/install/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/install/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/install/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/install/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português" aria-current="true">Português</a>
+      <a href="/id/install/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/install/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/install/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/install/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>Instalação e primeiros passos</h1>
+<p>Se ainda não tem o arquivo, <a href="/pt/">baixe-o primeiro</a>.</p>
+
+<div class="systems">
+<details open id="on-windows">
+  <summary><h2>Windows 10 e 11</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>Abra o windows-setup.exe. O Windows pode avisar sobre um fornecedor desconhecido: clique em “Mais informações” e depois em “Executar assim mesmo”. <a href="/pt/safe/">Por que isso acontece</a>.</li>
+    <li>Escolha uma pasta. A instalação é só para você e não precisa de administrador. Não use Arquivos de Programas, porque o rustcut precisa poder escrever na pasta quando se atualiza.</li>
+  </ol>
+  <p>Sem instalar: pegue o zip no <a href="https://github.com/rustcut/rustcut/releases/latest">GitHub</a>, descompacte numa pasta só dele e abra o rustcut.exe.</p>
+  </div><div>
+  <h3>Para desinstalar</h3>
+  <p>Configurações, Aplicativos, rustcut, Desinstalar. Ele pergunta se estas duas pastas também devem ir embora. Com o zip, apague a pasta dele e digite os dois nomes na barra de endereços do Explorador de Arquivos:</p>
+  <dl>
+    <dt>%APPDATA%\rustcut</dt><dd>Configurações, rascunhos e as dez últimas versões de cada projeto. Olhe o que tem dentro antes de apagar.</dd>
+    <dt>%LOCALAPPDATA%\rustcut</dt><dd>O cache e os modelos de legendas e de fundos.</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-linux">
+  <summary><h2>Linux</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>O sistema precisa de glibc 2.28 ou mais nova. Ou seja, Ubuntu 20.04, Debian 10, Fedora 29 e tudo o que veio depois.</li>
+    <li>Descompacte o arquivo numa pasta que seja sua, para as atualizações poderem entrar.</li>
+    <li>Abra o “rustcut” que está nela.</li>
+  </ol>
+  <h3>O driver da placa de vídeo</h3>
+  <p>É a única coisa que fica por sua conta. O rustcut desenha com Vulkan, e com OpenGL quando não há Vulkan. Se ele disser que não há driver gráfico utilizável, instale o da sua placa. A exportação tenta primeiro a placa de vídeo. Quando ela não dá conta, o processador faz o trabalho, só que mais devagar.</p>
+  <p>Gravar a tela ainda não funciona no Wayland. Para isso, entre numa sessão X11.</p>
+  </div><div>
+  <h3>Para desinstalar</h3>
+  <p>Apague a pasta e estas três:</p>
+  <dl>
+    <dt>~/.config/rustcut</dt><dd>Configurações, rascunhos e as dez últimas versões de cada projeto. Olhe o que tem dentro antes de apagar.</dd>
+    <dt>~/.cache/rustcut</dt><dd>O cache.</dd>
+    <dt>~/.local/share/rustcut</dt><dd>Os modelos de legendas e de fundos.</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-mac">
+  <summary><h2>Mac com M1 ou mais novo</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>É preciso macOS 11 ou posterior. Abra o macos.dmg e arraste o rustcut para Aplicativos.</li>
+    <li>Abra o rustcut. O macOS diz que não conseguiu verificá-lo. Clique em “OK”, não em “Mover para o Lixo”.</li>
+    <li>Abra o menu Apple, Ajustes do Sistema, Privacidade e Segurança. Role até Segurança e clique em “Abrir Mesmo Assim”. O botão fica lá por cerca de uma hora.</li>
+    <li>Confirme com “Abrir Mesmo Assim” e a sua senha. É só uma vez, as atualizações abrem sem isso.</li>
+  </ol>
+  <p>A versão para Mac é nova e até agora só foi testada em máquinas do GitHub. <a href="https://discord.gg/5M2BxscqTw">Conte para a gente</a> como foi no seu. Ela ainda não grava a tela nem a webcam, e não existe versão para Mac Intel.</p>
+  </div><div>
+  <h3>Para desinstalar</h3>
+  <p>Arraste para o Lixo o rustcut, que está em Aplicativos, e estas duas pastas:</p>
+  <dl>
+    <dt>~/Library/Application Support/rustcut</dt><dd>Configurações, rascunhos, as dez últimas versões de cada projeto e os modelos. Olhe o que tem dentro antes de apagar.</dd>
+    <dt>~/Library/Caches/rustcut</dt><dd>O cache.</dd>
+  </dl>
+  </div></div>
+</details>
+</div>
+<script src="/site.js"></script>
+
+<div class="first">
+  <h2>Os primeiros minutos</h2>
+  <picture><img src="/tutorial-en.webp" width="1400" height="860" loading="lazy" alt="O tutorial no rustcut: a janela fica escura menos uma parte, e poucas palavras dizem o que fazer ali."></picture>
+  <div>
+    <p><b>Nunca editou um vídeo?</b> Na primeira vez que abre, o rustcut oferece um tutorial. Você monta um filme curto com os botões de verdade, em uns dez minutos. Dá para parar quando quiser e continuar depois. Ele fica em Ajuda, Tutorial. Para ler, há <a href="/pt/guide/">oito aulas curtas</a>.</p>
+    <p><b>Já editou antes?</b> Arraste os arquivos de uma pasta para a janela. O projeto se salva sozinho. Em Configurações, Atalhos você pode usar as teclas do Premiere, Resolve, Final Cut, After Effects, Vegas ou CapCut. Ctrl+P acha todo o resto.</p>
+    <p><b>Travou?</b> Pergunte <a href="https://discord.gg/5M2BxscqTw">no Discord</a>. Se faz cinco minutos que você procura um botão, o erro é nosso e a gente quer saber.</p>
+  </div>
+</div>
+
+<div class="asks">
+<section id="updates">
+  <h2>Atualizações</h2>
+  <div>
+    <p>O rustcut avisa quando há versão nova e pergunta. Se você disser sim, ele baixa o arquivo, confere a nossa assinatura e instala quando você fechar o programa. Em Configurações, Atualizações e internet, dá para mudar de quanto em quanto tempo ele procura e quais versões oferece.</p>
+  </div>
+</section>
+<section id="proxy">
+  <h2>O GitHub está lento ou bloqueado aí?</h2>
+  <div>
+    <p>Configurações, Atualizações e internet, Proxy para downloads. O endereço tem esta cara:</p>
+    <pre><code>socks5://127.0.0.1:1080</code></pre>
+    <p>http:// também serve. O rustcut passa a usar o proxy para atualizações, modelos e Freesound. Com o campo vazio, ele segue as configurações do sistema. O primeiríssimo download depende do navegador, então é nele que o proxy precisa ser configurado.</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <nav aria-label="Links">
+    <a href="/pt/features/">Recursos</a>
+    <a href="/pt/guide/">Guia</a>
+    <a href="/pt/install/" aria-current="page">Instalar</a>
+    <a href="/pt/roadmap/">Roadmap</a>
+    <a href="/pt/safe/">É seguro?</a>
+    <a href="/pt/versions/">Versões</a>
+    <a href="/pt/help/">Ajudar</a>
+    <a href="https://github.com/rustcut/rustcut">Código</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">Esta página foi traduzida por uma máquina. Se algo soar estranho, <a href="https://github.com/rustcut/rustcut/issues/new/choose">conte como você diria</a>.</p>
+    <p>O rustcut é escrito em Rust e tem licença <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Seus vídeos são seus. O caranguejo Ferris é de <a href="https://rustacean.net">Karen Rustad Tölva</a>, as tesouras são nossas.</p>
+</footer>
+</body>
+</html>

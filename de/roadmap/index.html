@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rustcut Roadmap: was geht, woran wir bauen, was noch kommt</title>
+<meta name="description" content="174 von 271 Punkten sind fertig. Was geht, woran gerade gebaut wird, was später kommt und was wir nie machen werden.">
+<link rel="canonical" href="https://rustcut.github.io/de/roadmap/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/roadmap/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/roadmap/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/roadmap/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/roadmap/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/roadmap/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/roadmap/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/roadmap/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/roadmap/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/roadmap/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/roadmap/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/roadmap/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/roadmap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Wohin es mit rustcut geht">
+<meta property="og:description" content="174 von 271 Punkten sind fertig. Was geht, woran gerade gebaut wird, was später kommt und was wir nie machen werden.">
+<meta property="og:url" content="https://rustcut.github.io/de/roadmap/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Die rustcut-Krabbe mit Scheren als Armen, neben dem Fenster des Programms">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/de/" aria-label="rustcut, zum Download"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Seiten">
+    <a href="/de/features/">Funktionen</a>
+    <a href="/de/guide/">Anleitung</a>
+    <a href="/de/install/">Installieren</a>
+    <a href="/de/roadmap/" aria-current="page">Roadmap</a>
+    <a href="/de/safe/">Sicher?</a>
+    <a href="/de/versions/">Versionen</a>
+    <a href="/de/help/">Mithelfen</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="Sprache: Deutsch">Deutsch</summary>
+    <nav aria-label="Sprache">
+      <a href="/roadmap/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/roadmap/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/roadmap/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/roadmap/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/roadmap/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/roadmap/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/roadmap/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/roadmap/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/roadmap/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch" aria-current="true">Deutsch</a>
+      <a href="/ja/roadmap/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/roadmap/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>Die Roadmap</h1>
+<p>Version 1.0 ist eine Liste mit 271 Punkten. Sie erscheint, wenn alle erledigt sind, ein Datum gibt es nicht.</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, 174fr) minmax(min-content, 75fr) minmax(min-content, 22fr)">
+  <div class="clip"><b>174</b><small>fertig</small></div>
+  <div class="clip"><b>75</b><small>begonnen</small></div>
+  <div class="clip"><b>22</b><small>offen</small></div>
+</figure>
+<p class="count">Gezählt am 1. Januar 2027. „Fertig“ heißt gebaut und getestet. Hat es noch niemand mit echter Hardware oder echtem Material ausprobiert, zählt es nur als begonnen.</p>
+
+<div class="asks">
+<section>
+  <h2>Das geht</h2>
+  <ul>
+    <li><b>Schnitt.</b> So viele Spuren, wie du willst, Trimmen mit und ohne Nachrücken, Einrasten, Marker, Rückgängig für alles</li>
+    <li><b>Edits.</b> Zoom, Wackeln, Blitz und Tempo auf den Beat deines Songs mit einem Klick, und alles darin lässt sich ändern</li>
+    <li><b>Lange Aufnahmen.</b> Die lebhaftesten Momente eines Streams werden gefunden und zu kurzen Clips</li>
+    <li><b>Bewegung.</b> Keyframes mit Kurven, fertige Animationen, Tempokurven, Bewegungsunschärfe</li>
+    <li><b>Bild.</b> Masken, Mischmodi, Weichzeichner, Licht, Partikel, Formen, Zeichnen, 56 Übergänge, Looks und LUTs. Ein Klick auf ein Objekt schneidet es aus</li>
+    <li><b>Ton.</b> Mixer, Equalizer, Kompressor, Rauschentfernung, Lautheit für YouTube und andere, Aufnahmen nach ihrem Ton ausrichten und deine eigenen VST2-, VST3- und CLAP-Plugins. Ein Song lässt sich in Stimme, Schlagzeug, Bass und den Rest zerlegen</li>
+    <li><b>Schneiden nach Text.</b> Lösch Wörter, und das Video wird dort geschnitten. Zieh einen Satz woandershin, und das Video kommt mit. Füllwörter, Pausen und Schimpfwörter werden für dich gefunden</li>
+    <li><b>Text.</b> Jedes Wort in seinem eigenen Stil, auf einer Kurve oder in Spalten, mit Sprechblasen und Markern dahinter, hüpfenden Buchstaben und rollendem Abspann</li>
+    <li><b>Untertitel mit einem Klick,</b> mit aufleuchtendem gesprochenem Wort, dazu SRT-, VTT- und ASS-Dateien rein und raus</li>
+    <li><b>Vorlagen,</b> und Querformat-Videos werden hochkant, mit der Person im Bild</li>
+    <li><b>Stimmen</b> deines Computers lesen deine Texte und Untertitel vor</li>
+    <li><b>Pakete von anderen:</b> kostenlose Effekte, Sticker, Sounds und mehr, die Leute teilen, jedes mit Urheber und Lizenz</li>
+    <li><b>Export</b> in H.264, HEVC, AV1 und ProRes, auch in 4K, ohne Limit. Oder als Timeline für Premiere Pro, DaVinci Resolve und Final Cut Pro</li>
+    <li><b>Elf Sprachen,</b> neun davon bisher von einer Maschine übersetzt</li>
+    <li><b>Deine Arbeit ist sicher.</b> Wann auch immer rustcut abgeschossen wird, höchstens 30 Sekunden gehen verloren</li>
+  </ul>
+</section>
+<section>
+  <h2>Daran bauen wir gerade</h2>
+  <ul>
+    <li>Gerade nichts Großes. Die letzte Beta hat viel gebracht, und in 0.5.0 kommt, was ihre Tester finden</li>
+  </ul>
+</section>
+<section>
+  <h2>Geht, mit Lücken</h2>
+  <ul>
+    <li>Plugins für den Ton: Unter Windows wurden nur wenige echte ausprobiert und kein echtes mit 32 Bit</li>
+    <li>Mehrere Kameras: mit selbst gebastelten Aufnahmen ausprobiert, nicht mit echten</li>
+    <li>Greenscreen: Haare verlieren etwas von ihrem Rand</li>
+    <li>Objekt auswählen: Die Verfolgung braucht etwa eine Sekunde pro Frame, lange Clips dauern also</li>
+    <li>3D: Text, Fotos und Videos, aber keine Modelle aus anderen Programmen</li>
+    <li>Bildschirm aufnehmen: nicht auf dem Mac und nicht unter Wayland</li>
+    <li>Einen Song zerlegen: ein Download von 1,8 GB, und ohne Grafikkarte langsam</li>
+    <li>Highlights finden: noch mit keinem echten Stream ausprobiert</li>
+    <li>Windows, Linux und Mac: bisher auf wenigen echten Computern ausprobiert, und für Intel-Macs gibt es nichts</li>
+  </ul>
+</section>
+<section>
+  <h2>Kommt später</h2>
+  <ul>
+    <li>ffmpeg abgeschottet, damit ein Video, das Schaden anrichten soll, nicht an deine Dateien kommt</li>
+    <li>Projekte aus CapCut, soweit ihr Format das zulässt</li>
+    <li>Ein Objekt aus dem Bild radieren und altes Material größer und sauberer machen</li>
+    <li>Ein Installer, vor dem Windows nicht warnt</li>
+    <li>Nach 1.0: HDR und echte 10 Bit, Kamera-RAW, Projekte aus Premiere und Resolve, gemeinsam live schneiden, eine Fernbedienung fürs Handy</li>
+  </ul>
+</section>
+<section>
+  <h2>Wird es nicht geben</h2>
+  <ul>
+    <li>Bezahlversionen, erzwungene Wasserzeichen, Exportlimits oder Konten, die du anlegen musst</li>
+    <li>Dass dein Material irgendwohin hochgeladen wird, ohne dass du das willst</li>
+    <li>Einen eigenen Videocodec. Das kann ffmpeg gut</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">Dir fehlt etwas? <a href="https://github.com/rustcut/rustcut/issues/new/choose">Erzähl uns, was du machen wolltest</a>. Das hilft mehr als der Name einer Funktion.</p>
+<p class="credit">Alle 271 Punkte stehen in der <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">langen Liste</a>, jeder mit dem, was noch fehlt.</p>
+</main>
+
+<footer>
+  <nav aria-label="Links zum Projekt">
+    <a href="/de/features/">Funktionen</a>
+    <a href="/de/guide/">Anleitung</a>
+    <a href="/de/install/">Installieren</a>
+    <a href="/de/roadmap/" aria-current="page">Roadmap</a>
+    <a href="/de/safe/">Sicher?</a>
+    <a href="/de/versions/">Versionen</a>
+    <a href="/de/help/">Mithelfen</a>
+    <a href="https://github.com/rustcut/rustcut">Quellcode</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">Diese Seite hat eine Maschine übersetzt. Wenn etwas komisch klingt, <a href="https://github.com/rustcut/rustcut/issues/new/choose">sag uns, wie du es sagen würdest</a>.</p>
+    <p>rustcut ist in Rust geschrieben und steht unter der <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Deine Videos gehören dir. Die Krabbe Ferris stammt von <a href="https://rustacean.net">Karen Rustad Tölva</a>, die Scheren sind von uns.</p>
+</footer>
+</body>
+</html>

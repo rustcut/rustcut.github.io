@@ -1,0 +1,51 @@
+title: Plany rustcut: co działa, co powstaje, co będzie później
+short: Dokąd zmierza rustcut
+about: Gotowe: {{done}} z {{all}} rzeczy. Co działa, co właśnie powstaje, co będzie później i czego nigdy nie zrobimy.
+
+<h1>Plany</h1>
+<p>Wersja 1.0 to lista {{all}} rzeczy. Wyjdzie, gdy wszystkie będą gotowe, daty nie ma.</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, {{done}}fr) minmax(min-content, {{begun}}fr) minmax(min-content, {{open}}fr)">
+  <div class="clip"><b>{{done}}</b><small>gotowe</small></div>
+  <div class="clip"><b>{{begun}}</b><small>zaczęte</small></div>
+  <div class="clip"><b>{{open}}</b><small>otwarte</small></div>
+</figure>
+<p class="count">Stan na {{counted}}. „Gotowe” znaczy zbudowane i przetestowane. Jeśli nikt tego nie sprawdził na prawdziwym sprzęcie lub materiale, liczy się tylko jako zaczęte.</p>
+
+<div class="asks">
+<section>
+  <h2>Działa</h2>
+  <ul>
+{{works}}
+  </ul>
+</section>
+<section>
+  <h2>Teraz powstaje</h2>
+  <ul>
+{{building}}
+  </ul>
+</section>
+<section>
+  <h2>Działa, ale z brakami</h2>
+  <ul>
+{{gaps}}
+  </ul>
+</section>
+<section>
+  <h2>Będzie później</h2>
+  <ul>
+{{later}}
+  </ul>
+</section>
+<section>
+  <h2>Tego nie będzie</h2>
+  <ul>
+    <li>Płatnych wersji, wymuszonych znaków wodnych, limitów eksportu ani kont, które trzeba zakładać</li>
+    <li>Wysyłania twojego materiału gdziekolwiek bez twojej prośby</li>
+    <li>Własnego kodeka wideo. ffmpeg robi to dobrze</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">Czegoś brakuje? <a href="https://github.com/rustcut/rustcut/issues/new/choose">Napisz nam, co próbujesz zrobić</a>. To pomaga bardziej niż nazwa funkcji.</p>
+<p class="credit">Wszystkie rzeczy z listy ({{all}}), każdą z tym, czego jeszcze w niej brakuje, znajdziesz na <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">długiej liście</a>.</p>

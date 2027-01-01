@@ -1,0 +1,94 @@
+title: 安装 rustcut：Windows、Linux、Mac
+short: 安装 rustcut
+about: 解压、启动、电脑弹警告时点哪里、更新、代理，以及怎么卸载。
+
+<h1>安装与上手</h1>
+<p>还没有安装文件的话，先<a href="/zh/">下载</a>。</p>
+
+<div class="systems">
+<details open id="on-windows">
+  <summary><h2>Windows 10 和 11</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>运行 windows-setup.exe。Windows 可能会提示发布者未知：点“更多信息”，再点“仍要运行”。<a href="/zh/safe/">为什么会这样</a>。</li>
+    <li>选一个文件夹。只为当前用户安装，不需要管理员权限。不要装在 Program Files 下，因为 rustcut 更新自己时需要能写入所在文件夹。</li>
+  </ol>
+  <p>不想安装：从 <a href="https://github.com/rustcut/rustcut/releases/latest">GitHub</a> 下载 zip，解压到单独的文件夹里，运行 rustcut.exe。</p>
+  </div><div>
+  <h3>怎么卸载</h3>
+  <p>设置、应用、rustcut、卸载。卸载时会问你要不要把下面这两个文件夹也一起删掉。如果用的是 zip，删掉它的文件夹，再把这两个路径输入资源管理器的地址栏：</p>
+  <dl>
+    <dt>%APPDATA%\rustcut</dt><dd>设置、草稿，以及每个项目的最近十个版本。删之前先看看里面有什么。</dd>
+    <dt>%LOCALAPPDATA%\rustcut</dt><dd>缓存，以及字幕和背景用的模型。</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-linux">
+  <summary><h2>Linux</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>系统需要 glibc 2.28 或更新。也就是 Ubuntu 20.04、Debian 10、Fedora 29 以及之后的版本。</li>
+    <li>把文件解压到属于你自己的文件夹里，这样更新才能写进去。</li>
+    <li>运行里面的“rustcut”。</li>
+  </ol>
+  <h3>显卡驱动</h3>
+  <p>需要你自己准备的只有它。rustcut 用 Vulkan 绘图，没有 Vulkan 时用 OpenGL。如果它提示“没有可用的显卡驱动”，请安装你那块显卡的驱动。导出时会先尝试用显卡，显卡做不了就交给处理器，只是慢一些。</p>
+  <p>Wayland 下暂时还不能录屏。要录屏请用 X11 会话登录。</p>
+  </div><div>
+  <h3>怎么卸载</h3>
+  <p>删掉程序文件夹，还有这三个：</p>
+  <dl>
+    <dt>~/.config/rustcut</dt><dd>设置、草稿，以及每个项目的最近十个版本。删之前先看看里面有什么。</dd>
+    <dt>~/.cache/rustcut</dt><dd>缓存。</dd>
+    <dt>~/.local/share/rustcut</dt><dd>字幕和背景用的模型。</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-mac">
+  <summary><h2>M1 或更新芯片的 Mac</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>需要 macOS 11 或更高版本。打开 macos.dmg，把 rustcut 拖进“应用程序”。</li>
+    <li>启动它。macOS 会提示无法检查这个应用。点“完成”，不要点“移到废纸篓”。</li>
+    <li>打开苹果菜单、“系统设置”、“隐私与安全性”。向下滚动到“安全性”，点“仍要打开”。这个按钮大约只保留一小时。</li>
+    <li>点“仍要打开”确认，并输入密码。只需做一次，以后更新不用再来。</li>
+  </ol>
+  <p>Mac 版刚推出，目前只在 GitHub 的机器上试过。在你的电脑上用得怎么样，<a href="https://discord.gg/5M2BxscqTw">告诉我们</a>。它暂时还不能录屏和录摄像头，也没有 Intel Mac 版。</p>
+  </div><div>
+  <h3>怎么卸载</h3>
+  <p>把 rustcut 从“应用程序”拖到废纸篓，还有这两个文件夹：</p>
+  <dl>
+    <dt>~/Library/Application Support/rustcut</dt><dd>设置、草稿、每个项目的最近十个版本，以及模型。删之前先看看里面有什么。</dd>
+    <dt>~/Library/Caches/rustcut</dt><dd>缓存。</dd>
+  </dl>
+  </div></div>
+</details>
+</div>
+<script src="/site.js"></script>
+
+<div class="first">
+  <h2>刚打开时</h2>
+  <picture><img src="/tutorial-en.webp" width="1400" height="860" loading="lazy" alt="{{tutorial}}"></picture>
+  <div>
+    <p><b>从没剪过视频？</b>第一次启动时，rustcut 会问你要不要跟着教程做。你会在真正的按钮上亲手剪一部小短片，大约十分钟。随时可以停下，以后接着做。之后在“帮助”里的“教程”还能找到它。喜欢看文字的话，有<a href="/zh/guide/">八节短课</a>。</p>
+    <p><b>剪过视频？</b>把文件从文件夹拖进窗口就行。项目会自动保存。在“设置”的“快捷键”里，可以换成 Premiere、Resolve、Final Cut、After Effects、Vegas 或 CapCut 的键位。其他功能按 Ctrl+P 都能搜到。</p>
+    <p><b>卡住了？</b><a href="https://discord.gg/5M2BxscqTw">到 Discord 上问</a>。如果一个按钮你找了五分钟，那是我们的问题，我们想知道。</p>
+  </div>
+</div>
+
+<div class="asks">
+<section id="updates">
+  <h2>更新</h2>
+  <div>
+    <p>有新版本时 rustcut 会告诉你，并先问你。你同意后，它下载文件，核对我们的签名，在你关闭程序时装上。多久检查一次、推送哪些版本，可以在“设置”的“更新与网络”里改。</p>
+  </div>
+</section>
+<section id="proxy">
+  <h2>GitHub 很慢或者打不开？</h2>
+  <div>
+    <p>在“设置”的“更新与网络”里填“下载代理”。地址格式是这样：</p>
+    <pre><code>socks5://127.0.0.1:1080</code></pre>
+    <p>http:// 也可以。之后 rustcut 会用它来检查更新、下载模型和访问 Freesound。留空则跟随系统设置。第一次下载是浏览器的事，代理要在浏览器那边设置。</p>
+  </div>
+</section>
+</div>

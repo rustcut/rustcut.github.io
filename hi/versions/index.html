@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rustcut के सारे वर्ज़न, क्या नया है और फ़ाइलें</title>
+<meta name="description" content="हर वर्ज़न में क्या नया है, और Windows, Linux और Mac के लिए उसकी फ़ाइलें।">
+<link rel="canonical" href="https://rustcut.github.io/hi/versions/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/versions/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/versions/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/versions/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/versions/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/versions/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/versions/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/versions/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/versions/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/versions/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/versions/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/versions/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/versions/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="rustcut के सारे वर्ज़न">
+<meta property="og:description" content="हर वर्ज़न में क्या नया है, और Windows, Linux और Mac के लिए उसकी फ़ाइलें।">
+<meta property="og:url" content="https://rustcut.github.io/hi/versions/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="कैंची जैसी बाँहों वाला rustcut का केकड़ा, प्रोग्राम की विंडो के पास">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/hi/" aria-label="rustcut, डाउनलोड पर जाएँ"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="पेज">
+    <a href="/hi/features/">फ़ीचर</a>
+    <a href="/hi/guide/">गाइड</a>
+    <a href="/hi/install/">इंस्टॉल</a>
+    <a href="/hi/roadmap/">रोडमैप</a>
+    <a href="/hi/safe/">सुरक्षा</a>
+    <a href="/hi/versions/" aria-current="page">वर्ज़न</a>
+    <a href="/hi/help/">मदद करें</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="भाषा: हिन्दी">हिन्दी</summary>
+    <nav aria-label="भाषा">
+      <a href="/versions/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/versions/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/versions/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/versions/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है" aria-current="true">हिन्दी</a>
+      <a href="/es/versions/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/versions/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/versions/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/versions/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/versions/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/versions/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/versions/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>सारे वर्ज़न</h1>
+<p>अपडेट के लिए आपको यहाँ लौटने की ज़रूरत नहीं, rustcut खुद बताता है। आपके कंप्यूटर के लिए सबसे नया वर्ज़न <a href="/hi/">पहले पेज</a> पर है।</p>
+
+<div id="versions" data-size="{mb}&nbsp;MB" data-none="कोई फ़ाइल नहीं">
+  <p class="instead">सारी फ़ाइलों वाली सूची <a href="https://github.com/rustcut/rustcut/releases">GitHub पर</a> है।</p>
+</div>
+<p class="gone">0.3.0-beta.4 से पहले का सब कुछ जान-बूझकर हटाया गया है। उनमें किसी अजनबी का प्रोजेक्ट खोलना <a href="/hi/safe/">सुरक्षित नहीं था</a>।</p>
+<script src="/site.js"></script>
+<script src="/versions.js"></script>
+</main>
+
+<footer>
+  <nav aria-label="लिंक">
+    <a href="/hi/features/">फ़ीचर</a>
+    <a href="/hi/guide/">गाइड</a>
+    <a href="/hi/install/">इंस्टॉल</a>
+    <a href="/hi/roadmap/">रोडमैप</a>
+    <a href="/hi/safe/">सुरक्षा</a>
+    <a href="/hi/versions/" aria-current="page">वर्ज़न</a>
+    <a href="/hi/help/">मदद करें</a>
+    <a href="https://github.com/rustcut/rustcut">कोड</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">इस पेज का अनुवाद मशीन ने किया है। कुछ अटपटा लगे तो <a href="https://github.com/rustcut/rustcut/issues/new/choose">हमें बताएँ कि आप इसे कैसे कहेंगे</a>।</p>
+    <p>rustcut Rust में लिखा गया है और <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a> के तहत है। आपके वीडियो आपके हैं। Ferris केकड़ा <a href="https://rustacean.net">Karen Rustad Tölva</a> का बनाया है, कैंची हमारी है।</p>
+</footer>
+</body>
+</html>

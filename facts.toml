@@ -1,4 +1,6 @@
 # What the pages say that changes with the versions of rustcut, and the words that stand on every page.
+# `tag` is the language as browsers want it, `also` the line for those whose browser prefers it, `machine` says so
+# when nobody who speaks it has read the pages yet.
 # Change it here, run `python3 make.py`, commit everything it wrote.
 
 # several cameras came with 0.3.0-beta.8
@@ -12,6 +14,11 @@ all = 271
 [en]
 tutorial = "The tutorial in rustcut: the window is dark except for one part, and a few words say what to do there."
 root = "/"
+name = "English"
+tag = "en"
+also = "This page is also in English"
+language = "Language"
+machine = false
 cant = "HDR, plugins for the picture, Intel Macs."
 counted = "1 January 2027"
 works = [
@@ -46,13 +53,14 @@ gaps = [
   "Windows, Linux and Mac: tried on few real computers so far, and there’s nothing for Intel Macs",
 ]
 later = [
-  "A closed room for ffmpeg, so that a video made to do harm can’t get at your files",
+  "Walling ffmpeg off, so that a video made to do harm can’t get at your files",
   "Projects from CapCut, as far as their format allows",
   "Erasing an object from the picture, and making old footage larger and cleaner",
   "An installer that Windows doesn’t warn about",
   "After 1.0: HDR and real 10 bit, camera RAW, projects from Premiere and Resolve, editing together live, a remote for your phone",
 ]
 menu_features = "Features"
+menu_guide = "Guide"
 menu_install = "Install"
 menu_roadmap = "Roadmap"
 menu_safe = "Is it safe?"
@@ -68,6 +76,11 @@ foot = 'rustcut is written in Rust and is under the <a href="https://github.com/
 [ru]
 tutorial = "Обучение в rustcut: окно затемнено, кроме одной части, и рядом написано, что с ней сделать."
 root = "/ru/"
+name = "Русский"
+tag = "ru"
+also = "Эта страница есть и на русском"
+language = "Язык"
+machine = false
 cant = "HDR, плагинов для картинки и версии для Mac с Intel."
 counted = "1 января 2027"
 works = [
@@ -109,6 +122,7 @@ later = [
   "После 1.0: HDR и настоящие 10 бит, RAW с камер, проекты из Premiere и Resolve, совместный монтаж в реальном времени, пульт в телефоне",
 ]
 menu_features = "Возможности"
+menu_guide = "Уроки"
 menu_install = "Установка"
 menu_roadmap = "Планы"
 menu_safe = "Безопасность"
@@ -120,3 +134,561 @@ links = "Ссылки"
 code = "Код"
 picture = "Краб rustcut с ножницами вместо клешней и окно программы"
 foot = 'rustcut написан на Rust, лицензия <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Ваши видео принадлежат вам. Автор краба Ферриса <a href="https://rustacean.net">Karen Rustad Tölva</a>, ножницы наши.'
+
+[zh]
+tutorial = "rustcut 里的教程：窗口除了一处之外都暗下来，旁边用几句话说明在那里做什么。"
+root = "/zh/"
+name = "简体中文"
+tag = "zh-Hans"
+also = "本页面也有中文版"
+language = "语言"
+machine = '本页由机器翻译，哪里读着别扭，<a href="https://github.com/rustcut/rustcut/issues/new/choose">告诉我们你会怎么说</a>。'
+cant = "还不支持 HDR 和画面插件，也没有 Intel Mac 版。"
+counted = "2027年1月1日"
+works = [
+  "<b>剪辑。</b>轨道数量不限，修剪时后面的内容可以跟着移动，也可以不动，吸附、标记点，任何操作都能撤销",
+  "<b>卡点。</b>点一下，缩放、抖动、闪光和变速就跟上歌曲的节拍，里面的每一项都能改",
+  "<b>长录像。</b>自动找出直播里最热闹的时刻，做成短片段",
+  "<b>运动。</b>带曲线的关键帧、现成动画、曲线变速、运动模糊",
+  "<b>画面。</b>蒙版、混合模式、模糊、光效、粒子、形状、画笔、56 种转场、滤镜和 LUT。点一下物体就能把它抠出来",
+  "<b>声音。</b>调音台、均衡器、压缩器、降噪、适配 YouTube 等平台的响度、按声音对齐多段录音，还支持你自己的 VST2、VST3 和 CLAP 插件。一首歌可以拆成人声、鼓、贝斯和其余部分",
+  "<b>看着文字剪。</b>删掉文字，视频就在那里剪掉。把句子拖到别处，视频跟着走。口头禅、停顿和脏话会自动找出来",
+  "<b>文字。</b>每个词可以有自己的样式，可以沿曲线排或分栏排，加气泡和马克笔底色，让字母弹跳，还有滚动片尾字幕",
+  "<b>一键字幕，</b>正在读的词高亮，支持导入和导出 SRT、VTT、ASS 文件",
+  "<b>模板，</b>以及把横屏视频改成竖屏，人物保持在画面里",
+  "<b>朗读。</b>用电脑自带的语音读出你的文字和字幕",
+  "<b>他人分享的素材包：</b>免费的特效、贴纸、声音等，每一个都标明作者和许可",
+  "<b>导出</b> H.264、HEVC、AV1 和 ProRes，4K 也行，没有限制。也可以导出成 Premiere Pro、DaVinci Resolve 和 Final Cut Pro 的时间线",
+  "<b>十一种语言，</b>其中九种目前是机器翻译",
+  "<b>不怕丢。</b>rustcut 无论何时被强行关闭，最多丢失 30 秒的工作",
+]
+building = [
+  "眼下没有大的项目。上一个测试版加了很多东西，0.5.0 会处理测试者发现的问题",
+]
+gaps = [
+  "声音插件：在 Windows 上只试过少数几个真实插件，32 位的一个都没试过",
+  "多机位：只用我们自己造的录像试过，没试过真实拍摄的",
+  "绿幕：头发边缘会损失一点",
+  "选取物体：跟踪时每帧大约要一秒，长片段很费时间",
+  "3D：支持文字、照片和视频，但不能导入其他软件的模型",
+  "录屏：Mac 上不行，Wayland 上也不行",
+  "分离歌曲：要下载 1.8 GB，没有显卡会很慢",
+  "查找高光：还没在真实直播上试过",
+  "Windows、Linux 和 Mac：目前只在少数真实电脑上试过，而且没有 Intel Mac 版",
+]
+later = [
+  "把 ffmpeg 隔离起来，让恶意制作的视频碰不到你的文件",
+  "打开 CapCut 的项目，能做到什么程度取决于它的格式",
+  "从画面中抹掉物体，把老素材放大、修干净",
+  "Windows 不会弹警告的安装程序",
+  "1.0 之后：HDR 和真正的 10 bit、相机 RAW、打开 Premiere 和 Resolve 的项目、多人实时协作剪辑、手机遥控器",
+]
+menu_features = "功能"
+menu_guide = "教程"
+menu_install = "安装"
+menu_roadmap = "路线图"
+menu_safe = "安全吗"
+menu_versions = "版本"
+menu_help = "参与"
+home = "rustcut，前往下载"
+pages = "页面"
+links = "链接"
+code = "代码"
+picture = "rustcut 的螃蟹吉祥物，两只手臂是剪刀，旁边是软件窗口"
+foot = 'rustcut 用 Rust 编写，采用 <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a> 许可。你的视频归你所有。螃蟹 Ferris 由 <a href="https://rustacean.net">Karen Rustad Tölva</a> 创作，剪刀是我们加的。'
+
+[hi]
+tutorial = "rustcut का ट्यूटोरियल: एक हिस्से को छोड़कर पूरी विंडो अँधेरी है, और कुछ शब्द बताते हैं कि वहाँ क्या करना है।"
+root = "/hi/"
+name = "हिन्दी"
+tag = "hi"
+also = "यह पेज हिन्दी में भी है"
+language = "भाषा"
+machine = 'इस पेज का अनुवाद मशीन ने किया है। कुछ अटपटा लगे तो <a href="https://github.com/rustcut/rustcut/issues/new/choose">हमें बताएँ कि आप इसे कैसे कहेंगे</a>।'
+cant = "HDR, तस्वीर के लिए प्लगइन और Intel Mac अभी नहीं।"
+counted = "1 जनवरी 2027"
+works = [
+  "<b>कटिंग।</b> जितने चाहें ट्रैक, बाकी को खिसकाकर या बिना खिसकाए ट्रिम, स्नैपिंग, मार्कर, हर चीज़ के लिए अनडू",
+  "<b>एडिट्स।</b> एक क्लिक में आपके गाने की बीट पर ज़ूम, शेक, फ़्लैश और स्पीड, और उसमें सब कुछ बदला जा सकता है",
+  "<b>लंबी रिकॉर्डिंग।</b> स्ट्रीम के सबसे जोशीले पल ढूँढकर छोटी क्लिप बना दी जाती हैं",
+  "<b>मूवमेंट।</b> कर्व वाले कीफ़्रेम, तैयार एनिमेशन, स्पीड रैंप, मोशन ब्लर",
+  "<b>तस्वीर।</b> मास्क, ब्लेंड मोड, ब्लर, लाइट, पार्टिकल, शेप, ड्रॉइंग, 56 ट्रांज़िशन, फ़िल्टर और LUT। किसी ऑब्जेक्ट पर क्लिक करके उसे काटकर अलग करें",
+  "<b>साउंड।</b> मिक्सर, इक्वलाइज़र, कंप्रेसर, नॉइज़ रिमूवल, YouTube और दूसरों के लिए लाउडनेस, आवाज़ से रिकॉर्डिंग का मिलान, और आपके अपने VST2, VST3 और CLAP प्लगइन। गाना आवाज़, ड्रम, बेस और बाकी हिस्से में अलग हो जाता है",
+  "<b>टेक्स्ट से कटिंग।</b> शब्द डिलीट करें, वीडियो वहीं कट जाता है। वाक्य खींचकर कहीं और ले जाएँ, वीडियो साथ चलता है। फ़ालतू शब्द, ठहराव और गालियाँ अपने आप ढूँढ ली जाती हैं",
+  "<b>टेक्स्ट।</b> हर शब्द अपने स्टाइल में, कर्व पर या कॉलम में, पीछे बबल और मार्कर के साथ, उछलते अक्षर, और चलते हुए क्रेडिट",
+  "<b>एक क्लिक में कैप्शन,</b> बोला जा रहा शब्द चमकता हुआ, और SRT, VTT और ASS फ़ाइलें अंदर और बाहर",
+  "<b>टेम्पलेट,</b> और चौड़े वीडियो से वर्टिकल, जिसमें इंसान फ़्रेम में रहता है",
+  "<b>आवाज़ें।</b> आपके कंप्यूटर की आवाज़ें आपके टेक्स्ट और कैप्शन पढ़ती हैं",
+  "<b>दूसरों के पैक:</b> लोगों के शेयर किए फ़्री इफ़ेक्ट, स्टिकर, साउंड और बहुत कुछ, हर एक के साथ बनाने वाले का नाम और लाइसेंस",
+  "<b>एक्सपोर्ट</b> H.264, HEVC, AV1 और ProRes में, 4K में भी, बिना लिमिट। या Premiere Pro, DaVinci Resolve और Final Cut Pro के लिए टाइमलाइन के रूप में",
+  "<b>ग्यारह भाषाएँ,</b> जिनमें से नौ का अनुवाद अभी तक मशीन का है",
+  "<b>आपका काम सुरक्षित है।</b> rustcut कभी भी अचानक बंद हो जाए, ज़्यादा से ज़्यादा 30 सेकंड का काम जाता है",
+]
+building = [
+  "अभी कोई बड़ी चीज़ नहीं। पिछले बीटा में बहुत कुछ आया, और 0.5.0 में वह ठीक होगा जो टेस्टर ढूँढें",
+]
+gaps = [
+  "साउंड के प्लगइन: Windows पर सिर्फ़ कुछ असली प्लगइन आज़माए गए हैं, और 32 bit वाला एक भी असली नहीं",
+  "कई कैमरे: हमारी खुद बनाई रिकॉर्डिंग पर आज़माया गया, असली पर नहीं",
+  "ग्रीन स्क्रीन: बालों के किनारे थोड़े कट जाते हैं",
+  "ऑब्जेक्ट सिलेक्ट करना: उसके पीछे चलने में हर फ़्रेम पर लगभग एक सेकंड लगता है, इसलिए लंबी क्लिप में समय लगता है",
+  "3D: टेक्स्ट, फ़ोटो और वीडियो हैं, पर दूसरे प्रोग्रामों के मॉडल नहीं",
+  "स्क्रीन रिकॉर्डिंग: Mac पर नहीं, और Wayland पर भी नहीं",
+  "गाने को अलग-अलग करना: 1.8 GB का डाउनलोड, और ग्राफ़िक्स कार्ड के बिना धीमा",
+  "हाइलाइट खोजना: किसी असली स्ट्रीम पर अभी तक नहीं आज़माया गया",
+  "Windows, Linux और Mac: अभी तक कम ही असली कंप्यूटरों पर आज़माया गया है, और Intel Mac के लिए कुछ नहीं है",
+]
+later = [
+  "ffmpeg को अलग-थलग रखना, ताकि नुकसान के इरादे से बना वीडियो आपकी फ़ाइलों तक न पहुँच सके",
+  "CapCut के प्रोजेक्ट, जहाँ तक उनका फ़ॉर्मैट इजाज़त दे",
+  "तस्वीर से कोई ऑब्जेक्ट मिटाना, और पुराना फ़ुटेज बड़ा और साफ़ करना",
+  "ऐसा इंस्टॉलर जिस पर Windows चेतावनी न दे",
+  "1.0 के बाद: HDR और असली 10 bit, कैमरा RAW, Premiere और Resolve के प्रोजेक्ट, साथ मिलकर लाइव एडिटिंग, आपके फ़ोन पर रिमोट",
+]
+menu_features = "फ़ीचर"
+menu_guide = "गाइड"
+menu_install = "इंस्टॉल"
+menu_roadmap = "रोडमैप"
+menu_safe = "सुरक्षा"
+menu_versions = "वर्ज़न"
+menu_help = "मदद करें"
+home = "rustcut, डाउनलोड पर जाएँ"
+pages = "पेज"
+links = "लिंक"
+code = "कोड"
+picture = "कैंची जैसी बाँहों वाला rustcut का केकड़ा, प्रोग्राम की विंडो के पास"
+foot = 'rustcut Rust में लिखा गया है और <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a> के तहत है। आपके वीडियो आपके हैं। Ferris केकड़ा <a href="https://rustacean.net">Karen Rustad Tölva</a> का बनाया है, कैंची हमारी है।'
+
+[es]
+tutorial = "El tutorial dentro de rustcut: la ventana está oscurecida salvo una parte, y unas pocas palabras dicen qué hacer ahí."
+root = "/es/"
+name = "Español"
+tag = "es"
+also = "Esta página también está en español"
+language = "Idioma"
+machine = 'Esta página la ha traducido una máquina. Si algo suena raro, <a href="https://github.com/rustcut/rustcut/issues/new/choose">dinos cómo lo dirías tú</a>.'
+cant = "HDR, plugins para la imagen, Mac con Intel."
+counted = "1 de enero de 2027"
+works = [
+  "<b>Corte.</b> Todas las pistas que quieras, recorte con o sin mover el resto, imán, marcadores y deshacer para todo",
+  "<b>Edits.</b> Zoom, temblor, destello y velocidad al beat de tu canción con un clic, y todo lo de dentro se puede cambiar",
+  "<b>Grabaciones largas.</b> Encuentra los momentos más movidos de un directo y los convierte en clips cortos",
+  "<b>Movimiento.</b> Fotogramas clave con curvas, animaciones ya hechas, curvas de velocidad y desenfoque de movimiento",
+  "<b>Imagen.</b> Máscaras, modos de fusión, desenfoque, luz, partículas, formas, dibujo, 56 transiciones, filtros y LUTs. Haz clic en un objeto para recortarlo",
+  "<b>Sonido.</b> Mezclador, ecualizador, compresor, reducción de ruido, volumen para YouTube y otras plataformas, sincronizar grabaciones por el sonido y tus propios plugins VST2, VST3 y CLAP. Una canción se separa en voz, batería, bajo y el resto",
+  "<b>Editar desde el texto.</b> Borra palabras y el video se corta ahí. Arrastra una frase a otro sitio y el video la sigue. Las muletillas, las pausas y las palabrotas se encuentran solas",
+  "<b>Texto.</b> Cada palabra con su estilo, en curva o en columnas, con globos de diálogo y marcador detrás, letras que rebotan y créditos que suben",
+  "<b>Subtítulos con un clic,</b> con la palabra hablada iluminada, y archivos SRT, VTT y ASS de entrada y salida",
+  "<b>Plantillas,</b> y videos horizontales convertidos en verticales sin que la persona se salga del plano",
+  "<b>Voces</b> de tu equipo que leen tus textos y subtítulos",
+  "<b>Packs de otros:</b> efectos, stickers, sonidos y más, gratis y compartidos por la gente, cada uno con su autoría y su licencia",
+  "<b>Exportación</b> en H.264, HEVC, AV1 y ProRes, también en 4K, sin límite. O como línea de tiempo para Premiere Pro, DaVinci Resolve y Final Cut Pro",
+  "<b>Once idiomas,</b> nueve de ellos traducidos por ahora por una máquina",
+  "<b>Tu trabajo está a salvo.</b> Aunque rustcut se cierre de golpe, se pierden como mucho 30 segundos",
+]
+building = [
+  "Nada grande por ahora. La última beta trajo mucho, y en la 0.5.0 entra lo que encuentre la gente que la prueba",
+]
+gaps = [
+  "Plugins de sonido: en Windows solo se han probado unos pocos reales, y ninguno real de 32 bits",
+  "Varias cámaras: probado con grabaciones inventadas por nosotros, no con reales",
+  "Pantalla verde: el pelo pierde algo del borde",
+  "Seleccionar un objeto: lo sigue a un segundo por fotograma más o menos, así que los clips largos tardan",
+  "3D: texto, fotos y videos, pero no modelos de otros programas",
+  "Grabar la pantalla: ni en Mac ni en Wayland",
+  "Separar una canción: hay que descargar 1.8 GB, y sin tarjeta gráfica va lento",
+  "Buscar highlights: aún no se ha probado con un directo real",
+  "Windows, Linux y Mac: probado hasta ahora en pocos equipos reales, y no hay nada para Mac con Intel",
+]
+later = [
+  "Aislar ffmpeg, para que un video hecho con mala idea no llegue a tus archivos",
+  "Proyectos de CapCut, hasta donde permita su formato",
+  "Borrar un objeto de la imagen, y agrandar y limpiar grabaciones antiguas",
+  "Un instalador del que Windows no se queje",
+  "Después de la 1.0: HDR y 10 bits de verdad, RAW de cámara, proyectos de Premiere y Resolve, edición a varias manos en directo y un mando para tu teléfono",
+]
+menu_features = "Funciones"
+menu_guide = "Guía"
+menu_install = "Instalar"
+menu_roadmap = "Planes"
+menu_safe = "¿Es seguro?"
+menu_versions = "Versiones"
+menu_help = "Ayudar"
+home = "rustcut, a la descarga"
+pages = "Páginas"
+links = "Enlaces"
+code = "Código"
+picture = "El cangrejo de rustcut, con tijeras por pinzas, junto a la ventana del programa"
+foot = 'rustcut está escrito en Rust y tiene licencia <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Tus videos son tuyos. El cangrejo Ferris es de <a href="https://rustacean.net">Karen Rustad Tölva</a>, las tijeras son nuestras.'
+
+[fr]
+tutorial = "Le tutoriel dans rustcut : la fenêtre est assombrie sauf une partie, et quelques mots disent quoi y faire."
+root = "/fr/"
+name = "Français"
+tag = "fr"
+also = "Cette page existe aussi en français"
+language = "Langue"
+machine = 'Cette page a été traduite par une machine. Si quelque chose sonne faux, <a href="https://github.com/rustcut/rustcut/issues/new/choose">dites-nous comment vous le diriez</a>.'
+cant = "Le HDR, les plugins pour l’image, les Mac Intel."
+counted = "1er janvier 2027"
+works = [
+  "<b>Montage.</b> Autant de pistes que vous voulez, rognage avec ou sans déplacer le reste, magnétisme, marqueurs, tout peut s’annuler",
+  "<b>Edits.</b> Zoom, tremblement, flash et vitesse sur le beat de votre chanson en un clic, et tout reste modifiable",
+  "<b>Longs enregistrements.</b> Les moments les plus animés d’un stream sont repérés et deviennent des clips courts",
+  "<b>Mouvement.</b> Images clés avec des courbes, animations toutes prêtes, courbes de vitesse, flou de mouvement",
+  "<b>Image.</b> Masques, modes de fusion, flou, lumière, particules, formes, dessin, 56 transitions, filtres et LUT. Un clic sur un objet le détoure",
+  "<b>Son.</b> Mixeur, égaliseur, compresseur, réduction du bruit, volume sonore pour YouTube et les autres, synchronisation des enregistrements par le son, et vos propres plugins VST2, VST3 et CLAP. Une chanson se sépare en voix, batterie, basse et le reste",
+  "<b>Montage par le texte.</b> Supprimez des mots et la vidéo est coupée là. Déplacez une phrase et la vidéo suit. Les tics de langage, les pauses et les gros mots sont repérés pour vous",
+  "<b>Texte.</b> Chaque mot dans son propre style, en arc ou en colonnes, avec des bulles et du surligneur derrière, des lettres qui rebondissent et un générique qui défile",
+  "<b>Sous-titres en un clic,</b> avec le mot prononcé qui s’allume, et des fichiers SRT, VTT et ASS en entrée comme en sortie",
+  "<b>Modèles,</b> et des vidéos horizontales passées en vertical avec la personne gardée à l’image",
+  "<b>Des voix</b> de votre ordinateur lisent vos textes et vos sous-titres",
+  "<b>Des packs des autres :</b> effets, stickers, sons et plus, gratuits et partagés par les gens, chacun avec son auteur et sa licence",
+  "<b>Export</b> en H.264, HEVC, AV1 et ProRes, en 4K aussi, sans limite. Ou sous forme de timeline pour Premiere Pro, DaVinci Resolve et Final Cut Pro",
+  "<b>Onze langues,</b> dont neuf traduites par une machine pour l’instant",
+  "<b>Votre travail est à l’abri.</b> Même si rustcut est arrêté net, vous perdez au plus 30 secondes",
+]
+building = [
+  "Rien de gros pour le moment. La dernière bêta a apporté beaucoup, et la 0.5.0 recevra ce que trouvent ses testeurs",
+]
+gaps = [
+  "Plugins audio : seuls quelques vrais ont été essayés sous Windows, et aucun vrai en 32 bits",
+  "Plusieurs caméras : essayé avec des enregistrements fabriqués par nous, pas avec de vrais",
+  "Fond vert : les cheveux perdent un peu de leur contour",
+  "Sélection d’un objet : le suivi prend environ une seconde par image, les longs clips demandent donc du temps",
+  "3D : texte, photos et vidéos, mais pas de modèles venant d’autres programmes",
+  "Enregistrement de l’écran : ni sur Mac ni sous Wayland",
+  "Séparer une chanson : un téléchargement de 1,8 Go, et c’est lent sans carte graphique",
+  "Détection des moments forts : pas encore essayée sur un vrai stream",
+  "Windows, Linux et Mac : essayé sur peu de vrais ordinateurs jusqu’ici, et il n’y a rien pour les Mac Intel",
+]
+later = [
+  "Isoler ffmpeg, pour qu’une vidéo piégée ne puisse pas atteindre vos fichiers",
+  "Les projets de CapCut, dans la mesure où leur format le permet",
+  "Effacer un objet de l’image, agrandir et nettoyer de vieilles images",
+  "Un installateur contre lequel Windows ne met pas en garde",
+  "Après la 1.0 : HDR et vrai 10 bits, RAW de caméra, projets de Premiere et Resolve, montage à plusieurs en direct, une télécommande sur votre téléphone",
+]
+menu_features = "Fonctions"
+menu_guide = "Guide"
+menu_install = "Installer"
+menu_roadmap = "À venir"
+menu_safe = "Sécurité"
+menu_versions = "Versions"
+menu_help = "Aider"
+home = "rustcut, vers le téléchargement"
+pages = "Pages"
+links = "Liens"
+code = "Code"
+picture = "Le crabe de rustcut, des ciseaux en guise de pinces, à côté de la fenêtre du programme"
+foot = 'rustcut est écrit en Rust et publié sous <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Vos vidéos sont à vous. Le crabe Ferris est de <a href="https://rustacean.net">Karen Rustad Tölva</a>, les ciseaux sont de nous.'
+
+[pt]
+tutorial = "O tutorial no rustcut: a janela fica escura menos uma parte, e poucas palavras dizem o que fazer ali."
+root = "/pt/"
+name = "Português"
+tag = "pt-BR"
+also = "Esta página também está em português"
+language = "Idioma"
+machine = 'Esta página foi traduzida por uma máquina. Se algo soar estranho, <a href="https://github.com/rustcut/rustcut/issues/new/choose">conte como você diria</a>.'
+cant = "HDR, plugins de imagem, Macs Intel."
+counted = "1º de janeiro de 2027"
+works = [
+  "<b>Corte.</b> Quantas faixas quiser, aparar movendo ou não o resto, encaixe, marcadores, desfazer para tudo",
+  "<b>Edits.</b> Zoom, tremida, flash e velocidade na batida da sua música com um clique, e dá para mudar tudo o que tem dentro",
+  "<b>Gravações longas.</b> Os momentos mais animados de uma live são encontrados e viram clipes curtos",
+  "<b>Movimento.</b> Keyframes com curvas, animações prontas, curvas de velocidade, desfoque de movimento",
+  "<b>Imagem.</b> Máscaras, modos de mesclagem, desfoque, luz, partículas, formas, desenho, 56 transições, filtros e LUTs. Clique num objeto para recortá-lo",
+  "<b>Som.</b> Mixer, equalizador, compressor, remoção de ruído, volume para YouTube e outros, alinhamento de gravações pelo som e os seus próprios plugins VST2, VST3 e CLAP. Uma música se separa em voz, bateria, baixo e o resto",
+  "<b>Edição pelo texto.</b> Apague palavras e o vídeo é cortado ali. Arraste uma frase para outro lugar e o vídeo vai atrás. Vícios de linguagem, pausas e palavrões são encontrados para você",
+  "<b>Texto.</b> Cada palavra com seu próprio estilo, em curva ou em colunas, com balões e marca-texto atrás, letras que quicam e créditos que sobem",
+  "<b>Legendas em um clique,</b> com a palavra falada acesa, e arquivos SRT, VTT e ASS entrando e saindo",
+  "<b>Modelos,</b> e vídeos deitados que ficam em pé com a pessoa no quadro",
+  "<b>Vozes</b> do seu computador leem os seus textos e legendas",
+  "<b>Pacotes de outras pessoas:</b> efeitos, figurinhas, sons e mais, de graça, compartilhados pelo pessoal, cada um com autor e licença",
+  "<b>Exportação</b> em H.264, HEVC, AV1 e ProRes, em 4K também, sem limite. Ou como linha do tempo para Premiere Pro, DaVinci Resolve e Final Cut Pro",
+  "<b>Onze idiomas,</b> nove deles traduzidos por uma máquina até agora",
+  "<b>Seu trabalho está a salvo.</b> Mesmo que o rustcut seja fechado à força, no máximo 30 segundos se perdem",
+]
+building = [
+  "Nada grande no momento. A última beta trouxe muita coisa, e a 0.5.0 recebe o que os testadores encontrarem",
+]
+gaps = [
+  "Plugins de som: poucos plugins reais foram testados no Windows, e nenhum real de 32 bits",
+  "Várias câmeras: testado com gravações que inventamos, não com gravações reais",
+  "Tela verde: o cabelo perde um pouco do contorno",
+  "Selecionar um objeto: ele segue o objeto a cerca de um segundo por quadro, então clipes longos demoram",
+  "3D: texto, fotos e vídeos, mas nada de modelos de outros programas",
+  "Gravar a tela: não funciona no Mac nem no Wayland",
+  "Separar uma música: um download de 1,8 GB, e lento sem placa de vídeo",
+  "Achar destaques: ainda não foi testado numa live de verdade",
+  "Windows, Linux e Mac: testado em poucos computadores reais até agora, e não há nada para Macs Intel",
+]
+later = [
+  "Isolar o ffmpeg, para que um vídeo feito com más intenções não chegue aos seus arquivos",
+  "Projetos do CapCut, até onde o formato deles permitir",
+  "Apagar um objeto da imagem, e ampliar e limpar gravações antigas",
+  "Um instalador sobre o qual o Windows não faça alerta",
+  "Depois da 1.0: HDR e 10 bits de verdade, RAW de câmera, projetos do Premiere e do Resolve, edição em grupo ao vivo, um controle remoto no celular",
+]
+menu_features = "Recursos"
+menu_guide = "Guia"
+menu_install = "Instalar"
+menu_roadmap = "Roadmap"
+menu_safe = "É seguro?"
+menu_versions = "Versões"
+menu_help = "Ajudar"
+home = "rustcut, para o download"
+pages = "Páginas"
+links = "Links"
+code = "Código"
+picture = "O caranguejo do rustcut, com tesouras no lugar das garras, ao lado da janela do programa"
+foot = 'O rustcut é escrito em Rust e tem licença <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Seus vídeos são seus. O caranguejo Ferris é de <a href="https://rustacean.net">Karen Rustad Tölva</a>, as tesouras são nossas.'
+
+[id]
+tutorial = "Tutorial di rustcut: jendelanya digelapkan kecuali satu bagian, dan beberapa kata menjelaskan apa yang harus dilakukan di situ."
+root = "/id/"
+name = "Bahasa Indonesia"
+tag = "id"
+also = "Halaman ini juga tersedia dalam bahasa Indonesia"
+language = "Bahasa"
+machine = 'Halaman ini diterjemahkan oleh mesin. Kalau ada yang terdengar aneh, <a href="https://github.com/rustcut/rustcut/issues/new/choose">kasih tahu kami cara kamu mengatakannya</a>.'
+cant = "HDR, plugin untuk gambar, Mac Intel."
+counted = "1 Januari 2027"
+works = [
+  "<b>Memotong.</b> Track sebanyak yang kamu mau, trim dengan atau tanpa menggeser sisanya, snap, marker, urungkan untuk semuanya",
+  "<b>Edits.</b> Satu klik untuk zoom, guncangan, kilat, dan kecepatan mengikuti beat lagu kamu, dan semua isinya bisa diubah",
+  "<b>Rekaman panjang.</b> Momen paling seru dari sebuah stream ditemukan dan dijadikan klip pendek",
+  "<b>Gerakan.</b> Keyframe dengan kurva, animasi siap pakai, speed ramp, motion blur",
+  "<b>Gambar.</b> Mask, mode blend, blur, cahaya, partikel, bentuk, coretan, 56 transisi, filter, dan LUT. Klik sebuah objek untuk memisahkannya",
+  "<b>Suara.</b> Mixer, equalizer, kompresor, penghilang noise, loudness untuk YouTube dan lainnya, menyelaraskan rekaman lewat suaranya, dan plugin VST2, VST3, serta CLAP milikmu. Lagu bisa dipecah jadi vokal, drum, bass, dan sisanya",
+  "<b>Memotong lewat teks.</b> Hapus kata, dan video terpotong di situ. Seret kalimat ke tempat lain, dan videonya ikut. Kata pengisi, jeda, dan kata kasar ditemukan otomatis",
+  "<b>Teks.</b> Setiap kata dengan gayanya sendiri, melengkung atau berkolom, dengan balon dan stabilo di belakangnya, huruf yang memantul, dan kredit bergulir",
+  "<b>Caption sekali klik,</b> dengan kata yang diucapkan menyala, serta impor dan ekspor file SRT, VTT, dan ASS",
+  "<b>Template,</b> dan video lebar dijadikan vertikal dengan orangnya tetap terlihat",
+  "<b>Suara dari komputer</b> kamu membacakan teks dan caption",
+  "<b>Paket dari orang lain:</b> efek, stiker, suara, dan lainnya yang dibagikan gratis, masing-masing dengan pembuat dan lisensinya",
+  "<b>Ekspor</b> ke H.264, HEVC, AV1, dan ProRes, 4K juga, tanpa batasan. Atau sebagai timeline untuk Premiere Pro, DaVinci Resolve, dan Final Cut Pro",
+  "<b>Sebelas bahasa,</b> sembilan di antaranya sejauh ini diterjemahkan oleh mesin",
+  "<b>Kerjaan kamu aman.</b> Kapan pun rustcut dimatikan paksa, yang hilang paling banyak 30 detik",
+]
+building = [
+  "Saat ini tidak ada yang besar. Beta terakhir membawa banyak hal, dan 0.5.0 akan berisi temuan para penguji",
+]
+gaps = [
+  "Plugin suara: baru sedikit plugin asli yang dicoba di Windows, dan belum ada yang asli 32 bit",
+  "Beberapa kamera: dicoba dengan rekaman buatan kami sendiri, bukan rekaman asli",
+  "Green screen: pinggiran rambut agak hilang",
+  "Memilih objek: pelacakannya butuh sekitar satu detik per frame, jadi klip panjang makan waktu",
+  "3D: teks, foto, dan video, tapi belum bisa model dari program lain",
+  "Rekam layar: tidak di Mac, dan tidak di Wayland",
+  "Memecah lagu: unduhan 1,8 GB, dan lambat tanpa kartu grafis",
+  "Cari highlight: belum dicoba dengan stream asli",
+  "Windows, Linux, dan Mac: baru dicoba di sedikit komputer asli, dan tidak ada versi untuk Mac Intel",
+]
+later = [
+  "Mengisolasi ffmpeg, supaya video yang dibuat untuk merusak tidak bisa menyentuh file kamu",
+  "Proyek dari CapCut, sejauh formatnya memungkinkan",
+  "Menghapus objek dari gambar, serta memperbesar dan membersihkan rekaman lama",
+  "Installer yang tidak memicu peringatan Windows",
+  "Setelah 1.0: HDR dan 10 bit sungguhan, RAW kamera, proyek dari Premiere dan Resolve, edit bareng secara langsung, remote di HP",
+]
+menu_features = "Fitur"
+menu_guide = "Panduan"
+menu_install = "Pasang"
+menu_roadmap = "Roadmap"
+menu_safe = "Aman?"
+menu_versions = "Versi"
+menu_help = "Bantu kami"
+home = "rustcut, ke unduhan"
+pages = "Halaman"
+links = "Tautan"
+code = "Kode"
+picture = "Kepiting rustcut dengan lengan gunting, di samping jendela programnya"
+foot = 'rustcut ditulis dengan Rust dan berlisensi <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Video kamu milik kamu. Kepiting Ferris karya <a href="https://rustacean.net">Karen Rustad Tölva</a>, guntingnya dari kami.'
+
+[de]
+tutorial = "Das Tutorial in rustcut: Das Fenster ist bis auf eine Stelle abgedunkelt, und ein paar Worte sagen, was dort zu tun ist."
+root = "/de/"
+name = "Deutsch"
+tag = "de"
+also = "Diese Seite gibt es auch auf Deutsch"
+language = "Sprache"
+machine = 'Diese Seite hat eine Maschine übersetzt. Wenn etwas komisch klingt, <a href="https://github.com/rustcut/rustcut/issues/new/choose">sag uns, wie du es sagen würdest</a>.'
+cant = "HDR, Plugins fürs Bild, Intel-Macs."
+counted = "1. Januar 2027"
+works = [
+  "<b>Schnitt.</b> So viele Spuren, wie du willst, Trimmen mit und ohne Nachrücken, Einrasten, Marker, Rückgängig für alles",
+  "<b>Edits.</b> Zoom, Wackeln, Blitz und Tempo auf den Beat deines Songs mit einem Klick, und alles darin lässt sich ändern",
+  "<b>Lange Aufnahmen.</b> Die lebhaftesten Momente eines Streams werden gefunden und zu kurzen Clips",
+  "<b>Bewegung.</b> Keyframes mit Kurven, fertige Animationen, Tempokurven, Bewegungsunschärfe",
+  "<b>Bild.</b> Masken, Mischmodi, Weichzeichner, Licht, Partikel, Formen, Zeichnen, 56 Übergänge, Looks und LUTs. Ein Klick auf ein Objekt schneidet es aus",
+  "<b>Ton.</b> Mixer, Equalizer, Kompressor, Rauschentfernung, Lautheit für YouTube und andere, Aufnahmen nach ihrem Ton ausrichten und deine eigenen VST2-, VST3- und CLAP-Plugins. Ein Song lässt sich in Stimme, Schlagzeug, Bass und den Rest zerlegen",
+  "<b>Schneiden nach Text.</b> Lösch Wörter, und das Video wird dort geschnitten. Zieh einen Satz woandershin, und das Video kommt mit. Füllwörter, Pausen und Schimpfwörter werden für dich gefunden",
+  "<b>Text.</b> Jedes Wort in seinem eigenen Stil, auf einer Kurve oder in Spalten, mit Sprechblasen und Markern dahinter, hüpfenden Buchstaben und rollendem Abspann",
+  "<b>Untertitel mit einem Klick,</b> mit aufleuchtendem gesprochenem Wort, dazu SRT-, VTT- und ASS-Dateien rein und raus",
+  "<b>Vorlagen,</b> und Querformat-Videos werden hochkant, mit der Person im Bild",
+  "<b>Stimmen</b> deines Computers lesen deine Texte und Untertitel vor",
+  "<b>Pakete von anderen:</b> kostenlose Effekte, Sticker, Sounds und mehr, die Leute teilen, jedes mit Urheber und Lizenz",
+  "<b>Export</b> in H.264, HEVC, AV1 und ProRes, auch in 4K, ohne Limit. Oder als Timeline für Premiere Pro, DaVinci Resolve und Final Cut Pro",
+  "<b>Elf Sprachen,</b> neun davon bisher von einer Maschine übersetzt",
+  "<b>Deine Arbeit ist sicher.</b> Wann auch immer rustcut abgeschossen wird, höchstens 30 Sekunden gehen verloren",
+]
+building = [
+  "Gerade nichts Großes. Die letzte Beta hat viel gebracht, und in 0.5.0 kommt, was ihre Tester finden",
+]
+gaps = [
+  "Plugins für den Ton: Unter Windows wurden nur wenige echte ausprobiert und kein echtes mit 32 Bit",
+  "Mehrere Kameras: mit selbst gebastelten Aufnahmen ausprobiert, nicht mit echten",
+  "Greenscreen: Haare verlieren etwas von ihrem Rand",
+  "Objekt auswählen: Die Verfolgung braucht etwa eine Sekunde pro Frame, lange Clips dauern also",
+  "3D: Text, Fotos und Videos, aber keine Modelle aus anderen Programmen",
+  "Bildschirm aufnehmen: nicht auf dem Mac und nicht unter Wayland",
+  "Einen Song zerlegen: ein Download von 1,8 GB, und ohne Grafikkarte langsam",
+  "Highlights finden: noch mit keinem echten Stream ausprobiert",
+  "Windows, Linux und Mac: bisher auf wenigen echten Computern ausprobiert, und für Intel-Macs gibt es nichts",
+]
+later = [
+  "ffmpeg abgeschottet, damit ein Video, das Schaden anrichten soll, nicht an deine Dateien kommt",
+  "Projekte aus CapCut, soweit ihr Format das zulässt",
+  "Ein Objekt aus dem Bild radieren und altes Material größer und sauberer machen",
+  "Ein Installer, vor dem Windows nicht warnt",
+  "Nach 1.0: HDR und echte 10 Bit, Kamera-RAW, Projekte aus Premiere und Resolve, gemeinsam live schneiden, eine Fernbedienung fürs Handy",
+]
+menu_features = "Funktionen"
+menu_guide = "Anleitung"
+menu_install = "Installieren"
+menu_roadmap = "Roadmap"
+menu_safe = "Sicher?"
+menu_versions = "Versionen"
+menu_help = "Mithelfen"
+home = "rustcut, zum Download"
+pages = "Seiten"
+links = "Links zum Projekt"
+code = "Quellcode"
+picture = "Die rustcut-Krabbe mit Scheren als Armen, neben dem Fenster des Programms"
+foot = 'rustcut ist in Rust geschrieben und steht unter der <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Deine Videos gehören dir. Die Krabbe Ferris stammt von <a href="https://rustacean.net">Karen Rustad Tölva</a>, die Scheren sind von uns.'
+
+[ja]
+tutorial = "rustcutのチュートリアル。ウィンドウは一部分を除いて暗くなり、そこで何をするかが短く書かれています。"
+root = "/ja/"
+name = "日本語"
+tag = "ja"
+also = "このページは日本語でも読めます"
+language = "言語"
+machine = 'このページは機械翻訳です。不自然なところがあれば、<a href="https://github.com/rustcut/rustcut/issues/new/choose">どう言えばよいか教えてください</a>。'
+cant = "HDR、映像用プラグイン、Intel Macにはまだ対応していません。"
+counted = "2027年1月1日"
+works = [
+  "<b>カット編集。</b>トラックは何本でも。後ろを詰めるトリムも詰めないトリムも、スナップ、マーカー、すべての操作の取り消しにも対応",
+  "<b>エディット。</b>ワンクリックで、ズーム、揺れ、フラッシュ、速度変化が曲のビートに合います。中身はすべて変更できます",
+  "<b>長い録画。</b>配信の盛り上がった場面を見つけて、短いクリップにします",
+  "<b>動き。</b>カーブ付きのキーフレーム、用意されたアニメーション、速度カーブ、モーションブラー",
+  "<b>映像。</b>マスク、描画モード、ぼかし、光、パーティクル、図形、手描き、56種類のトランジション、フィルターとLUT。物体はクリックで切り抜けます",
+  "<b>音。</b>ミキサー、イコライザー、コンプレッサー、ノイズ除去、YouTubeなどに合わせたラウドネス、音を手がかりにした録音の位置合わせ、手持ちのVST2、VST3、CLAPプラグイン。曲はボーカル、ドラム、ベース、その他に分けられます",
+  "<b>文字で編集。</b>言葉を消すと、そこで動画がカットされます。文を別の場所にドラッグすると、動画もついてきます。フィラー、間、汚い言葉は自動で見つけます",
+  "<b>テキスト。</b>単語ごとのスタイル、曲線や段組みの配置、後ろの吹き出しやマーカー、弾む文字、流れるエンドロール",
+  "<b>ワンクリックで字幕。</b>読まれている単語が光ります。SRT、VTT、ASSの読み込みと書き出しもできます",
+  "<b>テンプレート。</b>横長の動画を、人物が外れない縦型にもできます",
+  "<b>読み上げ。</b>パソコンに入っている音声が、テキストや字幕を読み上げます",
+  "<b>ほかの人のパック。</b>共有された無料のエフェクト、ステッカー、音など。それぞれに作者とライセンスが表示されます",
+  "<b>書き出し。</b>H.264、HEVC、AV1、ProResに対応し、4Kも制限なし。Premiere Pro、DaVinci Resolve、Final Cut Pro向けのタイムラインとしても出せます",
+  "<b>11の言語。</b>そのうち9つは今のところ機械翻訳です",
+  "<b>作業を守る。</b>rustcutがいつ強制終了されても、失われるのは最大30秒分です",
+]
+building = [
+  "今のところ大きなものはありません。前回のベータで多くの機能が入り、0.5.0ではテスターが見つけた問題に対応します",
+]
+gaps = [
+  "音声プラグイン：Windowsで試した実際のプラグインはわずかで、32ビット版は一つも試していません",
+  "複数カメラ：自分たちで作った録画で試しただけで、実際の撮影素材では未確認です",
+  "グリーンバック：髪の毛の輪郭が少し失われます",
+  "物体の選択：追いかけるのに1フレームあたり約1秒かかるため、長いクリップは時間がかかります",
+  "3D：テキスト、写真、動画は使えますが、ほかのソフトのモデルは読み込めません",
+  "画面録画：MacとWaylandではできません",
+  "曲の分離：1.8 GBのダウンロードが必要で、グラフィックボードがないと遅くなります",
+  "ハイライト検出：実際の配信ではまだ試していません",
+  "Windows、Linux、Mac：実機ではまだ少数でしか試していません。Intel Mac版はありません",
+]
+later = [
+  "ffmpegを隔離して、悪意のある動画がファイルに触れられないようにする",
+  "CapCutのプロジェクトの読み込み（形式が許す範囲で）",
+  "映像から物体を消す、古い素材を大きくきれいにする",
+  "Windowsが警告を出さないインストーラー",
+  "1.0以降：HDRと本物の10bit、カメラRAW、PremiereやResolveのプロジェクト、リアルタイムの共同編集、スマホのリモコン",
+]
+menu_features = "機能"
+menu_guide = "使い方"
+menu_install = "導入"
+menu_roadmap = "予定"
+menu_safe = "安全性"
+menu_versions = "履歴"
+menu_help = "手伝う"
+home = "rustcut、ダウンロードへ"
+pages = "ページ"
+links = "リンク"
+code = "コード"
+picture = "はさみの腕を持つrustcutのカニと、ソフトのウィンドウ"
+foot = 'rustcutはRustで書かれ、<a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>で公開されています。動画はあなたのものです。カニのFerrisは<a href="https://rustacean.net">Karen Rustad Tölva</a>の作品、はさみは私たちが足しました。'
+
+[pl]
+tutorial = "Samouczek w rustcut: całe okno jest przyciemnione poza jednym miejscem, a kilka słów mówi, co tam zrobić."
+root = "/pl/"
+name = "Polski"
+tag = "pl"
+also = "Ta strona jest też po polsku"
+language = "Język"
+machine = 'Tę stronę przetłumaczyła maszyna. Jeśli coś brzmi dziwnie, <a href="https://github.com/rustcut/rustcut/issues/new/choose">napisz nam, jak brzmiałoby to u ciebie</a>.'
+cant = "HDR, wtyczki do obrazu, Maki z Intelem."
+counted = "1 stycznia 2027"
+works = [
+  "<b>Montaż.</b> Ile ścieżek chcesz, przycinanie z dosunięciem reszty i bez, przyciąganie, znaczniki, cofanie wszystkiego",
+  "<b>Edity.</b> Zoom, wstrząs, błysk i prędkość w bit twojej piosenki jednym kliknięciem, a wszystko w środku można zmienić",
+  "<b>Długie nagrania.</b> Najżywsze momenty streama znajdują się same i stają się krótkimi klipami",
+  "<b>Ruch.</b> Klatki kluczowe z krzywymi, gotowe animacje, krzywe prędkości, rozmycie ruchu",
+  "<b>Obraz.</b> Maski, tryby mieszania, rozmycie, światło, cząsteczki, kształty, rysowanie, 56 przejść, filtry i LUT-y. Kliknij obiekt, żeby go wyciąć",
+  "<b>Dźwięk.</b> Mikser, korektor, kompresor, usuwanie szumu, głośność pod YouTube i inne serwisy, wyrównywanie nagrań po dźwięku i twoje wtyczki VST2, VST3 i CLAP. Piosenkę można rozłożyć na wokal, perkusję, bas i resztę",
+  "<b>Montaż po tekście.</b> Usuwasz słowa, a film jest tam przycinany. Przeciągasz zdanie w inne miejsce, a film idzie za nim. Przerywniki, pauzy i przekleństwa znajdują się same",
+  "<b>Tekst.</b> Każde słowo we własnym stylu, po łuku lub w kolumnach, z dymkami i zakreślaczem w tle, skaczące litery i przewijane napisy końcowe",
+  "<b>Napisy jednym kliknięciem,</b> z podświetlanym wypowiadanym słowem, oraz pliki SRT, VTT i ASS w obie strony",
+  "<b>Szablony,</b> a poziome filmy stają się pionowe, z osobą w kadrze",
+  "<b>Głosy</b> z twojego komputera czytają twoje teksty i napisy",
+  "<b>Paczki od innych:</b> darmowe efekty, naklejki, dźwięki i więcej od ludzi, którzy się nimi dzielą, każda z autorem i licencją",
+  "<b>Eksport</b> w H.264, HEVC, AV1 i ProRes, także w 4K, bez limitu. Albo jako oś czasu dla Premiere Pro, DaVinci Resolve i Final Cut Pro",
+  "<b>Jedenaście języków,</b> z czego dziewięć na razie przetłumaczyła maszyna",
+  "<b>Twoja praca jest bezpieczna.</b> Kiedykolwiek rustcut zostanie ubity, przepada najwyżej 30 sekund",
+]
+building = [
+  "W tej chwili nic dużego. Ostatnia beta przyniosła sporo, a do 0.5.0 trafi to, co znajdą testerzy",
+]
+gaps = [
+  "Wtyczki do dźwięku: na Windows sprawdzono tylko kilka prawdziwych i żadnej prawdziwej 32-bitowej",
+  "Kilka kamer: sprawdzone na nagraniach, które spreparowaliśmy, nie na prawdziwych",
+  "Green screen: włosy tracą trochę krawędzi",
+  "Zaznaczanie obiektu: śledzi go w tempie około sekundy na klatkę, więc długie klipy trwają",
+  "3D: tekst, zdjęcia i filmy, ale bez modeli z innych programów",
+  "Nagrywanie ekranu: nie na Macu i nie na Waylandzie",
+  "Rozdzielanie piosenki: pobieranie 1,8 GB, a bez karty graficznej idzie wolno",
+  "Szukanie highlightów: nie sprawdzono jeszcze na żadnym prawdziwym streamie",
+  "Windows, Linux i Mac: sprawdzone na razie na niewielu prawdziwych komputerach, a na Maki z Intelem nie ma nic",
+]
+later = [
+  "Odizolowanie ffmpeg, żeby złośliwy film nie dobrał się do twoich plików",
+  "Projekty z CapCuta, na ile pozwala ich format",
+  "Wymazywanie obiektów z obrazu oraz powiększanie i czyszczenie starych nagrań",
+  "Instalator, przed którym Windows nie ostrzega",
+  "Po 1.0: HDR i prawdziwe 10 bitów, RAW z aparatów, projekty z Premiere i Resolve, wspólny montaż na żywo, pilot w telefonie",
+]
+menu_features = "Funkcje"
+menu_guide = "Poradnik"
+menu_install = "Instalacja"
+menu_roadmap = "Plany"
+menu_safe = "Bezpieczne?"
+menu_versions = "Wersje"
+menu_help = "Pomóż"
+home = "rustcut, do pobrania"
+pages = "Strony"
+links = "Linki"
+code = "Kod"
+picture = "Krab rustcut z nożyczkami zamiast ramion, obok okna programu"
+foot = 'rustcut jest napisany w języku Rust i objęty licencją <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Twoje filmy należą do ciebie. Autorem kraba Ferrisa jest <a href="https://rustacean.net">Karen Rustad Tölva</a>, nożyczki są nasze.'

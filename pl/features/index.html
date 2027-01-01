@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Co potrafi rustcut: automatyczne napisy, szablony, edity w bit</title>
+<meta name="description" content="Pisze napisy, wypełnia szablony, śledzi i rozmywa twarz, słyszy bit. Wszystko za darmo, bez znaku wodnego i bez wysyłania twoich filmów gdziekolwiek.">
+<link rel="canonical" href="https://rustcut.github.io/pl/features/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/features/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/features/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/features/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/features/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/features/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/features/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/features/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/features/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/features/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/features/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/features/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/features/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Co potrafi rustcut">
+<meta property="og:description" content="Pisze napisy, wypełnia szablony, śledzi i rozmywa twarz, słyszy bit. Wszystko za darmo, bez znaku wodnego i bez wysyłania twoich filmów gdziekolwiek.">
+<meta property="og:url" content="https://rustcut.github.io/pl/features/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Krab rustcut z nożyczkami zamiast ramion, obok okna programu">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/pl/" aria-label="rustcut, do pobrania"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Strony">
+    <a href="/pl/features/" aria-current="page">Funkcje</a>
+    <a href="/pl/guide/">Poradnik</a>
+    <a href="/pl/install/">Instalacja</a>
+    <a href="/pl/roadmap/">Plany</a>
+    <a href="/pl/safe/">Bezpieczne?</a>
+    <a href="/pl/versions/">Wersje</a>
+    <a href="/pl/help/">Pomóż</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="Język: Polski">Polski</summary>
+    <nav aria-label="Język">
+      <a href="/features/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/features/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/features/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/features/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/features/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/features/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/features/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/features/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/features/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/features/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/features/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku" aria-current="true">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>Co potrafi</h1>
+<p>Do czego służy program do montażu, już wiesz. Tu są rzeczy, które lubimy najbardziej, i wszystkie są za darmo.</p>
+
+<section class="show">
+  <div class="pic" style="--x: -56%"><img src="/captions-en.webp" width="1600" height="1000" alt="Napisy w rustcut: po lewej lista zdań, w środku film z jednym z nich. Wypowiadane właśnie słowo jest żółte."></div>
+  <div>
+    <h2>Pisze napisy za ciebie</h2>
+    <p>rustcut słucha na twoim komputerze. Nic nie jest wysyłane i nie ma żadnego limitu. Słowa poprawiasz na liście, a jeden styl zmienia wszystkie naraz. Wypowiadane słowo może się podświetlać. Napisy powstają w języku, w którym się mówi: 25 języków Europy szybko, 99 z wolniejszym modelem.</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: 0%"><img src="/templates-en.webp" width="1600" height="1000" loading="lazy" alt="Szablon w rustcut: osiem klipów wypełniło miejsca po lewej, oś czasu na dole jest pocięta pod muzykę."></div>
+  <div>
+    <h2>Wrzucasz klipy, dostajesz film</h2>
+    <p>Wybierz jeden z pięciu szablonów i upuść wszystkie klipy naraz. Same zajmą swoje miejsca. Weź inną piosenkę, a cięcia przesuną się na jej bit. Szablonem może też zostać każdy twój projekt i możesz go komuś wysłać.</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -52%"><img src="/follow-en.webp" width="1600" height="1000" loading="lazy" alt="Śledzenie w rustcut: wokół twarzy jest ramka, a twarz jest rozmyta."></div>
+  <div>
+    <h2>Rozmyta twarz zostaje rozmyta</h2>
+    <p>Raz zaznacz ją ramką, a rustcut będzie ją śledzić przez cały klip. Tak samo mogą za nią podążać imię, emoji albo drugi film. Ta sama ramka zmienia poziomy film w pionowy i pilnuje, żeby osoba została w kadrze.</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -110%"><img src="/beat-en.webp" width="1600" height="1000" loading="lazy" alt="Tytuł nad lecącym smokiem. Po prawej ustawiono, żeby jego animacja reagowała na muzykę."></div>
+  <div>
+    <h2>Słyszy muzykę</h2>
+    <p>Kliknij jedno uderzenie stopy, a pozostałe znajdzie sam. Tnij w tych miejscach albo niech tytuł podskakuje przy każdym. To, na co ma reagować, wybierzesz małym korektorem.</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -52%"><img src="/cameras-en.webp" width="1600" height="1000" loading="lazy" alt="Trzy kamery obok siebie w odtwarzaczu, a pod nimi oś czasu z cięciem wszędzie tam, gdzie wybrano inną."></div>
+  <div>
+    <h2>Kilka kamer naraz</h2>
+    <p>Wrzuć wszystkie nagrania, a rustcut zsynchronizuje je po dźwięku. Potem włącz odtwarzanie i wybieraj kamerę kliknięciem albo klawiszami od 1 do 9. Gdy każda osoba ma własną kamerę, program może sam przełączać na tę, która mówi.</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -52%"><img src="/still.webp" width="1200" height="750" loading="lazy" alt="Złoty tytuł 3D stoi w piasku sfilmowanej pustyni i rzuca cień."></div>
+  <div>
+    <h2>Tytuły, które stoją w obrazie</h2>
+    <p>Grube litery ze złota, chromu albo szkła, ze światłem i cieniem na ziemi. W tej samej przestrzeni mogą stać zdjęcia i filmy, a kamera przelatuje obok nich.</p>
+  </div>
+</section>
+
+<div class="asks">
+<section>
+  <h2>I to, czego i tak się spodziewasz</h2>
+  <div>
+    <p>Ile ścieżek chcesz. Klatki kluczowe do wszystkiego, z krzywymi. Maski, tryby mieszania, warstwy korekcyjne. Przejścia, filtry, LUT-y. Mikser, usuwanie szumu, korektor. Zwolnione tempo z nowymi klatkami pomiędzy. Teleprompter i nagrywanie głosu. Eksport w H.264, HEVC, AV1 i ProRes, także w 4K, bez znaku wodnego i bez limitu.</p>
+  </div>
+</section>
+<section>
+  <h2><img src="/cry.png" width="128" height="128" alt="">Czego jeszcze nie umie</h2>
+  <div>
+    <p>HDR, wtyczki do obrazu, Maki z Intelem. W <a href="/pl/roadmap/">planach</a> zobaczysz, co nadchodzi i co jest zrobione dopiero w połowie.</p>
+    <p><a href="/pl/">Pobierz rustcut</a> i sprawdź resztę.</p>
+  </div>
+</section>
+</div>
+<p class="credit">Film na obrazkach to <a href="https://durian.blender.org">Sintel</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>. Trzy kamery to trzy wycięte z niego fragmenty.</p>
+</main>
+
+<footer>
+  <nav aria-label="Linki">
+    <a href="/pl/features/" aria-current="page">Funkcje</a>
+    <a href="/pl/guide/">Poradnik</a>
+    <a href="/pl/install/">Instalacja</a>
+    <a href="/pl/roadmap/">Plany</a>
+    <a href="/pl/safe/">Bezpieczne?</a>
+    <a href="/pl/versions/">Wersje</a>
+    <a href="/pl/help/">Pomóż</a>
+    <a href="https://github.com/rustcut/rustcut">Kod</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">Tę stronę przetłumaczyła maszyna. Jeśli coś brzmi dziwnie, <a href="https://github.com/rustcut/rustcut/issues/new/choose">napisz nam, jak brzmiałoby to u ciebie</a>.</p>
+    <p>rustcut jest napisany w języku Rust i objęty licencją <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Twoje filmy należą do ciebie. Autorem kraba Ferrisa jest <a href="https://rustacean.net">Karen Rustad Tölva</a>, nożyczki są nasze.</p>
+</footer>
+</body>
+</html>

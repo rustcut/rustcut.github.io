@@ -33,6 +33,11 @@ function files(release) {
   return found;
 }
 
+// "1 January 2027" the way the language of the page writes it
+function day(iso, lang = document.documentElement.lang) {
+  return new Date(iso).toLocaleDateString(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'long', year: 'numeric' }).replace(' г.', '').replace(' ', '\u00a0');
+}
+
 function page() {
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
@@ -85,7 +90,7 @@ function page() {
     .then(release => {
       const found = files(release);
       const version = release.tag_name.replace(/^v/, '');
-      const date = new Date(release.published_at).toLocaleDateString(root.lang === 'en' ? 'en-GB' : root.lang, { day: 'numeric', month: 'long', year: 'numeric' }).replace(' г.', '').replace(' ', '\u00a0');
+      const date = day(release.published_at);
       for (const id in ENDS) {
         const a = $(id), f = found[id];
         const [long, short] = a.querySelectorAll('small span');

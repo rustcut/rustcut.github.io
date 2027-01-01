@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitur rustcut: caption otomatis, template, edit ikut beat</title>
+<meta name="description" content="Menulis caption, mengisi template, mengikuti wajah, mendengar beat. Semuanya gratis, tanpa watermark, dan tanpa mengunggah video kamu.">
+<link rel="canonical" href="https://rustcut.github.io/id/features/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/features/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/features/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/features/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/features/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/features/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/features/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/features/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/features/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/features/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/features/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/features/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/features/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="Apa yang bisa dilakukan rustcut">
+<meta property="og:description" content="Menulis caption, mengisi template, mengikuti wajah, mendengar beat. Semuanya gratis, tanpa watermark, dan tanpa mengunggah video kamu.">
+<meta property="og:url" content="https://rustcut.github.io/id/features/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kepiting rustcut dengan lengan gunting, di samping jendela programnya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/id/" aria-label="rustcut, ke unduhan"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="Halaman">
+    <a href="/id/features/" aria-current="page">Fitur</a>
+    <a href="/id/guide/">Panduan</a>
+    <a href="/id/install/">Pasang</a>
+    <a href="/id/roadmap/">Roadmap</a>
+    <a href="/id/safe/">Aman?</a>
+    <a href="/id/versions/">Versi</a>
+    <a href="/id/help/">Bantu kami</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="Bahasa: Bahasa Indonesia">Bahasa Indonesia</summary>
+    <nav aria-label="Bahasa">
+      <a href="/features/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/features/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/features/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/features/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/features/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/features/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/features/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/features/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia" aria-current="true">Bahasa Indonesia</a>
+      <a href="/de/features/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/features/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/features/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>Apa saja yang bisa</h1>
+<p>Kamu sudah tahu gunanya editor video. Ini bagian yang paling kami suka, dan semuanya gratis.</p>
+
+<section class="show">
+  <div class="pic" style="--x: -56%"><img src="/captions-en.webp" width="1600" height="1000" alt="Caption di rustcut: daftar kalimat di kiri, film di tengah dengan salah satu kalimatnya. Kata yang sedang diucapkan berwarna kuning."></div>
+  <div>
+    <h2>Caption ditulis otomatis</h2>
+    <p>rustcut mendengarkan di komputer kamu sendiri. Tidak ada yang diunggah, dan tidak ada batasan. Perbaiki kata-katanya di sebuah daftar, dan satu gaya mengubah semuanya sekaligus. Kata yang sedang diucapkan bisa menyala. Caption ditulis dalam bahasa yang diucapkan: 25 bahasa Eropa dengan cepat, 99 bahasa dengan model yang lebih lambat.</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: 0%"><img src="/templates-en.webp" width="1600" height="1000" loading="lazy" alt="Template di rustcut: delapan klip sudah mengisi slot di kiri, timeline di bawahnya dipotong mengikuti musik."></div>
+  <div>
+    <h2>Masukkan klip, jadi video</h2>
+    <p>Pilih satu dari lima template dan jatuhkan semua klip kamu sekaligus. Slotnya terisi sendiri. Ganti lagunya, dan cut ikut pindah ke beat lagu itu. Proyek kamu yang mana pun juga bisa dijadikan template, lalu dikirim ke orang lain.</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -52%"><img src="/follow-en.webp" width="1600" height="1000" loading="lazy" alt="Pelacakan di rustcut: sebuah kotak mengelilingi wajah, dan wajahnya diburamkan."></div>
+  <div>
+    <h2>Wajah yang diburamkan tetap buram</h2>
+    <p>Gambar kotak di sekeliling wajah sekali saja, dan rustcut mengikutinya sepanjang klip. Nama, emoji, atau video lain juga bisa ikut bergerak dengan cara yang sama. Kotak yang sama bisa mengubah video lebar jadi vertikal dan menjaga orangnya tetap terlihat.</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -110%"><img src="/beat-en.webp" width="1600" height="1000" loading="lazy" alt="Judul di atas naga yang sedang terbang. Di kanan, animasinya diatur supaya mengikuti musik."></div>
+  <div>
+    <h2>Bisa mendengar musik</h2>
+    <p>Klik satu pukulan kick, dan yang lainnya akan ditemukan. Potong tepat di situ, atau buat judul melompat di setiap pukulan. Ada equalizer kecil untuk memilih bunyi mana yang didengarkan.</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -52%"><img src="/cameras-en.webp" width="1600" height="1000" loading="lazy" alt="Tiga kamera berdampingan di pemutar, dan di bawahnya timeline dengan cut di setiap tempat kamera diganti."></div>
+  <div>
+    <h2>Beberapa kamera sekaligus</h2>
+    <p>Masukkan semua rekaman, dan rustcut menyelaraskannya lewat suaranya. Lalu putar dan pilih kamera dengan klik atau tombol 1 sampai 9. Kalau setiap orang punya kamera sendiri, rustcut bisa pindah otomatis ke orang yang sedang bicara.</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -52%"><img src="/still.webp" width="1200" height="750" loading="lazy" alt="Judul 3D berwarna emas berdiri di pasir gurun dalam film dan punya bayangan."></div>
+  <div>
+    <h2>Judul yang berdiri di dalam gambar</h2>
+    <p>Huruf tebal dari emas, krom, atau kaca, dengan cahaya dan bayangan di tanah. Foto dan video bisa berdiri di ruang yang sama, dengan kamera yang terbang melewatinya.</p>
+  </div>
+</section>
+
+<div class="asks">
+<section>
+  <h2>Dan yang memang sudah kamu harapkan</h2>
+  <div>
+    <p>Track sebanyak yang kamu mau. Keyframe untuk semuanya, dengan kurva. Mask, mode blend, layer penyesuaian. Transisi, filter, LUT. Mixer, penghilang noise, equalizer. Slow motion dengan frame baru di antaranya. Teleprompter dan rekam suara. Ekspor ke H.264, HEVC, AV1, dan ProRes, 4K juga, tanpa watermark dan tanpa batasan.</p>
+  </div>
+</section>
+<section>
+  <h2><img src="/cry.png" width="128" height="128" alt="">Yang belum bisa</h2>
+  <div>
+    <p>HDR, plugin untuk gambar, Mac Intel. Di <a href="/id/roadmap/">roadmap</a> ada apa yang akan datang dan apa yang baru setengah jadi.</p>
+    <p><a href="/id/">Ambil rustcut</a> dan coba sisanya.</p>
+  </div>
+</section>
+</div>
+<p class="credit">Film di gambar-gambar ini <a href="https://durian.blender.org">Sintel</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>. Ketiga kamera itu adalah tiga bagian yang dipotong dari film tersebut.</p>
+</main>
+
+<footer>
+  <nav aria-label="Tautan">
+    <a href="/id/features/" aria-current="page">Fitur</a>
+    <a href="/id/guide/">Panduan</a>
+    <a href="/id/install/">Pasang</a>
+    <a href="/id/roadmap/">Roadmap</a>
+    <a href="/id/safe/">Aman?</a>
+    <a href="/id/versions/">Versi</a>
+    <a href="/id/help/">Bantu kami</a>
+    <a href="https://github.com/rustcut/rustcut">Kode</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">Halaman ini diterjemahkan oleh mesin. Kalau ada yang terdengar aneh, <a href="https://github.com/rustcut/rustcut/issues/new/choose">kasih tahu kami cara kamu mengatakannya</a>.</p>
+    <p>rustcut ditulis dengan Rust dan berlisensi <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Video kamu milik kamu. Kepiting Ferris karya <a href="https://rustacean.net">Karen Rustad Tölva</a>, guntingnya dari kami.</p>
+</footer>
+</body>
+</html>

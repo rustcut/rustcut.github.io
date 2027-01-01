@@ -1,0 +1,114 @@
+title: rustcut：透かしなしの無料動画編集ソフト
+short: rustcut、無料の動画編集ソフト
+about: 登録も透かしも有料版もない無料の動画編集ソフト。自動字幕、ビートに合わせた編集、エフェクトやタイトル。CapCutの代わりに。
+
+<h1>rustcutは無料の動画編集ソフトです</h1>
+<p>アカウント登録なし、透かしなし、書き出しボタンに「Pro」の文字もありません。まだベータ版です。</p>
+
+<div class="tape">
+<div class="track" data-about="バージョン{version}、{mb} MB、{date}" data-size="{mb} MB"
+  data-later="このシステム向けの最新版はまだ準備中です。数分お待ちください。一つ前の版はGitHubにあります。"
+  data-copied="コピーしました。自分宛てのチャットに貼り付けてください。" data-type="パソコンでrustcut.github.ioと入力してください。">
+  <button class="clip" id="phone" hidden>
+    <span class="name">rustcut.github.io</span>
+    <b>パソコンにリンクを送る</b>
+    <small aria-live="polite">rustcutはスマホやタブレットでは動きません。</small>
+  </button>
+  <div class="clip" id="intel" hidden>
+    <span class="name">Intel Mac</span>
+    <b>Intel Macには未対応です</b>
+    <small>Mac版にはAppleチップ（M1以降）が必要です。</small>
+  </div>
+  <a class="clip" id="windows" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">windows-setup.exe</span><span class="short">setup.exe</span></span>
+    <b><span class="long">Windows版をダウンロード</span><span class="short">Windows</span></b>
+    <small><span class="long">最新版はGitHubにあります</span><span class="short">GitHubへ</span></small>
+  </a>
+  <a class="clip" id="linux" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">linux.tar.gz</span><span class="short">linux.tar.gz</span></span>
+    <b><span class="long">Linux版をダウンロード</span><span class="short">Linux</span></b>
+    <small><span class="long">最新版はGitHubにあります</span><span class="short">GitHubへ</span></small>
+  </a>
+  <a class="clip" id="mac" href="https://github.com/rustcut/rustcut/releases/latest" target="_blank">
+    <span class="name"><span class="long">macos.dmg</span><span class="short">macos.dmg</span></span>
+    <b><span class="long">Mac版をダウンロード</span><span class="short">Mac</span></b>
+    <small><span class="long">最新版はGitHubにあります</span><span class="short">GitHubへ</span></small>
+  </a>
+</div>
+
+<div class="lane">
+  <p data-for="none">Windows 10と11、パソコン版のLinux、Appleチップ搭載のMacに対応しています。お使いのパソコンに合うものを選んでください。</p>
+  <p data-for="windows" hidden>Windows 10と11向けです。</p>
+  <p data-for="linux" hidden>パソコン版のUbuntu 20.04、Debian 10、Fedora 29と、それより新しいすべての版向けです。</p>
+  <p data-for="mac" hidden>Appleチップ（M1以降）とmacOS 11以降のMac向けです。お使いのチップは、Appleメニューの「このMacについて」で確認できます。</p>
+  <p data-for="intel" hidden>このMacはIntelチップです。ほかのパソコンをお持ちなら、そのためのファイルもここにあります。</p>
+  <p data-for="phone" hidden>パソコンでリンクを開いてください。合うファイルが待っています。</p>
+  <svg class="crab" viewBox="0 0 512 512" aria-hidden="true">
+    <image href="/crab.svg" width="512" height="512"/>
+    <g transform="translate(256 256) scale(.415) translate(-593 -190)">
+      <path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#a8a29b"/>
+      <g transform="translate(1186 0) scale(-1 1)"><path d="M478 20L556 -96L1010 -330C1000 -170 850 -30 592 44Z" fill="#eeeae4"/></g>
+      <circle cx="593" cy="-42" r="30" fill="#1b1b1b"/>
+    </g>
+  </svg>
+</div>
+</div>
+
+<section class="steps" id="steps-windows" tabindex="-1" aria-labelledby="next-windows">
+  <h2 id="next-windows">次の手順（Windows）</h2>
+  <p class="github">GitHubのページで、末尾がwindows-setup.exeのファイルを選んでください。</p>
+  <ol>
+    <li>ファイルを実行します。発行元が不明だとWindowsが警告することがあります。「詳細情報」、続けて「実行」をクリックしてください。</li>
+    <li>フォルダーを選ぶか、そのままにします。管理者権限は要りません。</li>
+  </ol>
+  <p>警告が出るのは、署名用の証明書には毎年お金がかかり、rustcutには収入がないためです。<a href="/ja/safe/">安全ですか？</a></p>
+</section>
+<section class="steps" id="steps-linux" tabindex="-1" aria-labelledby="next-linux">
+  <h2 id="next-linux">次の手順（Linux）</h2>
+  <p class="github">GitHubのページで、末尾がlinux.tar.gzのファイルを選んでください。</p>
+  <ol>
+    <li>ファイルを展開します。</li>
+    <li>フォルダー内の「rustcut」を起動します。</li>
+  </ol>
+  <p>Ubuntu、Debian、Mintなら、代わりに<a href="https://github.com/rustcut/rustcut/releases/latest">GitHubの.deb</a>も使えます。こちらは自動では更新されません。</p>
+  <p>グラフィックボードのドライバー以外に、インストールするものはありません。<a href="/ja/safe/">安全ですか？</a></p>
+</section>
+<section class="steps" id="steps-mac" tabindex="-1" aria-labelledby="next-mac">
+  <h2 id="next-mac">次の手順（お使いのMac）</h2>
+  <p class="github">GitHubのページで、末尾がmacos.dmgのファイルを選んでください。</p>
+  <ol>
+    <li>ファイルを開き、rustcutを「アプリケーション」にドラッグします。</li>
+    <li>起動します。macOSが、確認できなかったと表示します。「ゴミ箱に入れる」ではなく「完了」をクリックしてください。</li>
+    <li>Appleメニューから「システム設定」、「プライバシーとセキュリティ」を開きます。「セキュリティ」まで下にスクロールし、「このまま開く」をクリックします。このボタンが表示されるのは約1時間です。</li>
+    <li>「このまま開く」とパスワードで確定します。必要なのは一度だけです。</li>
+  </ol>
+  <p>rustcutは有料のApple証明書で署名されていないため、macOSが起動を止めます。<a href="/ja/safe/">安全ですか？</a></p>
+  <p>Mac版はできたばかりで、今のところGitHubのマシンでしか試していません。お使いのMacでどうだったか、<a href="https://discord.gg/5M2BxscqTw">教えてください</a>。</p>
+</section>
+<script src="/site.js"></script>
+
+<figure>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="/still.webp">
+    <img src="/moving.webp" width="1200" height="750" alt="rustcutのウィンドウ。砂漠の映像が白黒になり、次に古い写真風、そして暖かい色になります。タイトルが打ち込まれて金色に変わり、砂の上に立って影を落とします。">
+  </picture>
+  <figcaption>
+    <span>rustcutで一発録りしたものです。映画は<a href="https://durian.blender.org">Sintel</a>、© Blender Foundation、<a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>。</span>
+    <button type="button" hidden data-stop="停止" data-play="再生"></button>
+  </figcaption>
+</figure>
+
+<div class="what">
+  <div>
+    <h2>できること</h2>
+    <p>クリップを切って、タイトル、エフェクト、色、音楽を加え、動画を書き出します。字幕もrustcutがお使いのパソコン上で作ります。動く顔にぼかしをかけ続けたり、曲のビートを見つけたりもできます。</p>
+    <p>動画編集が初めてなら、<a href="/ja/guide/">8つの短いレッスン</a>で、最初のクリップから完成ファイルまで進めます。</p>
+  </div>
+  <div>
+    <h2><img src="/cry.png" width="128" height="128" alt="">まだできないこと</h2>
+    <p>{{cant}}詳しい一覧は<a href="/ja/roadmap/">ロードマップ</a>にあります。</p>
+    <p>把握しているバグもありますが、ほかのバグはあなたが見つけることになるでしょう。プロジェクトは自動保存されますが、明日が締め切りの動画で試すのはやめてください。</p>
+  </div>
+</div>
+
+<p class="say">何か壊れた、あるいはボタンを5分探しても見つからない。そんなときは<a href="https://discord.gg/5M2BxscqTw">Discordで教えてください</a>。<img src="/love.png" width="128" height="128" alt=""></p>

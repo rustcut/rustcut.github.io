@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rustcutの導入：Windows・Linux・Mac</title>
+<meta name="description" content="展開と起動、警告が出たときの操作、更新、プロキシ、削除の方法。">
+<link rel="canonical" href="https://rustcut.github.io/ja/install/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/install/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/install/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/install/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/install/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/install/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/install/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/install/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/install/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/install/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/install/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/install/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/install/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="rustcutのインストール">
+<meta property="og:description" content="展開と起動、警告が出たときの操作、更新、プロキシ、削除の方法。">
+<meta property="og:url" content="https://rustcut.github.io/ja/install/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="はさみの腕を持つrustcutのカニと、ソフトのウィンドウ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/ja/" aria-label="rustcut、ダウンロードへ"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="ページ">
+    <a href="/ja/features/">機能</a>
+    <a href="/ja/guide/">使い方</a>
+    <a href="/ja/install/" aria-current="page">導入</a>
+    <a href="/ja/roadmap/">予定</a>
+    <a href="/ja/safe/">安全性</a>
+    <a href="/ja/versions/">履歴</a>
+    <a href="/ja/help/">手伝う</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="言語: 日本語">日本語</summary>
+    <nav aria-label="言語">
+      <a href="/install/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/install/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/install/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/install/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/install/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/install/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/install/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/install/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/install/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/install/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます" aria-current="true">日本語</a>
+      <a href="/pl/install/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>インストールと使い始め</h1>
+<p>ファイルがまだの場合は、先に<a href="/ja/">ダウンロード</a>してください。</p>
+
+<div class="systems">
+<details open id="on-windows">
+  <summary><h2>Windows 10と11</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>windows-setup.exeを実行します。発行元が不明だとWindowsが警告することがあります。「詳細情報」、続けて「実行」をクリックしてください。<a href="/ja/safe/">警告が出る理由</a>。</li>
+    <li>フォルダーを選びます。インストールされるのは自分のユーザーだけで、管理者権限は要りません。Program Filesの下は避けてください。rustcutが自分を更新するとき、そこに書き込める必要があるためです。</li>
+  </ol>
+  <p>インストールせずに使うには、<a href="https://github.com/rustcut/rustcut/releases/latest">GitHub</a>からzipを入手し、専用のフォルダーに展開して、rustcut.exeを起動します。</p>
+  </div><div>
+  <h3>削除するには</h3>
+  <p>「設定」、「アプリ」、rustcut、「アンインストール」の順に進みます。次の2つも削除するかどうかを聞かれます。zip版の場合は、そのフォルダーを削除し、次の2つのパスをエクスプローラーのアドレスバーに入力してください。</p>
+  <dl>
+    <dt>%APPDATA%\rustcut</dt><dd>設定、下書き、各プロジェクトの直近10版。削除する前に中身を確認してください。</dd>
+    <dt>%LOCALAPPDATA%\rustcut</dt><dd>キャッシュと、字幕・背景用のモデル。</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-linux">
+  <summary><h2>Linux</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>glibc 2.28以降が必要です。Ubuntu 20.04、Debian 10、Fedora 29と、それ以降の版が該当します。</li>
+    <li>更新が書き込めるように、自分が所有するフォルダーにファイルを展開します。</li>
+    <li>その中の「rustcut」を起動します。</li>
+  </ol>
+  <h3>グラフィックボードのドライバー</h3>
+  <p>自分で用意するものはこれだけです。rustcutはVulkanで描画し、VulkanがなければOpenGLを使います。「使えるグラフィックドライバーがありません」と表示されたら、お使いのグラフィックボードのドライバーをインストールしてください。書き出しではまずグラフィックボードを使い、できない場合はCPUが処理します。遅くなるだけです。</p>
+  <p>Waylandではまだ画面録画ができません。録画するにはX11セッションでログインしてください。</p>
+  </div><div>
+  <h3>削除するには</h3>
+  <p>本体のフォルダーと、次の3つを削除します。</p>
+  <dl>
+    <dt>~/.config/rustcut</dt><dd>設定、下書き、各プロジェクトの直近10版。削除する前に中身を確認してください。</dd>
+    <dt>~/.cache/rustcut</dt><dd>キャッシュ。</dd>
+    <dt>~/.local/share/rustcut</dt><dd>字幕・背景用のモデル。</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-mac">
+  <summary><h2>M1以降を搭載したMac</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>macOS 11以降が必要です。macos.dmgを開き、rustcutを「アプリケーション」にドラッグします。</li>
+    <li>起動します。macOSが、確認できなかったと表示します。「ゴミ箱に入れる」ではなく「完了」をクリックしてください。</li>
+    <li>Appleメニューから「システム設定」、「プライバシーとセキュリティ」を開きます。「セキュリティ」まで下にスクロールし、「このまま開く」をクリックします。このボタンが表示されるのは約1時間です。</li>
+    <li>「このまま開く」とパスワードで確定します。操作は一度だけで、更新後の起動では必要ありません。</li>
+  </ol>
+  <p>Mac版はできたばかりで、今のところGitHubのマシンでしか試していません。お使いのMacでどうだったか、<a href="https://discord.gg/5M2BxscqTw">教えてください</a>。画面とウェブカメラの録画はまだできません。Intel Mac版もありません。</p>
+  </div><div>
+  <h3>削除するには</h3>
+  <p>rustcutを「アプリケーション」からゴミ箱にドラッグし、次の2つも削除します。</p>
+  <dl>
+    <dt>~/Library/Application Support/rustcut</dt><dd>設定、下書き、各プロジェクトの直近10版、モデル。削除する前に中身を確認してください。</dd>
+    <dt>~/Library/Caches/rustcut</dt><dd>キャッシュ。</dd>
+  </dl>
+  </div></div>
+</details>
+</div>
+<script src="/site.js"></script>
+
+<div class="first">
+  <h2>最初の数分</h2>
+  <picture><img src="/tutorial-en.webp" width="1400" height="860" loading="lazy" alt="rustcutのチュートリアル。ウィンドウは一部分を除いて暗くなり、そこで何をするかが短く書かれています。"></picture>
+  <div>
+    <p><b>動画編集が初めてですか？</b>初回の起動時に、rustcutがチュートリアルを勧めます。実際のボタンを使って、自分で短い映画を編集します。10分ほどです。いつでも中断して、あとで続きから始められます。もう一度開くには「ヘルプ」の「チュートリアル」を選びます。読んで学びたい方には<a href="/ja/guide/">8つの短いレッスン</a>があります。</p>
+    <p><b>経験がある方は</b>、フォルダーからファイルをウィンドウにドラッグしてください。プロジェクトは自動で保存されます。「設定」の「ショートカット」で、Premiere、Resolve、Final Cut、After Effects、Vegas、CapCutのキー配置を選べます。そのほかの機能はCtrl+Pで探せます。</p>
+    <p><b>困ったときは</b><a href="https://discord.gg/5M2BxscqTw">Discordで</a>聞いてください。ボタンを5分探したのなら、それは私たちの落ち度なので、ぜひ知らせてください。</p>
+  </div>
+</div>
+
+<div class="asks">
+<section id="updates">
+  <h2>更新</h2>
+  <div>
+    <p>新しい版が出ると、rustcutが知らせて確認を求めます。承諾すると、ファイルを取得して私たちの署名を検証し、ソフトを閉じるときに適用します。確認の頻度と、案内される版の種類は、「設定」の「更新とインターネット」で変更できます。</p>
+  </div>
+</section>
+<section id="proxy">
+  <h2>GitHubが遅い、またはつながらないときは</h2>
+  <div>
+    <p>「設定」の「更新とインターネット」にある「ダウンロード用プロキシ」を使います。アドレスは次の形式です。</p>
+    <pre><code>socks5://127.0.0.1:1080</code></pre>
+    <p>http://も使えます。rustcutは更新、モデル、Freesoundにこのプロキシを使います。空欄ならシステムの設定に従います。最初のダウンロードはブラウザーが行うため、そのときのプロキシはブラウザー側で設定してください。</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <nav aria-label="リンク">
+    <a href="/ja/features/">機能</a>
+    <a href="/ja/guide/">使い方</a>
+    <a href="/ja/install/" aria-current="page">導入</a>
+    <a href="/ja/roadmap/">予定</a>
+    <a href="/ja/safe/">安全性</a>
+    <a href="/ja/versions/">履歴</a>
+    <a href="/ja/help/">手伝う</a>
+    <a href="https://github.com/rustcut/rustcut">コード</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">このページは機械翻訳です。不自然なところがあれば、<a href="https://github.com/rustcut/rustcut/issues/new/choose">どう言えばよいか教えてください</a>。</p>
+    <p>rustcutはRustで書かれ、<a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>で公開されています。動画はあなたのものです。カニのFerrisは<a href="https://rustacean.net">Karen Rustad Tölva</a>の作品、はさみは私たちが足しました。</p>
+</footer>
+</body>
+</html>

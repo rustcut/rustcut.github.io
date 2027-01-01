@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rustcut 全部版本：更新内容与下载文件</title>
+<meta name="description" content="每个版本的更新内容，以及 Windows、Linux 和 Mac 的下载文件。">
+<link rel="canonical" href="https://rustcut.github.io/zh/versions/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/versions/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/versions/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/versions/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/versions/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/versions/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/versions/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/versions/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/versions/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/versions/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/versions/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/versions/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/versions/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="rustcut 全部版本">
+<meta property="og:description" content="每个版本的更新内容，以及 Windows、Linux 和 Mac 的下载文件。">
+<meta property="og:url" content="https://rustcut.github.io/zh/versions/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="rustcut 的螃蟹吉祥物，两只手臂是剪刀，旁边是软件窗口">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/zh/" aria-label="rustcut，前往下载"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="页面">
+    <a href="/zh/features/">功能</a>
+    <a href="/zh/guide/">教程</a>
+    <a href="/zh/install/">安装</a>
+    <a href="/zh/roadmap/">路线图</a>
+    <a href="/zh/safe/">安全吗</a>
+    <a href="/zh/versions/" aria-current="page">版本</a>
+    <a href="/zh/help/">参与</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="语言: 简体中文">简体中文</summary>
+    <nav aria-label="语言">
+      <a href="/versions/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/versions/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/versions/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版" aria-current="true">简体中文</a>
+      <a href="/hi/versions/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/versions/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/versions/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/versions/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/versions/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/versions/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/versions/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/versions/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>全部版本</h1>
+<p>更新不用专门回这里找，rustcut 会提醒你。适合你电脑的最新版在<a href="/zh/">首页</a>。</p>
+
+<div id="versions" data-size="{mb}&nbsp;MB" data-none="没有文件">
+  <p class="instead">包含所有文件的列表在 <a href="https://github.com/rustcut/rustcut/releases">GitHub 上</a>。</p>
+</div>
+<p class="gone">0.3.0-beta.4 之前的版本是有意撤掉的。在那些版本里打开陌生人的项目<a href="/zh/safe/">并不安全</a>。</p>
+<script src="/site.js"></script>
+<script src="/versions.js"></script>
+</main>
+
+<footer>
+  <nav aria-label="链接">
+    <a href="/zh/features/">功能</a>
+    <a href="/zh/guide/">教程</a>
+    <a href="/zh/install/">安装</a>
+    <a href="/zh/roadmap/">路线图</a>
+    <a href="/zh/safe/">安全吗</a>
+    <a href="/zh/versions/" aria-current="page">版本</a>
+    <a href="/zh/help/">参与</a>
+    <a href="https://github.com/rustcut/rustcut">代码</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">本页由机器翻译，哪里读着别扭，<a href="https://github.com/rustcut/rustcut/issues/new/choose">告诉我们你会怎么说</a>。</p>
+    <p>rustcut 用 Rust 编写，采用 <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a> 许可。你的视频归你所有。螃蟹 Ferris 由 <a href="https://rustacean.net">Karen Rustad Tölva</a> 创作，剪刀是我们加的。</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rustcut क्या कर सकता है: ऑटो कैप्शन, टेम्पलेट, फ़ेस ब्लर</title>
+<meta name="description" content="कैप्शन लिखता है, टेम्पलेट भरता है, चेहरे को ट्रैक करता है, बीट पहचानता है। सब फ़्री, बिना वॉटरमार्क और बिना वीडियो अपलोड किए।">
+<link rel="canonical" href="https://rustcut.github.io/hi/features/">
+<link rel="alternate" hreflang="en" href="https://rustcut.github.io/features/">
+<link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/features/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/features/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/features/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/features/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/features/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/features/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/features/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/features/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/features/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/features/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/features/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rustcut">
+<meta property="og:title" content="rustcut क्या कर सकता है">
+<meta property="og:description" content="कैप्शन लिखता है, टेम्पलेट भरता है, चेहरे को ट्रैक करता है, बीट पहचानता है। सब फ़्री, बिना वॉटरमार्क और बिना वीडियो अपलोड किए।">
+<meta property="og:url" content="https://rustcut.github.io/hi/features/">
+<meta property="og:image" content="https://rustcut.github.io/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="कैंची जैसी बाँहों वाला rustcut का केकड़ा, प्रोग्राम की विंडो के पास">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8038">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fira-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a href="/hi/" aria-label="rustcut, डाउनलोड पर जाएँ"><img src="/icon.svg" alt=""></a>
+  <nav aria-label="पेज">
+    <a href="/hi/features/" aria-current="page">फ़ीचर</a>
+    <a href="/hi/guide/">गाइड</a>
+    <a href="/hi/install/">इंस्टॉल</a>
+    <a href="/hi/roadmap/">रोडमैप</a>
+    <a href="/hi/safe/">सुरक्षा</a>
+    <a href="/hi/versions/">वर्ज़न</a>
+    <a href="/hi/help/">मदद करें</a>
+  </nav>
+  <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  <details class="langs">
+    <summary aria-label="भाषा: हिन्दी">हिन्दी</summary>
+    <nav aria-label="भाषा">
+      <a href="/features/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/features/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском">Русский</a>
+      <a href="/zh/features/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/features/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है" aria-current="true">हिन्दी</a>
+      <a href="/es/features/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/features/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/features/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/features/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/features/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/features/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/features/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
+</header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
+
+<main>
+<h1>यह क्या-क्या कर सकता है</h1>
+<p>एडिटर क्या करता है, यह आप जानते हैं। ये वे चीज़ें हैं जो हमें सबसे ज़्यादा पसंद हैं, और सब फ़्री हैं।</p>
+
+<section class="show">
+  <div class="pic" style="--x: -56%"><img src="/captions-en.webp" width="1600" height="1000" alt="rustcut में कैप्शन: बाईं ओर वाक्यों की सूची, बीच में फ़िल्म और उस पर उनमें से एक वाक्य। जो शब्द बोला जा रहा है वह पीला है।"></div>
+  <div>
+    <h2>आपके कैप्शन खुद लिखता है</h2>
+    <p>rustcut आपके अपने कंप्यूटर पर सुनता है। कुछ भी अपलोड नहीं होता, और कोई लिमिट नहीं। शब्दों को एक सूची में सुधारें, और एक स्टाइल से सारे कैप्शन बदल जाते हैं। बोला जा रहा शब्द चमक सकता है। यह उसी भाषा में लिखता है जो बोली जा रही है: यूरोप की 25 भाषाओं में तेज़ी से, और धीमे मॉडल से 99 भाषाओं में।</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: 0%"><img src="/templates-en.webp" width="1600" height="1000" loading="lazy" alt="rustcut में एक टेम्पलेट: बाईं ओर आठ क्लिप ने स्लॉट भर दिए हैं, नीचे टाइमलाइन म्यूज़िक के हिसाब से कटी है।"></div>
+  <div>
+    <h2>क्लिप डालें, वीडियो तैयार</h2>
+    <p>पाँच टेम्पलेट में से एक चुनें और सारी क्लिप एक साथ डाल दें। वे खुद स्लॉट भर लेती हैं। दूसरा गाना लगाएँ, तो कट उसकी बीट पर खिसक जाते हैं। आपका कोई भी प्रोजेक्ट टेम्पलेट बन सकता है, और आप उसे किसी को भेज सकते हैं।</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -52%"><img src="/follow-en.webp" width="1600" height="1000" loading="lazy" alt="rustcut में ट्रैकिंग: चेहरे के चारों ओर एक बॉक्स है, चेहरा ब्लर है।"></div>
+  <div>
+    <h2>ब्लर किया चेहरा ब्लर ही रहता है</h2>
+    <p>उसके चारों ओर एक बार बॉक्स बनाएँ, और rustcut पूरी क्लिप में उसके पीछे चलता है। कोई नाम, इमोजी या दूसरा वीडियो भी इसी तरह साथ चल सकता है। यही बॉक्स चौड़े वीडियो को वर्टिकल बना देता है और इंसान को फ़्रेम में रखता है।</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -110%"><img src="/beat-en.webp" width="1600" height="1000" loading="lazy" alt="उड़ते ड्रैगन के ऊपर एक टाइटल। दाईं ओर उसका एनिमेशन म्यूज़िक सुनने पर सेट है।"></div>
+  <div>
+    <h2>म्यूज़िक सुनता है</h2>
+    <p>एक किक ड्रम पर क्लिक करें और यह बाकी सब ढूँढ लेता है। उन पर कट लगाएँ, या हर एक पर टाइटल को उछलने दें। यह क्या सुने, यह चुनने के लिए एक छोटा इक्वलाइज़र है।</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -52%"><img src="/cameras-en.webp" width="1600" height="1000" loading="lazy" alt="प्लेयर में तीन कैमरे साथ-साथ, और नीचे टाइमलाइन जिसमें जहाँ भी दूसरा कैमरा चुना गया वहाँ कट है।"></div>
+  <div>
+    <h2>एक साथ कई कैमरे</h2>
+    <p>सारी रिकॉर्डिंग डाल दें, और rustcut उन्हें आवाज़ के हिसाब से मिला देता है। फिर प्ले दबाएँ और क्लिक से या 1 से 9 की कीज़ से कैमरा चुनें। जब हर किसी का अपना कैमरा हो, तो यह अपने आप बोलने वाले पर कट कर सकता है।</p>
+  </div>
+</section>
+
+<section class="show">
+  <div class="pic" style="--x: -52%"><img src="/still.webp" width="1200" height="750" loading="lazy" alt="फ़िल्माए गए रेगिस्तान की रेत में एक सुनहरा 3D टाइटल खड़ा है और उसकी परछाईं पड़ती है।"></div>
+  <div>
+    <h2>तस्वीर के अंदर खड़े टाइटल</h2>
+    <p>सोने, क्रोम या काँच के मोटे अक्षर, लाइट और ज़मीन पर परछाईं के साथ। फ़ोटो और वीडियो भी उसी स्पेस में खड़े हो सकते हैं, और कैमरा उनके पास से उड़ता हुआ निकलता है।</p>
+  </div>
+</section>
+
+<div class="asks">
+<section>
+  <h2>और वह सब जिसकी आप उम्मीद करते हैं</h2>
+  <div>
+    <p>जितने चाहें ट्रैक। हर चीज़ के कीफ़्रेम, कर्व के साथ। मास्क, ब्लेंड मोड, एडजस्टमेंट लेयर। ट्रांज़िशन, फ़िल्टर, LUT। मिक्सर, नॉइज़ रिमूवल, इक्वलाइज़र। बीच के नए फ़्रेम बनाने वाला स्लो मोशन। टेलीप्रॉम्प्टर और वॉइस रिकॉर्डिंग। H.264, HEVC, AV1 और ProRes में एक्सपोर्ट, 4K में भी, बिना वॉटरमार्क और बिना लिमिट।</p>
+  </div>
+</section>
+<section>
+  <h2><img src="/cry.png" width="128" height="128" alt="">जो यह अभी नहीं कर सकता</h2>
+  <div>
+    <p>HDR, तस्वीर के लिए प्लगइन और Intel Mac अभी नहीं। क्या आने वाला है और क्या अभी आधा बना है, यह <a href="/hi/roadmap/">रोडमैप</a> बताता है।</p>
+    <p><a href="/hi/">rustcut डाउनलोड करें</a> और बाकी चीज़ें आज़माकर देखें।</p>
+  </div>
+</section>
+</div>
+<p class="credit">तस्वीरों वाली फ़िल्म <a href="https://durian.blender.org">Sintel</a> है, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>। तीनों कैमरे उसी में से काटे गए तीन हिस्से हैं।</p>
+</main>
+
+<footer>
+  <nav aria-label="लिंक">
+    <a href="/hi/features/" aria-current="page">फ़ीचर</a>
+    <a href="/hi/guide/">गाइड</a>
+    <a href="/hi/install/">इंस्टॉल</a>
+    <a href="/hi/roadmap/">रोडमैप</a>
+    <a href="/hi/safe/">सुरक्षा</a>
+    <a href="/hi/versions/">वर्ज़न</a>
+    <a href="/hi/help/">मदद करें</a>
+    <a href="https://github.com/rustcut/rustcut">कोड</a>
+    <a href="https://discord.gg/5M2BxscqTw">Discord</a>
+  </nav>
+  <p class="machine">इस पेज का अनुवाद मशीन ने किया है। कुछ अटपटा लगे तो <a href="https://github.com/rustcut/rustcut/issues/new/choose">हमें बताएँ कि आप इसे कैसे कहेंगे</a>।</p>
+    <p>rustcut Rust में लिखा गया है और <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a> के तहत है। आपके वीडियो आपके हैं। Ferris केकड़ा <a href="https://rustacean.net">Karen Rustad Tölva</a> का बनाया है, कैंची हमारी है।</p>
+</footer>
+</body>
+</html>

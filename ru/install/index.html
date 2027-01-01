@@ -3,15 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-// chosen with the switch, see the English page
-try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceState(null, '', location.pathname); } } catch {}
-</script>
 <title>Как установить rustcut на Windows, Linux и Mac и с чего начать</title>
 <meta name="description" content="Распаковать, запустить, что нажать при предупреждении, обновления, прокси и как всё удалить.">
 <link rel="canonical" href="https://rustcut.github.io/ru/install/">
 <link rel="alternate" hreflang="en" href="https://rustcut.github.io/install/">
 <link rel="alternate" hreflang="ru" href="https://rustcut.github.io/ru/install/">
+<link rel="alternate" hreflang="zh" href="https://rustcut.github.io/zh/install/">
+<link rel="alternate" hreflang="hi" href="https://rustcut.github.io/hi/install/">
+<link rel="alternate" hreflang="es" href="https://rustcut.github.io/es/install/">
+<link rel="alternate" hreflang="fr" href="https://rustcut.github.io/fr/install/">
+<link rel="alternate" hreflang="pt" href="https://rustcut.github.io/pt/install/">
+<link rel="alternate" hreflang="id" href="https://rustcut.github.io/id/install/">
+<link rel="alternate" hreflang="de" href="https://rustcut.github.io/de/install/">
+<link rel="alternate" hreflang="ja" href="https://rustcut.github.io/ja/install/">
+<link rel="alternate" hreflang="pl" href="https://rustcut.github.io/pl/install/">
+<link rel="alternate" hreflang="x-default" href="https://rustcut.github.io/install/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="rustcut">
 <meta property="og:title" content="Как установить rustcut">
@@ -32,6 +38,7 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
   <a href="/ru/" aria-label="rustcut, к скачиванию"><img src="/icon.svg" alt=""></a>
   <nav aria-label="Страницы">
     <a href="/ru/features/">Возможности</a>
+    <a href="/ru/guide/">Уроки</a>
     <a href="/ru/install/" aria-current="page">Установка</a>
     <a href="/ru/roadmap/">Планы</a>
     <a href="/ru/safe/">Безопасность</a>
@@ -39,8 +46,38 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
     <a href="/ru/help/">Помочь</a>
   </nav>
   <a href="https://discord.gg/5M2BxscqTw">Discord</a>
-  <a href="/install/#en" lang="en" hreflang="en">English</a>
+  <details class="langs">
+    <summary aria-label="Язык: Русский">Русский</summary>
+    <nav aria-label="Язык">
+      <a href="/install/" lang="en" hreflang="en" data-also="This page is also in English">English</a>
+      <a href="/ru/install/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском" aria-current="true">Русский</a>
+      <a href="/zh/install/" lang="zh-Hans" hreflang="zh" data-also="本页面也有中文版">简体中文</a>
+      <a href="/hi/install/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है">हिन्दी</a>
+      <a href="/es/install/" lang="es" hreflang="es" data-also="Esta página también está en español">Español</a>
+      <a href="/fr/install/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français">Français</a>
+      <a href="/pt/install/" lang="pt-BR" hreflang="pt" data-also="Esta página também está em português">Português</a>
+      <a href="/id/install/" lang="id" hreflang="id" data-also="Halaman ini juga tersedia dalam bahasa Indonesia">Bahasa Indonesia</a>
+      <a href="/de/install/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch">Deutsch</a>
+      <a href="/ja/install/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます">日本語</a>
+      <a href="/pl/install/" lang="pl" hreflang="pl" data-also="Ta strona jest też po polsku">Polski</a>
+    </nav>
+  </details>
 </header>
+<p class="also" hidden></p>
+<script>
+// One quiet line when the browser would rather have another language. Nobody is sent there.
+{
+  const all = [...document.querySelectorAll('.langs a')];
+  const find = l => all.find(a => a.hreflang === l.slice(0, 2).toLowerCase());
+  const mine = find(navigator.languages.find(find) ?? 'en');
+  if (mine && !mine.hasAttribute('aria-current')) {
+    const a = mine.cloneNode();
+    a.textContent = mine.dataset.also;
+    document.querySelector('.also').append(a);
+    document.querySelector('.also').hidden = false;
+  }
+}
+</script>
 
 <main>
 <h1>Установка и первые шаги</h1>
@@ -111,7 +148,7 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
   <h2>Первые минуты</h2>
   <picture><img src="/tutorial-ru.webp" width="1400" height="860" loading="lazy" alt="Обучение в rustcut: окно затемнено, кроме одной части, и рядом написано, что с ней сделать."></picture>
   <div>
-    <p><b>Никогда не монтировали?</b> При первом запуске rustcut предложит обучение. Минут за десять вы сами смонтируете короткий фильм, на настоящих кнопках. Можно прерваться и продолжить потом. Потом обучение можно найти в меню «Справка».</p>
+    <p><b>Никогда не монтировали?</b> При первом запуске rustcut предложит обучение. Минут за десять вы сами смонтируете короткий фильм, на настоящих кнопках. Можно прерваться и продолжить потом. Потом обучение можно найти в меню «Справка». А почитать можно <a href="/ru/guide/">восемь коротких уроков</a>.</p>
     <p><b>Уже монтировали?</b> Перетащите файлы из папки в окно. Проект сохраняется сам. В настройках, в разделе с клавишами, есть раскладки Premiere, Resolve, Final Cut, After Effects, Vegas и CapCut. Всё остальное находит Ctrl+P.</p>
     <p><b>Застряли?</b> Спросите <a href="https://discord.gg/5M2BxscqTw">в Discord</a>. Если кнопка не находится пять минут, ошиблись мы, и нам важно об этом знать.</p>
   </div>
@@ -138,6 +175,7 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
 <footer>
   <nav aria-label="Ссылки">
     <a href="/ru/features/">Возможности</a>
+    <a href="/ru/guide/">Уроки</a>
     <a href="/ru/install/" aria-current="page">Установка</a>
     <a href="/ru/roadmap/">Планы</a>
     <a href="/ru/safe/">Безопасность</a>
@@ -146,7 +184,7 @@ try { if (location.hash === '#ru') { localStorage.lang = 'ru'; history.replaceSt
     <a href="https://github.com/rustcut/rustcut">Код</a>
     <a href="https://discord.gg/5M2BxscqTw">Discord</a>
   </nav>
-  <p>rustcut написан на Rust, лицензия <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Ваши видео принадлежат вам. Автор краба Ферриса <a href="https://rustacean.net">Karen Rustad Tölva</a>, ножницы наши.</p>
+    <p>rustcut написан на Rust, лицензия <a href="https://github.com/rustcut/rustcut/blob/main/LICENSE">GPL-3.0</a>. Ваши видео принадлежат вам. Автор краба Ферриса <a href="https://rustacean.net">Karen Rustad Tölva</a>, ножницы наши.</p>
 </footer>
 </body>
 </html>

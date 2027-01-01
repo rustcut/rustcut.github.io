@@ -1,0 +1,51 @@
+title: rustcutのロードマップ：できること、開発中、今後
+short: rustcutのこれから
+about: 全{{all}}項目中{{done}}項目が完了。今できること、開発中のもの、今後の予定、そして絶対にしないこと。
+
+<h1>ロードマップ</h1>
+<p>バージョン1.0は{{all}}項目のリストです。すべて終わった時点で公開します。日付は決めていません。</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, {{done}}fr) minmax(min-content, {{begun}}fr) minmax(min-content, {{open}}fr)">
+  <div class="clip"><b>{{done}}</b><small>完了</small></div>
+  <div class="clip"><b>{{begun}}</b><small>着手</small></div>
+  <div class="clip"><b>{{open}}</b><small>未着手</small></div>
+</figure>
+<p class="count">{{counted}}時点の集計です。「完了」は、作ってテストしたものを指します。実際の機器や素材で誰も試していないものは、「着手」として数えます。</p>
+
+<div class="asks">
+<section>
+  <h2>できること</h2>
+  <ul>
+{{works}}
+  </ul>
+</section>
+<section>
+  <h2>開発中</h2>
+  <ul>
+{{building}}
+  </ul>
+</section>
+<section>
+  <h2>使えるが、穴があるもの</h2>
+  <ul>
+{{gaps}}
+  </ul>
+</section>
+<section>
+  <h2>今後</h2>
+  <ul>
+{{later}}
+  </ul>
+</section>
+<section>
+  <h2>やらないこと</h2>
+  <ul>
+    <li>有料版、強制の透かし、書き出しの制限、登録が必須のアカウント</li>
+    <li>頼まれていないのに素材をどこかへアップロードすること</li>
+    <li>独自の動画コーデック。ffmpegが十分にこなしています</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">足りないものがありますか？<a href="https://github.com/rustcut/rustcut/issues/new/choose">何を作ろうとしていたかを教えてください</a>。機能の名前だけより、ずっと参考になります。</p>
+<p class="credit">全{{all}}項目と、それぞれに残っている課題は<a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">完全版の一覧</a>にあります。</p>

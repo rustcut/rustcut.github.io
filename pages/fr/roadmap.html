@@ -1,0 +1,51 @@
+title: Feuille de route de rustcut : ce qui marche et la suite
+short: Où va rustcut
+about: {{done}} choses sur {{all}} sont faites. Ce qui marche, ce qui se construit en ce moment, ce qui viendra plus tard et ce que nous ne ferons jamais.
+
+<h1>Feuille de route</h1>
+<p>La version 1.0, c’est une liste de {{all}} choses. Elle sort quand toutes sont faites, sans date.</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, {{done}}fr) minmax(min-content, {{begun}}fr) minmax(min-content, {{open}}fr)">
+  <div class="clip"><b>{{done}}</b><small>faites</small></div>
+  <div class="clip"><b>{{begun}}</b><small>commencées</small></div>
+  <div class="clip"><b>{{open}}</b><small>à faire</small></div>
+</figure>
+<p class="count">Compté le {{counted}}. « Fait » veut dire construit et testé. Tant que personne ne l’a essayé sur du vrai matériel ou de vraies images, ça compte seulement comme commencé.</p>
+
+<div class="asks">
+<section>
+  <h2>Ça marche</h2>
+  <ul>
+{{works}}
+  </ul>
+</section>
+<section>
+  <h2>En construction</h2>
+  <ul>
+{{building}}
+  </ul>
+</section>
+<section>
+  <h2>Ça marche, avec des manques</h2>
+  <ul>
+{{gaps}}
+  </ul>
+</section>
+<section>
+  <h2>Pour plus tard</h2>
+  <ul>
+{{later}}
+  </ul>
+</section>
+<section>
+  <h2>N’arrivera pas</h2>
+  <ul>
+    <li>Des versions payantes, des filigranes imposés, des limites d’export ou des comptes obligatoires</li>
+    <li>L’envoi de vos images où que ce soit sans que vous le demandiez</li>
+    <li>Un codec vidéo à nous. ffmpeg fait ça très bien</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">Il manque quelque chose ? <a href="https://github.com/rustcut/rustcut/issues/new/choose">Racontez-nous ce que vous essayiez de faire</a>. Ça aide plus que le nom d’une fonction.</p>
+<p class="credit">Les {{all}} choses, chacune avec ce qui lui manque encore, sont dans la <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">liste complète</a>.</p>

@@ -1,0 +1,51 @@
+title: rustcut का रोडमैप: क्या चलता है, क्या बन रहा है, आगे क्या आएगा
+short: rustcut किधर जा रहा है
+about: {{all}} में से {{done}} काम पूरे। क्या चलता है, अभी क्या बन रहा है, बाद में क्या आएगा, और हम क्या कभी नहीं करेंगे।
+
+<h1>रोडमैप</h1>
+<p>वर्ज़न 1.0 कुल {{all}} कामों की एक सूची है। सब पूरे होने पर वह आएगा, कोई तारीख तय नहीं है।</p>
+
+<figure class="track way" style="grid-template-columns: minmax(min-content, {{done}}fr) minmax(min-content, {{begun}}fr) minmax(min-content, {{open}}fr)">
+  <div class="clip"><b>{{done}}</b><small>पूरे</small></div>
+  <div class="clip"><b>{{begun}}</b><small>शुरू</small></div>
+  <div class="clip"><b>{{open}}</b><small>बाकी</small></div>
+</figure>
+<p class="count">गिनती {{counted}} की है। “पूरे” का मतलब है बन गया और टेस्ट हो गया। जिसे किसी ने असली हार्डवेयर या असली फ़ुटेज पर नहीं आज़माया, वह सिर्फ़ शुरू गिना जाता है।</p>
+
+<div class="asks">
+<section>
+  <h2>चलता है</h2>
+  <ul>
+{{works}}
+  </ul>
+</section>
+<section>
+  <h2>अभी बन रहा है</h2>
+  <ul>
+{{building}}
+  </ul>
+</section>
+<section>
+  <h2>चलता है, पर कुछ कमियाँ हैं</h2>
+  <ul>
+{{gaps}}
+  </ul>
+</section>
+<section>
+  <h2>बाद में आएगा</h2>
+  <ul>
+{{later}}
+  </ul>
+</section>
+<section>
+  <h2>ऐसा नहीं होगा</h2>
+  <ul>
+    <li>पेड वर्ज़न, ज़बरदस्ती का वॉटरमार्क, एक्सपोर्ट की लिमिट या अकाउंट बनाने की मजबूरी</li>
+    <li>आपके कहे बिना आपका फ़ुटेज कहीं अपलोड करना</li>
+    <li>अपना अलग वीडियो कोडेक। ffmpeg यह काम अच्छे से करता है</li>
+  </ul>
+</section>
+</div>
+
+<p class="say">कुछ कमी है? <a href="https://github.com/rustcut/rustcut/issues/new/choose">बताएँ कि आप क्या बनाने की कोशिश कर रहे थे</a>। किसी फ़ीचर के नाम से ज़्यादा मदद इससे मिलती है।</p>
+<p class="credit">सभी {{all}} काम, हर एक में अभी क्या बाकी है इसके साथ, <a href="https://github.com/rustcut/rustcut/blob/main/ROADMAP.md">लंबी सूची</a> में हैं।</p>

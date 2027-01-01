@@ -1,0 +1,94 @@
+title: rustcutの導入：Windows・Linux・Mac
+short: rustcutのインストール
+about: 展開と起動、警告が出たときの操作、更新、プロキシ、削除の方法。
+
+<h1>インストールと使い始め</h1>
+<p>ファイルがまだの場合は、先に<a href="/ja/">ダウンロード</a>してください。</p>
+
+<div class="systems">
+<details open id="on-windows">
+  <summary><h2>Windows 10と11</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>windows-setup.exeを実行します。発行元が不明だとWindowsが警告することがあります。「詳細情報」、続けて「実行」をクリックしてください。<a href="/ja/safe/">警告が出る理由</a>。</li>
+    <li>フォルダーを選びます。インストールされるのは自分のユーザーだけで、管理者権限は要りません。Program Filesの下は避けてください。rustcutが自分を更新するとき、そこに書き込める必要があるためです。</li>
+  </ol>
+  <p>インストールせずに使うには、<a href="https://github.com/rustcut/rustcut/releases/latest">GitHub</a>からzipを入手し、専用のフォルダーに展開して、rustcut.exeを起動します。</p>
+  </div><div>
+  <h3>削除するには</h3>
+  <p>「設定」、「アプリ」、rustcut、「アンインストール」の順に進みます。次の2つも削除するかどうかを聞かれます。zip版の場合は、そのフォルダーを削除し、次の2つのパスをエクスプローラーのアドレスバーに入力してください。</p>
+  <dl>
+    <dt>%APPDATA%\rustcut</dt><dd>設定、下書き、各プロジェクトの直近10版。削除する前に中身を確認してください。</dd>
+    <dt>%LOCALAPPDATA%\rustcut</dt><dd>キャッシュと、字幕・背景用のモデル。</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-linux">
+  <summary><h2>Linux</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>glibc 2.28以降が必要です。Ubuntu 20.04、Debian 10、Fedora 29と、それ以降の版が該当します。</li>
+    <li>更新が書き込めるように、自分が所有するフォルダーにファイルを展開します。</li>
+    <li>その中の「rustcut」を起動します。</li>
+  </ol>
+  <h3>グラフィックボードのドライバー</h3>
+  <p>自分で用意するものはこれだけです。rustcutはVulkanで描画し、VulkanがなければOpenGLを使います。「使えるグラフィックドライバーがありません」と表示されたら、お使いのグラフィックボードのドライバーをインストールしてください。書き出しではまずグラフィックボードを使い、できない場合はCPUが処理します。遅くなるだけです。</p>
+  <p>Waylandではまだ画面録画ができません。録画するにはX11セッションでログインしてください。</p>
+  </div><div>
+  <h3>削除するには</h3>
+  <p>本体のフォルダーと、次の3つを削除します。</p>
+  <dl>
+    <dt>~/.config/rustcut</dt><dd>設定、下書き、各プロジェクトの直近10版。削除する前に中身を確認してください。</dd>
+    <dt>~/.cache/rustcut</dt><dd>キャッシュ。</dd>
+    <dt>~/.local/share/rustcut</dt><dd>字幕・背景用のモデル。</dd>
+  </dl>
+  </div></div>
+</details>
+<details open id="on-mac">
+  <summary><h2>M1以降を搭載したMac</h2></summary>
+  <div class="cols"><div>
+  <ol>
+    <li>macOS 11以降が必要です。macos.dmgを開き、rustcutを「アプリケーション」にドラッグします。</li>
+    <li>起動します。macOSが、確認できなかったと表示します。「ゴミ箱に入れる」ではなく「完了」をクリックしてください。</li>
+    <li>Appleメニューから「システム設定」、「プライバシーとセキュリティ」を開きます。「セキュリティ」まで下にスクロールし、「このまま開く」をクリックします。このボタンが表示されるのは約1時間です。</li>
+    <li>「このまま開く」とパスワードで確定します。操作は一度だけで、更新後の起動では必要ありません。</li>
+  </ol>
+  <p>Mac版はできたばかりで、今のところGitHubのマシンでしか試していません。お使いのMacでどうだったか、<a href="https://discord.gg/5M2BxscqTw">教えてください</a>。画面とウェブカメラの録画はまだできません。Intel Mac版もありません。</p>
+  </div><div>
+  <h3>削除するには</h3>
+  <p>rustcutを「アプリケーション」からゴミ箱にドラッグし、次の2つも削除します。</p>
+  <dl>
+    <dt>~/Library/Application Support/rustcut</dt><dd>設定、下書き、各プロジェクトの直近10版、モデル。削除する前に中身を確認してください。</dd>
+    <dt>~/Library/Caches/rustcut</dt><dd>キャッシュ。</dd>
+  </dl>
+  </div></div>
+</details>
+</div>
+<script src="/site.js"></script>
+
+<div class="first">
+  <h2>最初の数分</h2>
+  <picture><img src="/tutorial-en.webp" width="1400" height="860" loading="lazy" alt="{{tutorial}}"></picture>
+  <div>
+    <p><b>動画編集が初めてですか？</b>初回の起動時に、rustcutがチュートリアルを勧めます。実際のボタンを使って、自分で短い映画を編集します。10分ほどです。いつでも中断して、あとで続きから始められます。もう一度開くには「ヘルプ」の「チュートリアル」を選びます。読んで学びたい方には<a href="/ja/guide/">8つの短いレッスン</a>があります。</p>
+    <p><b>経験がある方は</b>、フォルダーからファイルをウィンドウにドラッグしてください。プロジェクトは自動で保存されます。「設定」の「ショートカット」で、Premiere、Resolve、Final Cut、After Effects、Vegas、CapCutのキー配置を選べます。そのほかの機能はCtrl+Pで探せます。</p>
+    <p><b>困ったときは</b><a href="https://discord.gg/5M2BxscqTw">Discordで</a>聞いてください。ボタンを5分探したのなら、それは私たちの落ち度なので、ぜひ知らせてください。</p>
+  </div>
+</div>
+
+<div class="asks">
+<section id="updates">
+  <h2>更新</h2>
+  <div>
+    <p>新しい版が出ると、rustcutが知らせて確認を求めます。承諾すると、ファイルを取得して私たちの署名を検証し、ソフトを閉じるときに適用します。確認の頻度と、案内される版の種類は、「設定」の「更新とインターネット」で変更できます。</p>
+  </div>
+</section>
+<section id="proxy">
+  <h2>GitHubが遅い、またはつながらないときは</h2>
+  <div>
+    <p>「設定」の「更新とインターネット」にある「ダウンロード用プロキシ」を使います。アドレスは次の形式です。</p>
+    <pre><code>socks5://127.0.0.1:1080</code></pre>
+    <p>http://も使えます。rustcutは更新、モデル、Freesoundにこのプロキシを使います。空欄ならシステムの設定に従います。最初のダウンロードはブラウザーが行うため、そのときのプロキシはブラウザー側で設定してください。</p>
+  </div>
+</section>
+</div>

@@ -5,15 +5,15 @@
 multicam = true
 
 # The roadmap, from the table at the top of ROADMAP.md. What is open is worked out from these.
-done = 163
-begun = 76
+done = 167
+begun = 73
 all = 270
 
 [en]
 tutorial = "The tutorial in rustcut: the window is dark except for one part, and a few words say what to do there."
 root = "/"
 cant = "HDR, plugins for the picture, Intel Macs."
-counted = "30 December 2026"
+counted = "1 January 2027"
 works = [
   "<b>Cutting.</b> As many tracks as you like, trimming with and without moving the rest, snapping, markers, undo for everything",
   "<b>Movement.</b> Keyframes with curves, ready-made animations, speed ramps, motion blur",
@@ -66,7 +66,7 @@ foot = 'rustcut is written in Rust and is under the <a href="https://github.com/
 tutorial = "Обучение в rustcut: окно затемнено, кроме одной части, и рядом написано, что с ней сделать."
 root = "/ru/"
 cant = "HDR, плагинов для картинки и версии для Mac с Intel."
-counted = "30 декабря 2026"
+counted = "1 января 2027"
 works = [
   "<b>Монтаж.</b> Сколько угодно дорожек, подрезка со сдвигом и без, привязка, маркеры, отмена любого действия",
   "<b>Движение.</b> Ключевые кадры с кривыми, готовые анимации, кривая скорости, размытие в движении",

@@ -8,7 +8,7 @@ multicam = true
 
 # The roadmap, from the table at the top of ROADMAP.md. What is open is worked out from these.
 done = 176
-begun = 73
+begun = 74
 all = 271
 
 [en]
@@ -39,6 +39,8 @@ works = [
   "<b>Packs from others:</b> free effects, stickers, sounds and more that people share, each with its author and licence",
   "<b>Export</b> in H.264, HEVC, AV1 and ProRes, in 4K too, without a limit. Or as a timeline for Premiere Pro, DaVinci Resolve and Final Cut Pro",
   "<b>Eleven languages,</b> nine of them translated by a machine so far",
+  "<b>Recording the screen,</b> a window, the webcam and the sound of the computer, on Windows, Linux and the Mac",
+  "<b>Without a mouse.</b> Everything important with the keyboard, high contrast, and gamepads and MIDI controllers as well",
   "<b>Your work is safe.</b> Whenever rustcut gets killed, at most 30 seconds are lost",
 ]
 building = [
@@ -50,7 +52,7 @@ gaps = [
   "Green screen: hair loses some of its edge",
   "Selecting an object: follows it at about a second for each frame, so long clips take their time",
   "3D: text, photos and videos, but no models from other programs",
-  "Recording the screen: not on a Mac, and not on Wayland",
+  "Recording the screen: on the Mac nobody has tried it by hand yet, and on Linux only in GNOME when it runs on Wayland",
   "Splitting a song: a download of 1.8 GB, and slow without a graphics card",
   "Finding highlights: no real stream was tried yet",
   "Windows, Linux and Mac: tried on few real computers so far, and there’s nothing for Intel Macs",
@@ -104,6 +106,8 @@ works = [
   "<b>Наборы от других:</b> бесплатные эффекты, стикеры, звуки и не только, у каждого указаны автор и лицензия",
   "<b>Экспорт</b> в H.264, HEVC, AV1 и ProRes, в том числе 4K, без ограничений. Или таймлайном для Premiere Pro, DaVinci Resolve и Final Cut Pro",
   "<b>Одиннадцать языков,</b> девять из них пока перевела машина",
+  "<b>Запись экрана,</b> окна, веб-камеры и звука компьютера, в Windows, Linux и на Mac",
+  "<b>Без мыши.</b> Всё важное с клавиатуры, высокий контраст, а ещё геймпады и MIDI-контроллеры",
   "<b>Сохранность.</b> Когда бы rustcut ни прервали, пропадёт не больше 30 секунд работы",
 ]
 building = [
@@ -115,7 +119,7 @@ gaps = [
   "Зелёный фон: у волос немного теряется край",
   "Выделение предмета: на каждый кадр уходит около секунды, поэтому длинные клипы обрабатываются долго",
   "3D: есть текст, фото и видео, модели из других программ не загружаются",
-  "Запись экрана: не работает на Mac и в Wayland",
+  "Запись экрана: на Mac руками ещё никто не пробовал, а на Linux с Wayland проверено только в GNOME",
   "Разделение песни: нужно скачать 1,8 ГБ, и без видеокарты это долго",
   "Поиск хайлайтов: на настоящем стриме ещё не проверен",
   "Windows, Linux и Mac: проверено пока на немногих настоящих компьютерах, а для Mac с Intel версии нет",
@@ -169,6 +173,8 @@ works = [
   "<b>他人分享的素材包：</b>免费的特效、贴纸、声音等，每一个都标明作者和许可",
   "<b>导出</b> H.264、HEVC、AV1 和 ProRes，4K 也行，没有限制。也可以导出成 Premiere Pro、DaVinci Resolve 和 Final Cut Pro 的时间线",
   "<b>十一种语言，</b>其中九种目前是机器翻译",
+  "<b>录屏：</b>屏幕、窗口、摄像头和电脑声音，Windows、Linux 和 Mac 都可以",
+  "<b>不用鼠标。</b>重要操作都能用键盘完成，有高对比度，还支持游戏手柄和 MIDI 控制器",
   "<b>不怕丢。</b>rustcut 无论何时被强行关闭，最多丢失 30 秒的工作",
 ]
 building = [
@@ -180,7 +186,7 @@ gaps = [
   "绿幕：头发边缘会损失一点",
   "选取物体：跟踪时每帧大约要一秒，长片段很费时间",
   "3D：支持文字、照片和视频，但不能导入其他软件的模型",
-  "录屏：Mac 上不行，Wayland 上也不行",
+  "录屏：Mac 上还没有人亲手试过，Linux 的 Wayland 只在 GNOME 上试过",
   "分离歌曲：要下载 1.8 GB，没有显卡会很慢",
   "查找高光：还没在真实直播上试过",
   "Windows、Linux 和 Mac：目前只在少数真实电脑上试过，而且没有 Intel Mac 版",
@@ -234,6 +240,8 @@ works = [
   "<b>दूसरों के पैक:</b> लोगों के शेयर किए फ़्री इफ़ेक्ट, स्टिकर, साउंड और बहुत कुछ, हर एक के साथ बनाने वाले का नाम और लाइसेंस",
   "<b>एक्सपोर्ट</b> H.264, HEVC, AV1 और ProRes में, 4K में भी, बिना लिमिट। या Premiere Pro, DaVinci Resolve और Final Cut Pro के लिए टाइमलाइन के रूप में",
   "<b>ग्यारह भाषाएँ,</b> जिनमें से नौ का अनुवाद अभी तक मशीन का है",
+  "<b>स्क्रीन रिकॉर्डिंग:</b> स्क्रीन, विंडो, वेबकैम और कंप्यूटर की आवाज़, Windows, Linux और Mac पर",
+  "<b>बिना माउस के।</b> हर ज़रूरी काम कीबोर्ड से, हाई कॉन्ट्रास्ट, और गेमपैड व MIDI कंट्रोलर भी",
   "<b>आपका काम सुरक्षित है।</b> rustcut कभी भी अचानक बंद हो जाए, ज़्यादा से ज़्यादा 30 सेकंड का काम जाता है",
 ]
 building = [
@@ -245,7 +253,7 @@ gaps = [
   "ग्रीन स्क्रीन: बालों के किनारे थोड़े कट जाते हैं",
   "ऑब्जेक्ट सिलेक्ट करना: उसके पीछे चलने में हर फ़्रेम पर लगभग एक सेकंड लगता है, इसलिए लंबी क्लिप में समय लगता है",
   "3D: टेक्स्ट, फ़ोटो और वीडियो हैं, पर दूसरे प्रोग्रामों के मॉडल नहीं",
-  "स्क्रीन रिकॉर्डिंग: Mac पर नहीं, और Wayland पर भी नहीं",
+  "स्क्रीन रिकॉर्डिंग: Mac पर अभी किसी ने खुद नहीं आज़माया, और Linux पर Wayland के साथ सिर्फ़ GNOME में",
   "गाने को अलग-अलग करना: 1.8 GB का डाउनलोड, और ग्राफ़िक्स कार्ड के बिना धीमा",
   "हाइलाइट खोजना: किसी असली स्ट्रीम पर अभी तक नहीं आज़माया गया",
   "Windows, Linux और Mac: अभी तक कम ही असली कंप्यूटरों पर आज़माया गया है, और Intel Mac के लिए कुछ नहीं है",
@@ -299,6 +307,8 @@ works = [
   "<b>Packs de otros:</b> efectos, stickers, sonidos y más, gratis y compartidos por la gente, cada uno con su autoría y su licencia",
   "<b>Exportación</b> en H.264, HEVC, AV1 y ProRes, también en 4K, sin límite. O como línea de tiempo para Premiere Pro, DaVinci Resolve y Final Cut Pro",
   "<b>Once idiomas,</b> nueve de ellos traducidos por ahora por una máquina",
+  "<b>Grabar la pantalla,</b> una ventana, la webcam y el sonido del equipo, en Windows, Linux y Mac",
+  "<b>Sin ratón.</b> Todo lo importante con el teclado, alto contraste, y también mandos y controladores MIDI",
   "<b>Tu trabajo está a salvo.</b> Aunque rustcut se cierre de golpe, se pierden como mucho 30 segundos",
 ]
 building = [
@@ -310,7 +320,7 @@ gaps = [
   "Pantalla verde: el pelo pierde algo del borde",
   "Seleccionar un objeto: lo sigue a un segundo por fotograma más o menos, así que los clips largos tardan",
   "3D: texto, fotos y videos, pero no modelos de otros programas",
-  "Grabar la pantalla: ni en Mac ni en Wayland",
+  "Grabar la pantalla: en Mac nadie lo ha probado a mano todavía, y en Linux con Wayland solo en GNOME",
   "Separar una canción: hay que descargar 1.8 GB, y sin tarjeta gráfica va lento",
   "Buscar highlights: aún no se ha probado con un directo real",
   "Windows, Linux y Mac: probado hasta ahora en pocos equipos reales, y no hay nada para Mac con Intel",
@@ -364,6 +374,8 @@ works = [
   "<b>Des packs des autres :</b> effets, stickers, sons et plus, gratuits et partagés par les gens, chacun avec son auteur et sa licence",
   "<b>Export</b> en H.264, HEVC, AV1 et ProRes, en 4K aussi, sans limite. Ou sous forme de timeline pour Premiere Pro, DaVinci Resolve et Final Cut Pro",
   "<b>Onze langues,</b> dont neuf traduites par une machine pour l’instant",
+  "<b>Enregistrer l’écran,</b> une fenêtre, la webcam et le son de l’ordinateur, sous Windows, Linux et sur Mac",
+  "<b>Sans souris.</b> Tout l’essentiel au clavier, un contraste élevé, et aussi les manettes et contrôleurs MIDI",
   "<b>Votre travail est à l’abri.</b> Même si rustcut est arrêté net, vous perdez au plus 30 secondes",
 ]
 building = [
@@ -375,7 +387,7 @@ gaps = [
   "Fond vert : les cheveux perdent un peu de leur contour",
   "Sélection d’un objet : le suivi prend environ une seconde par image, les longs clips demandent donc du temps",
   "3D : texte, photos et vidéos, mais pas de modèles venant d’autres programmes",
-  "Enregistrement de l’écran : ni sur Mac ni sous Wayland",
+  "Enregistrement de l’écran : personne ne l’a encore essayé à la main sur Mac, et sous Linux avec Wayland seulement dans GNOME",
   "Séparer une chanson : un téléchargement de 1,8 Go, et c’est lent sans carte graphique",
   "Détection des moments forts : pas encore essayée sur un vrai stream",
   "Windows, Linux et Mac : essayé sur peu de vrais ordinateurs jusqu’ici, et il n’y a rien pour les Mac Intel",
@@ -429,6 +441,8 @@ works = [
   "<b>Pacotes de outras pessoas:</b> efeitos, figurinhas, sons e mais, de graça, compartilhados pelo pessoal, cada um com autor e licença",
   "<b>Exportação</b> em H.264, HEVC, AV1 e ProRes, em 4K também, sem limite. Ou como linha do tempo para Premiere Pro, DaVinci Resolve e Final Cut Pro",
   "<b>Onze idiomas,</b> nove deles traduzidos por uma máquina até agora",
+  "<b>Gravar a tela,</b> uma janela, a webcam e o som do computador, no Windows, no Linux e no Mac",
+  "<b>Sem mouse.</b> Tudo o que importa pelo teclado, alto contraste, e também controles de jogo e controladores MIDI",
   "<b>Seu trabalho está a salvo.</b> Mesmo que o rustcut seja fechado à força, no máximo 30 segundos se perdem",
 ]
 building = [
@@ -440,7 +454,7 @@ gaps = [
   "Tela verde: o cabelo perde um pouco do contorno",
   "Selecionar um objeto: ele segue o objeto a cerca de um segundo por quadro, então clipes longos demoram",
   "3D: texto, fotos e vídeos, mas nada de modelos de outros programas",
-  "Gravar a tela: não funciona no Mac nem no Wayland",
+  "Gravar a tela: no Mac ninguém testou na mão ainda, e no Linux com Wayland só no GNOME",
   "Separar uma música: um download de 1,8 GB, e lento sem placa de vídeo",
   "Achar destaques: ainda não foi testado numa live de verdade",
   "Windows, Linux e Mac: testado em poucos computadores reais até agora, e não há nada para Macs Intel",
@@ -494,6 +508,8 @@ works = [
   "<b>Paket dari orang lain:</b> efek, stiker, suara, dan lainnya yang dibagikan gratis, masing-masing dengan pembuat dan lisensinya",
   "<b>Ekspor</b> ke H.264, HEVC, AV1, dan ProRes, 4K juga, tanpa batasan. Atau sebagai timeline untuk Premiere Pro, DaVinci Resolve, dan Final Cut Pro",
   "<b>Sebelas bahasa,</b> sembilan di antaranya sejauh ini diterjemahkan oleh mesin",
+  "<b>Rekam layar,</b> jendela, webcam, dan suara komputer, di Windows, Linux, dan Mac",
+  "<b>Tanpa mouse.</b> Semua yang penting lewat keyboard, kontras tinggi, juga gamepad dan kontroler MIDI",
   "<b>Kerjaan kamu aman.</b> Kapan pun rustcut dimatikan paksa, yang hilang paling banyak 30 detik",
 ]
 building = [
@@ -505,7 +521,7 @@ gaps = [
   "Green screen: pinggiran rambut agak hilang",
   "Memilih objek: pelacakannya butuh sekitar satu detik per frame, jadi klip panjang makan waktu",
   "3D: teks, foto, dan video, tapi belum bisa model dari program lain",
-  "Rekam layar: tidak di Mac, dan tidak di Wayland",
+  "Rekam layar: di Mac belum ada yang mencobanya langsung, dan di Linux dengan Wayland baru di GNOME",
   "Memecah lagu: unduhan 1,8 GB, dan lambat tanpa kartu grafis",
   "Cari highlight: belum dicoba dengan stream asli",
   "Windows, Linux, dan Mac: baru dicoba di sedikit komputer asli, dan tidak ada versi untuk Mac Intel",
@@ -559,6 +575,8 @@ works = [
   "<b>Pakete von anderen:</b> kostenlose Effekte, Sticker, Sounds und mehr, die Leute teilen, jedes mit Urheber und Lizenz",
   "<b>Export</b> in H.264, HEVC, AV1 und ProRes, auch in 4K, ohne Limit. Oder als Timeline für Premiere Pro, DaVinci Resolve und Final Cut Pro",
   "<b>Elf Sprachen,</b> neun davon bisher von einer Maschine übersetzt",
+  "<b>Bildschirm aufnehmen,</b> ein Fenster, die Webcam und den Ton des Computers, unter Windows, Linux und auf dem Mac",
+  "<b>Ohne Maus.</b> Alles Wichtige mit der Tastatur, hoher Kontrast, dazu Gamepads und MIDI-Controller",
   "<b>Deine Arbeit ist sicher.</b> Wann auch immer rustcut abgeschossen wird, höchstens 30 Sekunden gehen verloren",
 ]
 building = [
@@ -570,7 +588,7 @@ gaps = [
   "Greenscreen: Haare verlieren etwas von ihrem Rand",
   "Objekt auswählen: Die Verfolgung braucht etwa eine Sekunde pro Frame, lange Clips dauern also",
   "3D: Text, Fotos und Videos, aber keine Modelle aus anderen Programmen",
-  "Bildschirm aufnehmen: nicht auf dem Mac und nicht unter Wayland",
+  "Bildschirm aufnehmen: auf dem Mac hat es noch niemand von Hand probiert, und unter Linux mit Wayland nur in GNOME",
   "Einen Song zerlegen: ein Download von 1,8 GB, und ohne Grafikkarte langsam",
   "Highlights finden: noch mit keinem echten Stream ausprobiert",
   "Windows, Linux und Mac: bisher auf wenigen echten Computern ausprobiert, und für Intel-Macs gibt es nichts",
@@ -624,6 +642,8 @@ works = [
   "<b>ほかの人のパック。</b>共有された無料のエフェクト、ステッカー、音など。それぞれに作者とライセンスが表示されます",
   "<b>書き出し。</b>H.264、HEVC、AV1、ProResに対応し、4Kも制限なし。Premiere Pro、DaVinci Resolve、Final Cut Pro向けのタイムラインとしても出せます",
   "<b>11の言語。</b>そのうち9つは今のところ機械翻訳です",
+  "<b>画面録画。</b>画面、ウィンドウ、ウェブカメラ、パソコンの音を、Windows、Linux、Macで録画できます",
+  "<b>マウスなしでも。</b>大事な操作はすべてキーボードでできます。ハイコントラスト、ゲームパッド、MIDIコントローラーにも対応",
   "<b>作業を守る。</b>rustcutがいつ強制終了されても、失われるのは最大30秒分です",
 ]
 building = [
@@ -635,7 +655,7 @@ gaps = [
   "グリーンバック：髪の毛の輪郭が少し失われます",
   "物体の選択：追いかけるのに1フレームあたり約1秒かかるため、長いクリップは時間がかかります",
   "3D：テキスト、写真、動画は使えますが、ほかのソフトのモデルは読み込めません",
-  "画面録画：MacとWaylandではできません",
+  "画面録画：Macではまだ誰も手で試していません。LinuxのWaylandではGNOMEだけで試しました",
   "曲の分離：1.8 GBのダウンロードが必要で、グラフィックボードがないと遅くなります",
   "ハイライト検出：実際の配信ではまだ試していません",
   "Windows、Linux、Mac：実機ではまだ少数でしか試していません。Intel Mac版はありません",
@@ -689,6 +709,8 @@ works = [
   "<b>Paczki od innych:</b> darmowe efekty, naklejki, dźwięki i więcej od ludzi, którzy się nimi dzielą, każda z autorem i licencją",
   "<b>Eksport</b> w H.264, HEVC, AV1 i ProRes, także w 4K, bez limitu. Albo jako oś czasu dla Premiere Pro, DaVinci Resolve i Final Cut Pro",
   "<b>Jedenaście języków,</b> z czego dziewięć na razie przetłumaczyła maszyna",
+  "<b>Nagrywanie ekranu,</b> okna, kamery i dźwięku komputera, na Windowsie, Linuksie i Macu",
+  "<b>Bez myszy.</b> Wszystko, co ważne, z klawiatury, wysoki kontrast, a do tego pady i kontrolery MIDI",
   "<b>Twoja praca jest bezpieczna.</b> Kiedykolwiek rustcut zostanie ubity, przepada najwyżej 30 sekund",
 ]
 building = [
@@ -700,7 +722,7 @@ gaps = [
   "Green screen: włosy tracą trochę krawędzi",
   "Zaznaczanie obiektu: śledzi go w tempie około sekundy na klatkę, więc długie klipy trwają",
   "3D: tekst, zdjęcia i filmy, ale bez modeli z innych programów",
-  "Nagrywanie ekranu: nie na Macu i nie na Waylandzie",
+  "Nagrywanie ekranu: na Macu nikt jeszcze nie próbował ręcznie, a na Linuksie z Waylandem tylko w GNOME",
   "Rozdzielanie piosenki: pobieranie 1,8 GB, a bez karty graficznej idzie wolno",
   "Szukanie highlightów: nie sprawdzono jeszcze na żadnym prawdziwym streamie",
   "Windows, Linux i Mac: sprawdzone na razie na niewielu prawdziwych komputerach, a na Maki z Intelem nie ma nic",

@@ -77,6 +77,8 @@ def main():
     # so search engines find all of them
     each = "".join(f"<url><loc>{p}</loc>{others}</url>\n" for p, others in places)
     write(HERE / "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{each}</urlset>\n', old)
+    # the same as a plain list: Google would not read the other one on 1 January 2027, and did not say why
+    write(HERE / "sitemap.txt", "".join(f"{p}\n" for p, _ in places), old)
     write(HERE / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", old)
     print("\n".join(old) or "nothing changed")
     return 1 if old and "--check" in sys.argv else 0
